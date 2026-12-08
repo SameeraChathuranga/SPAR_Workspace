@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Requests Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an architecture review read by IT, Finance and management before they approve the build
+   IDEA a reuse audit sheet: every requirement stamped Reuse / Extend / Modify / New against the real code
+   PICTURE a full-width tally bar of the 32 requirements by verdict, then the CAPEX route drawn as stations
+   COLOUR white ground, ink, SPAR green leads, signal red only for "must be built new"; grey for reuse
+   TYPE Archivo wide 800 for titles and numerals, Archivo for text
+   LAYOUT title and the ask across the top, tally bar full width beneath, then sections in one 1040px column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#111611,#e8efe9);--mute:light-dark(#56615a,#9fb0a5);--line:light-dark(#dfe5e1,#26302a);--soft:light-dark(#f2f6f3,#151c17);--green:light-dark(#00843d,#2fb36a);--green2:light-dark(#7cc49a,#1f7a48);--grey:light-dark(#aab4ad,#4b574f);--red:light-dark(#d4002a,#ff4d64);--amber:light-dark(#b26a00,#f0a63a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{background:var(--green);color:#fff}
+.top h1{font:800 clamp(32px,5vw,50px)/1.05 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.top p{max-width:68ch;margin:0;font-size:17px}
+.top .ask{margin-top:14px;padding-top:14px;border-top:2px solid rgba(255,255,255,.35)}
+.tally{display:flex;height:64px;border-radius:6px;overflow:hidden;margin:26px 0 10px}
+.tally div{display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.keys{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);outline:none}
+h2{font:800 28px/1.15 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 8px}
+p,li{max-width:72ch}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td b{font-weight:700}
+.v{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:4px;color:#fff;white-space:nowrap}
+.v.reuse{background:var(--grey);color:var(--ink)}.v.extend{background:var(--green2);color:#08240f}.v.modify{background:var(--amber)}.v.new{background:var(--red)}
+code{font-size:13.5px;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--green);background:var(--soft);padding:12px 16px;margin:16px 0}
+.note.red{border-color:var(--red)}
+.route{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 6px;counter-reset:s}
+.st{flex:1 1 120px;position:relative;padding:44px 8px 10px;text-align:center;font-size:14px}
+.st::before{content:"";position:absolute;top:18px;left:0;right:0;height:4px;background:var(--green)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.st i{position:absolute;top:8px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--bg);border:4px solid var(--green)}
+.st.cond i{border-style:dashed;border-color:var(--amber)}.st.new i{border-color:var(--red)}
+.st b{display:block;font-size:14px}.st small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.phase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.ph{border:1px solid var(--line);border-top:5px solid var(--green);border-radius:6px;padding:14px 16px}
+.ph h4{margin:0 0 4px;font-size:17px}.ph .d{font:800 14px Archivo,sans-serif;color:var(--mute);margin-bottom:8px}
+.ph ul{margin:0;padding-left:18px;font-size:15px}
+ul{padding-left:20px}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;width:7.5em}.tally div{font-size:16px}.st{flex-basis:50%}}
+@media(prefers-reduced-motion:no-preference){.tally div{transition:flex-grow .6s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Business requests can be built mostly from what SPAR Lifecycle already has</h1>
+  <p>Digital Forms already has a no-code form designer, approval and task stages, reminders and escalation, controlled print and PDF, attachments and audit history. CAPEX, OPEX, recruitment, vendor, disposal and the other request types become <b>configured forms</b>, not new modules. Budgets, Asset Purchase Requests, Disposal, the Supplier Master and Regulated Equipment are reused as they are.</p>
+  <p class="ask"><b>The one real gap is the approver model.</b> Approvers are fixed to a named person when a form is submitted, and there are no acting or delegate approvers. Five components must be built new. Four more must change so that approvers come from the People module by position and follow role changes automatically.</p>
+  <div class="tally" id="tally" role="img" aria-label="Requirements by verdict"></div>
+  <div class="keys" id="keys"></div>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#found">1 Found</a><a href="#map">2–5 Verdicts</a><a href="#nav">6 Navigation</a><a href="#db">7 Data</a><a href="#screens">8 Screens</a><a href="#wf">9 Workflows</a><a href="#reports">10 Reports</a><a href="#dash">11 Dashboards</a><a href="#plan">12 Plan</a>
+</div></nav>
+
+<main class="band"><div class="wrap">
+
+<h2 id="found">1. What already exists</h2>
+<p>Reviewed directly in the code (file names in brackets), on the version currently in the update package.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Area</th><th>What it does today</th></tr></thead>
+<tbody>
+<tr><td data-l="Area"><b>Digital Forms</b> <code>spar-docs.js</code>, <code>spar-forms.js</code></td><td data-l="Today">Six controlled IT forms (IT-F-001…006). Submissions go Draft → Pending → Processing → Receipt → Completed. Each form has approval and task stages. Approvers can be: department head, reporting manager, IT head, a role, a permission, a named person, or chosen by the requester. Receipt is confirmed with the person's password, an on-screen signature or a signed copy. Attachments, print in the controlled ISO layout, related forms.</td></tr>
+<tr><td data-l="Area"><b>Form designer</b> <code>spar-formdesign.js</code></td><td data-l="Today">No-code sections and fields: text, date, phone, long text, choose-one, tick boxes, single tick, person. Auto-fill from the employee, asset or SIM. "Show only when" rules. Stages with reminders and escalation. Draft and publish, with earlier versions kept so old records print as filled.</td></tr>
+<tr><td data-l="Area"><b>Blank forms and PDF</b> <code>forms/print.html</code>, <code>Build-Forms.ps1</code></td><td data-l="Today">Blank controlled forms published as PDF. Every record prints in its own form version.</td></tr>
+<tr><td data-l="Area"><b>Document Library</b> <code>spar-docs.js</code></td><td data-l="Today">Numbered, versioned documents with effective and review dates, owner, classification and audience by role. "Read and understood" acknowledgements, download log, link to a digital form.</td></tr>
+<tr><td data-l="Area"><b>Workflows and Approvals</b> <code>spar-workflow.js</code>, <code>index.html</code></td><td data-l="Today">Approval chains (<code>approvalWorkflows</code>, <code>workflowSteps</code>) by role and location for access requests, transfers and limit exceptions. Approvals inbox (<code>myPendingApprovals</code>). The requester can never approve their own request.</td></tr>
+<tr><td data-l="Area"><b>Notifications</b> <code>NotificationService.cs</code></td><td data-l="Today">In-app, push, e-mail, SMS and WhatsApp. 39 templates, personal settings, delivery log and retry. Reminders and escalation for forms and workflows, run on the server.</td></tr>
+<tr><td data-l="Area"><b>People</b></td><td data-l="Today">Employee master and employments (department, designation, location, <code>reportingManagerId</code>). Departments (<code>headUserId</code>), designations linked to departments, regions, locations. Transfers and separations update employments automatically.</td></tr>
+<tr><td data-l="Area"><b>Permissions</b></td><td data-l="Today">Permission groups, custom permissions per person, location tagging, IT/Maintenance divisions. Enforced on the server (<code>AccessRules</code>, <code>ScopeFilter</code>).</td></tr>
+<tr><td data-l="Area"><b>Budgets</b> <code>spar-budget.js</code>, <code>BudgetCalc.cs</code></td><td data-l="Today">Department, repair, maintenance, OPEX, cost-centre and <b>project</b> budgets. Draft → Department → Management → Finance → Active, with revisions. Commitment, actual spend, variance, thresholds and overrun policy.</td></tr>
+<tr><td data-l="Area"><b>Invoices</b> <code>spar-invoice.js</code></td><td data-l="Today">Register, department and finance approvals, payments, GRV, budget checks.</td></tr>
+<tr><td data-l="Area"><b>Asset purchase, disposal, gate pass</b> <code>spar-facility.js</code></td><td data-l="Today">Asset Purchase Requests: request → approve → order → receive. Disposal requests and write-off. Gate passes with approval and QR.</td></tr>
+<tr><td data-l="Area"><b>Suppliers</b></td><td data-l="Today">Supplier Master with contacts, bulk update from Excel.</td></tr>
+<tr><td data-l="Area"><b>Assets</b> <code>spar-scales.js</code> and others</td><td data-l="Today">Register, lifecycle stages and events, timeline, health score, QR labels, warranties, contracts and AMC, maintenance plans, IAS 16 depreciation, stocktake. Scale licences, certification, calibration, and repairs with cost lines for spare parts, labour, <b>travel</b>, service and other, plus cost approval.</td></tr>
+<tr><td data-l="Area"><b>Reports</b> <code>spar-report-*.js</code></td><td data-l="Today">Report framework with PDF, Excel and CSV. 11 asset reports, 17 helpdesk reports, employee and invoice reports, Helpdesk Analytics, and Report Maker (saved custom reports).</td></tr>
+<tr><td data-l="Area"><b>Dashboards</b></td><td data-l="Today">Home dashboard, a workspace page per module, Management Dashboards (CEO, Operations, Finance, HR, IT), plus invoice, budget, asset and helpdesk dashboards.</td></tr>
+<tr><td data-l="Area"><b>Search, audit, API</b></td><td data-l="Today">Global search (Ctrl+K) and "Find a screen". Audit log, plus a version history of every record (<code>/api/history</code>). API: <code>/api/data</code>, <code>/changes</code>, <code>/sync</code> (every write checked by the server rules), files, lookups, notifications, backups, imports.</td></tr>
+</tbody></table></div>
+
+<h2 id="map">2–5. Every requirement, with its verdict</h2>
+<p>Reuse means use as it is, extend means add to it, modify means change how it works, new means build. The tally at the top counts this table.</p>
+<div class="scroll"><table class="stack" id="req">
+<thead><tr><th>Requirement</th><th>Verdict</th><th>How</th></tr></thead>
+<tbody>
+<tr data-v="reuse"><td data-l="Need">Fill online, blank form download, print, PDF</td><td data-l="Verdict"></td><td data-l="How">Digital Forms and the controlled print layout already do this for every form version.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Audit history</td><td data-l="Verdict"></td><td data-l="How">Audit log plus record version history. Show it on the request page.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Employee records, departments, designations, locations</td><td data-l="Verdict"></td><td data-l="How">People module, unchanged. Approvers are derived from it (see positions).</td></tr>
+<tr data-v="reuse"><td data-l="Need">Notifications, reminders, escalation</td><td data-l="Verdict"></td><td data-l="How">Already run on the server for forms. They only need to resolve positions (listed under Modify).</td></tr>
+<tr data-v="reuse"><td data-l="Need">Budgets: budgeted / non-budgeted, allocation</td><td data-l="Verdict"></td><td data-l="How">Existing budgets, including project and cost-centre budgets, with commitment and overrun policy.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Procurement order and receipt</td><td data-l="Verdict"></td><td data-l="How">Asset Purchase Requests: order and receive steps. An approved CAPEX creates or links one.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Asset disposal requests</td><td data-l="Verdict"></td><td data-l="How">Existing Disposal module. The request form is its front door and starts a disposal request.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Vendors</td><td data-l="Verdict"></td><td data-l="How">Supplier Master. An approved vendor request creates the supplier.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Scale lifecycle, calibration, licences, certification</td><td data-l="Verdict"></td><td data-l="How">Regulated Equipment already covers this. No new asset work.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Repair history, maintenance, travel and spare-part costs</td><td data-l="Verdict"></td><td data-l="How">Asset repairs with cost lines (spare parts, labour, travel, service) and cost approval.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Asset timeline and health</td><td data-l="Verdict"></td><td data-l="How">Asset page timeline and health score.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Search</td><td data-l="Verdict"></td><td data-l="How">Global search. Add request numbers as one more source (small extend).</td></tr>
+<tr data-v="reuse"><td data-l="Need">Role and permission model</td><td data-l="Verdict"></td><td data-l="How">Permission groups decide who can start, design and administer requests (new permissions only).</td></tr>
+<tr data-v="reuse"><td data-l="Need">Report export and custom reports</td><td data-l="Verdict"></td><td data-l="How">Report framework and Report Maker.</td></tr>
+<tr data-v="reuse"><td data-l="Need">Requester cannot approve own request</td><td data-l="Verdict"></td><td data-l="How">Already enforced by the server (<code>FormRule</code>).</td></tr>
+<tr data-v="extend"><td data-l="Need">Request types without software changes</td><td data-l="Verdict"></td><td data-l="How">Form designer gains a <b>category</b> (CAPEX, OPEX, HR, Vendor, Operations, Marketing…) and a request number prefix. New types are configured, not coded.</td></tr>
+<tr data-v="extend"><td data-l="Need">Money, quantities and multiple line items</td><td data-l="Verdict"></td><td data-l="How">New field types in the designer: number, money, <b>line-item table</b> (item, qty, unit price, amount) with a computed total, and file upload per field.</td></tr>
+<tr data-v="extend"><td data-l="Need">Links to budget, asset, supplier, cost centre, department, location</td><td data-l="Verdict"></td><td data-l="How">"Look up" field type reading the existing lists, with the same access limits.</td></tr>
+<tr data-v="extend"><td data-l="Need">CEO only above a limit; skip steps when budgeted</td><td data-l="Verdict"></td><td data-l="How">Stage condition in the designer: include this stage when total &gt; X, budgeted = no, category = …</td></tr>
+<tr data-v="extend"><td data-l="Need">Approval timeline, workflow progress, SLA, activity feed</td><td data-l="Verdict"></td><td data-l="How">Reuse the ticket lifecycle bar and SLA bar on the request page. Per-stage target hours come from the stage's existing reminder setting.</td></tr>
+<tr data-v="extend"><td data-l="Need">One approvals inbox</td><td data-l="Verdict"></td><td data-l="How">Approvals inbox also lists waiting requests, alongside access and transfer approvals.</td></tr>
+<tr data-v="extend"><td data-l="Need">Budget commitment on approval</td><td data-l="Verdict"></td><td data-l="How">Approved request commits its amount to the chosen budget line; closure turns it into actual or releases it. Uses <code>BudgetCalc</code> rules.</td></tr>
+<tr data-v="extend"><td data-l="Need">Closure and capitalisation</td><td data-l="Verdict"></td><td data-l="How">Closure task stage records actual cost and, for CAPEX, creates asset records through the existing asset save.</td></tr>
+<tr data-v="modify"><td data-l="Need">Role-based approvers that follow role changes</td><td data-l="Verdict"></td><td data-l="How">Stages are fixed to a <code>userId</code> at submission today. Change them to keep a <b>position</b> and work out the current holder whenever the stage is shown, notified or acted on.</td></tr>
+<tr data-v="modify"><td data-l="Need">Server check of who may approve</td><td data-l="Verdict"></td><td data-l="How"><code>FormRule</code> must accept the position's current holder or an active delegate, and reject anyone else.</td></tr>
+<tr data-v="modify"><td data-l="Need">Head of department from People</td><td data-l="Verdict"></td><td data-l="How">Today it is a named person (<code>departments.headUserId</code>). Derive it from the head designation of the department; keep the named person only as an override.</td></tr>
+<tr data-v="modify"><td data-l="Need">Reminders and escalation to the right person</td><td data-l="Verdict"></td><td data-l="How">The server scan resolves positions and delegates before sending.</td></tr>
+<tr data-v="new"><td data-l="Need">Approval positions (Finance Manager, Regional Manager, CEO…)</td><td data-l="Verdict"></td><td data-l="How">A position is a rule over People data: designation, optionally department, and scope (requester's region or location, or company-wide), with a fallback position.</td></tr>
+<tr data-v="new"><td data-l="Need">Delegates, acting appointments, temporary roles</td><td data-l="Verdict"></td><td data-l="How">Dated delegations: position or person → delegate, from/to, reason, created by HR or the holder, recorded in the audit log.</td></tr>
+<tr data-v="new"><td data-l="Need">Backup approvers</td><td data-l="Verdict"></td><td data-l="How">Each position has an ordered backup list used when nobody holds it or the holder is inactive.</td></tr>
+<tr data-v="new"><td data-l="Need">Quotations and vendor comparison</td><td data-l="Verdict"></td><td data-l="How">Quotation section: supplier (from Supplier Master), amount, delivery, warranty, file, recommended flag, side-by-side comparison and a minimum-quotes rule.</td></tr>
+<tr data-v="new"><td data-l="Need">Request catalogue page</td><td data-l="Verdict"></td><td data-l="How">Cards by category to start any published request, with blank-form download beside each.</td></tr>
+</tbody></table></div>
+
+<h2 id="nav">6. Navigation: rename the module, keep every route</h2>
+<p>Documents becomes <b>Documents &amp; Requests</b>. Its workspace page holds:</p>
+<ul>
+<li><b>Request catalogue</b>: start CAPEX, OPEX, Recruitment, Vendor, Disposal, Training, Store improvement, Project, Marketing and future types</li>
+<li><b>My requests</b> and <b>Waiting for me</b> (the existing Digital Forms tabs)</li>
+<li><b>Document Library</b>, unchanged</li>
+<li><b>Request administration</b>: Form designer, Approval positions, Delegations</li>
+</ul>
+<p>The existing <code>eforms</code> and <code>doclib</code> routes, permissions and links stay. The Approvals inbox under Access shows requests too, so approvers have one place to look.</p>
+
+<h2 id="db">7. Data changes</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Record</th><th>Change</th><th>Server rule</th></tr></thead>
+<tbody>
+<tr><td data-l="Record"><code>approvalPositions</code> (new)</td><td data-l="Change">code, name, designationIds, departmentId (optional), scope (COMPANY / REGION / LOCATION / DEPARTMENT of the requester), backups [position or user], status</td><td data-l="Rule">Configuration list, permission <code>APPROVAL_POSITION_MANAGE</code></td></tr>
+<tr><td data-l="Record"><code>approverDelegations</code> (new)</td><td data-l="Change">fromPositionId or fromUserId, toUserId, from, to, reason, kind (DELEGATE / ACTING / TEMPORARY), status</td><td data-l="Rule">HR or the holder for their own position; dates required; never self-delegation</td></tr>
+<tr><td data-l="Record"><code>formDefinitions</code></td><td data-l="Change">category, numberPrefix; field types number, money, table, file, lookup; stage <code>assign.type = POSITION</code> and <code>condition</code></td><td data-l="Rule">Unchanged (<code>FORM_DESIGN</code>)</td></tr>
+<tr><td data-l="Record"><code>formSubmissions</code></td><td data-l="Change">steps keep positionId and record actedBy, actingFor; amount, currency, budgetId, supplierId, assetIds, quotations[]; links to purchase request, disposal or supplier created</td><td data-l="Rule"><code>FormRule</code> resolves positions and delegations</td></tr>
+<tr><td data-l="Record"><code>departments</code></td><td data-l="Change">headDesignationId (optional); headUserId stays as an override</td><td data-l="Rule">Unchanged</td></tr>
+<tr><td data-l="Record"><code>budgets</code></td><td data-l="Change">commitments from approved requests (same mechanism as invoices)</td><td data-l="Rule"><code>BudgetCalc</code> extended</td></tr>
+</tbody></table></div>
+<p>No new database tables: everything uses the existing record store, versioning and sync.</p>
+
+<h2 id="screens">8. Screen changes</h2>
+<ul>
+<li><b>Form designer</b>: category and number prefix; new field types; position picker and condition builder on each stage</li>
+<li><b>Request page</b>: lifecycle bar and SLA bar (reused from tickets); approval history with who acted and for whom; activity feed; quotation comparison; budget panel showing remaining before and after</li>
+<li><b>Request catalogue</b>: cards with Fill online and Blank form</li>
+<li><b>Approval positions</b>: list with the current holder resolved live, and a warning when nobody holds a position</li>
+<li><b>Delegations</b>: calendar of active and upcoming delegations; "Delegate my approvals" for holders on leave</li>
+<li><b>Approvals inbox</b>: requests added, with amount and time waiting</li>
+</ul>
+
+<h2 id="wf">9. Workflows, as configuration</h2>
+<p>CAPEX, drawn as it would be configured. A dashed station is conditional; red is the step that needs a new component.</p>
+<div class="route" aria-label="CAPEX workflow">
+<div class="st"><i></i><b>Requester</b><small>lines, budget line, quotations</small></div>
+<div class="st"><i></i><b>Head of Department</b><small>position</small></div>
+<div class="st"><i></i><b>Finance Manager</b><small>budget check</small></div>
+<div class="st new"><i></i><b>Procurement</b><small>quotation comparison</small></div>
+<div class="st cond"><i></i><b>COO</b><small>total &gt; COO limit</small></div>
+<div class="st cond"><i></i><b>CEO</b><small>over limit or not budgeted</small></div>
+<div class="st"><i></i><b>Order and receive</b><small>Asset Purchase Request</small></div>
+<div class="st"><i></i><b>Closure</b><small>actual cost, assets created</small></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Request</th><th>Stages (all positions, no named people)</th><th>Ends in</th></tr></thead>
+<tbody>
+<tr><td data-l="Request"><b>OPEX</b></td><td data-l="Stages">HOD → Finance Manager → CEO if over limit</td><td data-l="Ends in">Budget commitment</td></tr>
+<tr><td data-l="Request"><b>Recruitment</b></td><td data-l="Stages">HOD → HR Manager → Finance Manager (cost) → CEO if new headcount</td><td data-l="Ends in">Vacancy; on hire, the existing employee registration</td></tr>
+<tr><td data-l="Request"><b>Vendor</b></td><td data-l="Stages">Procurement → Finance Manager</td><td data-l="Ends in">Supplier Master record</td></tr>
+<tr><td data-l="Request"><b>Asset disposal</b></td><td data-l="Stages">HOD → Asset Officer → Finance Manager</td><td data-l="Ends in">Existing disposal request</td></tr>
+<tr><td data-l="Request"><b>Training</b></td><td data-l="Stages">Reporting manager → HR Manager → Finance if over limit</td><td data-l="Ends in">Training record on the employee</td></tr>
+<tr><td data-l="Request"><b>Store improvement</b></td><td data-l="Stages">Store Manager → Regional Manager (requester's region) → Operations Manager → COO if over limit</td><td data-l="Ends in">Maintenance ticket or project budget</td></tr>
+<tr><td data-l="Request"><b>Project</b></td><td data-l="Stages">HOD → Finance → COO → CEO</td><td data-l="Ends in">Project budget</td></tr>
+<tr><td data-l="Request"><b>Marketing</b></td><td data-l="Stages">Marketing Manager → Finance → COO if over limit</td><td data-l="Ends in">Budget commitment</td></tr>
+</tbody></table></div>
+<div class="note"><b>Replacement without reconfiguration.</b> When the Finance Manager leaves, is transferred or is inactive, the position resolves to whoever now holds the Finance Manager designation. If no one does, it falls to the backup. A delegation for the dates of leave sends the stage to the delegate, and the record shows "approved by X acting for Finance Manager".</div>
+
+<h2 id="reports">10. Reports</h2>
+<p>Asset, budget, invoice and supplier reports already exist and stay as they are. Report Maker gets requests as a data source. Only these are new:</p>
+<ul>
+<li><b>Request register</b>: every request with type, amount, status and current stage</li>
+<li><b>Approval turnaround</b>: time spent at each position, against the target</li>
+<li><b>Waiting approvals by position</b>: aging, including any with no holder</li>
+<li><b>CAPEX register</b>: approved vs. budget vs. actual, quotations used, closure status</li>
+<li><b>Delegation log</b>: who acted for whom, and when</li>
+</ul>
+
+<h2 id="dash">11. Dashboard changes</h2>
+<ul>
+<li><b>CEO tab</b>: CAPEX waiting for CEO (count and value), approvals past target</li>
+<li><b>Finance tab</b>: CAPEX and OPEX committed vs. budget, non-budgeted requests this year</li>
+<li><b>HR tab</b>: open recruitment requests, delegations active today</li>
+<li><b>Documents &amp; Requests workspace</b>: waiting for me, my open requests, positions without a holder</li>
+</ul>
+
+<h2 id="plan">12. Implementation plan</h2>
+<div class="phase">
+<div class="ph"><h4>1. Approver model</h4><div class="d">about 5 days</div><ul><li>Approval positions and backups</li><li>Delegations and acting</li><li>Live resolution in the browser and on the server</li><li>Head of department from designation</li></ul></div>
+<div class="ph"><h4>2. Form designer</h4><div class="d">about 5 days</div><ul><li>Number, money, line-item table, file, look-up fields</li><li>Stage conditions</li><li>Category and number prefix</li><li>Request catalogue and navigation</li></ul></div>
+<div class="ph"><h4>3. Request types</h4><div class="d">about 6 days</div><ul><li>CAPEX with quotations, budget commitment, procurement link and closure</li><li>OPEX, Recruitment, Vendor, Disposal, Training, Store improvement, Project, Marketing as configured forms</li></ul></div>
+<div class="ph"><h4>4. Visibility</h4><div class="d">about 3 days</div><ul><li>Request page timeline, SLA and history</li><li>Unified approvals inbox</li><li>Five reports and dashboard additions</li></ul></div>
+</div>
+<div class="note red"><b>Decisions needed before phase 1:</b> the CEO and COO amount limits for CAPEX and OPEX, and which designations are "Finance Manager", "HR Manager", "Regional Manager", "COO" and "CEO". If a designation doesn't exist yet in People, it must be added there, not as an approver list.</div>
+<p class="foot">Review of the SPAR Lifecycle code base, December 2026. Effort figures are estimates for one developer, including testing on the test site.</p>
+</div></main>
+
+<script>
+{
+  const V={reuse:['Reuse as is','var(--grey)'],extend:['Extend','var(--green2)'],modify:['Modify','var(--amber)'],new:['Build new','var(--red)']};
+  const rows=[...document.querySelectorAll('#req tbody tr')];
+  const n={reuse:0,extend:0,modify:0,new:0};
+  rows.forEach(r=>{const v=r.dataset.v;n[v]++;const c=r.cells[1];c.innerHTML='<span class="v '+v+'">'+V[v][0]+'</span>';});
+  const t=document.getElementById('tally'),k=document.getElementById('keys');
+  t.innerHTML=Object.keys(V).map(v=>'<div style="flex:'+n[v]+';background:'+V[v][1]+(v==='reuse'?';color:#111611':'')+'" title="'+V[v][0]+'">'+n[v]+'</div>').join('');
+  k.innerHTML=Object.keys(V).map(v=>'<span style="--c:'+V[v][1]+'">'+V[v][0]+': '+n[v]+' of '+rows.length+'</span>').join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAR – User guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  :root { --green:#00843E; --green-d:#006B32; --green-l:#E6F4EC; --red:#E4253A; --ink:#1E2421; --muted:#5A6560; --line:#DDE2DF; }
+  body { font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0 auto; max-width: 900px; padding: 0 16px; background:#fff; }
+  .cover { background: var(--green); color: #fff; padding: 26mm 16mm 16mm; margin: 0 -16px 0; border-bottom: 8mm solid var(--red); min-height: 230mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover .plate { background:#fff; border-radius:10px; padding:12px 18px; display:inline-block; align-self:flex-start }
+  .cover .plate img { height:50px; display:block }
+  .cover h1 { font-size: 28pt; line-height:1.15; margin:0 0 8pt; }
+  .cover p { font-size: 13pt; max-width: 130mm; opacity:.95 }
+  h2 { color: var(--green-d); font-size: 17pt; border-bottom: 3px solid var(--red); padding-bottom: 3pt; margin: 0 0 8pt; }
+  .section { page-break-before: always; padding-top: 4mm; }
+  .topic { page-break-inside: avoid; border: 1px solid var(--line); border-radius: 7px; padding: 9pt 11pt; margin: 0 0 9pt; }
+  .topic h3 { margin: 0 0 3pt; font-size: 12.5pt; }
+  .topic .sum { color: var(--muted); margin: 0 0 5pt; }
+  .topic ol { margin: 4pt 0; padding-left: 18pt; } .topic li { margin: 2pt 0; }
+  .tips { border-left: 3px solid #B3DCC3; padding-left: 8pt; color: var(--muted); font-size: 9.5pt; margin-top: 5pt; }
+  .shot { display:block; max-width: 115mm; max-height: 110mm; margin: 7pt auto 2pt; border: 1px solid var(--line); border-radius: 6px; }
+  .toc li { margin: 2pt 0; }
+  .faq p { margin: 0 0 7pt; }
+  .small { font-size: 9pt; color: var(--muted); }
+  @media screen { .cover { min-height: auto; border-radius: 0 0 8px 8px } .section { page-break-before: auto; margin-top: 18px } }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="plate"><img src="../icons/icon-192.png" alt="" style="height:50px"></div>
+  <div><h1 id="title">SPAR user guide</h1><p id="intro"></p></div>
+  <div class="small" style="color:#E6F4EC">SPAR Sri Lanka · <span id="ver"></span> · Screens show sample data.</div>
+</section>
+<section class="section"><h2>Contents</h2><ol class="toc" id="toc"></ol>
+  <p class="small">In the system, the <b>?</b> button at the top opens the Help Centre with the guides for your role, and lets you repeat the guided tour.</p></section>
+<div id="body"></div>
+<section class="section faq"><h2>Frequently asked questions</h2><div id="faq"></div></section>
+<script>
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  fetch('help-content.json', { cache: 'no-cache' }).then(r => r.json()).then(h => {
+    document.getElementById('title').textContent = h.title;
+    document.getElementById('intro').textContent = h.intro;
+    document.getElementById('ver').textContent = 'Version ' + h.version;
+    document.getElementById('toc').innerHTML = h.sections.map(s => `<li><b>${esc(s.title)}</b> – ${s.topics.map(t => esc(t.title)).join(' · ')}</li>`).join('');
+    document.getElementById('body').innerHTML = h.sections.map(s => `<section class="section"><h2>${esc(s.title)}</h2>${s.topics.map(t => `
+      <div class="topic"><h3>${esc(t.title)}</h3><p class="sum">${esc(t.summary || '')}</p>
+      ${t.steps ? `<ol>${t.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+      ${t.tips ? `<div class="tips">${t.tips.map(esc).join('<br>')}</div>` : ''}
+      ${t.image ? `<img class="shot" src="${esc(t.image)}" alt="">` : ''}</div>`).join('')}</section>`).join('');
+    document.getElementById('faq').innerHTML = h.faq.map(f => `<p><b>${esc(f.q)}</b><br>${esc(f.a)}</p>`).join('');
+    document.title = h.title;
+  });
+</script>
+</body>
+</html>

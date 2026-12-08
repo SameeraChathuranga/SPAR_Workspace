@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SaveMor Partner Portal – Installation and User Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  :root { --red:#EC303F; --red-d:#A3141F; --red-l:#FDECEE; --green:#00843E; --green-l:#E6F4EC; --ink:#1E2421; --muted:#5A6560; --line:#DDE2DF; --blue:#1B5B9E; --blue-l:#E8F0FA; --amber:#9A5B00; --amber-l:#FFF3DC; }
+  * { box-sizing: border-box; } body { font: 10pt/1.48 "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; }
+  h1 { font-size: 18pt; color: var(--red-d); margin: 0 0 6pt; border-bottom: 3pt solid var(--green); padding-bottom: 4pt; page-break-after: avoid; }
+  h2 { font-size: 13pt; color: var(--red-d); margin: 13pt 0 5pt; page-break-after: avoid; } h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+  p { margin: 0 0 6pt; } ul, ol { margin: 0 0 6pt; padding-left: 17pt; } li { margin: 2pt 0; }
+  .chapter { page-break-before: always; }
+  .cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #EC303F, #A3141F); color: #fff; margin: -16mm -15mm 0; padding: 26mm 20mm 18mm; border-bottom: 9mm solid var(--green); }
+  .cover .plate { background: #fff; border-radius: 10px; padding: 10px 14px; display: inline-block; align-self: flex-start; } .cover .plate img { height: 64px; display: block; }
+  .cover h1 { color: #fff; border: 0; font-size: 28pt; line-height: 1.15; } .cover .sub { font-size: 13pt; max-width: 150mm; } .cover .meta { font-size: 9.5pt; opacity: .92; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 9pt; font-size: 9pt; } tr { page-break-inside: avoid; }
+  th { background: var(--red-l); color: var(--red-d); text-align: left; padding: 4pt 5pt; border-bottom: 1.5pt solid var(--red); } td { padding: 4pt 5pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .step { display: flex; gap: 9pt; margin: 7pt 0; page-break-inside: avoid; } .step .n { flex: none; width: 21pt; height: 21pt; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 9.5pt; }
+  .term { background: #0F1A14; color: #DCEBE2; border-radius: 6pt; padding: 7pt 10pt; font: 8.8pt/1.45 Consolas, monospace; white-space: pre-wrap; margin: 5pt 0 8pt; border-left: 4pt solid var(--red); page-break-inside: avoid; }
+  .note, .tip, .warn { border-radius: 5pt; padding: 6pt 9pt; margin: 6pt 0; border-left: 4pt solid; page-break-inside: avoid; }
+  .note { background: var(--blue-l); border-color: var(--blue); } .tip { background: var(--green-l); border-color: var(--green); } .warn { background: var(--amber-l); border-color: var(--amber); }
+  .mono { font-family: Consolas, monospace; font-size: 8.8pt; background: #F0F2F1; padding: 0 3pt; border-radius: 3pt; } .ui { display: inline-block; border: 1px solid #B9C2BD; border-radius: 3pt; padding: 0 5pt; background: #F7F9F8; font-weight: 600; font-size: 9pt; } .path { font-weight: 600; color: var(--red-d); }
+  .toc { columns: 2; } .toc li { break-inside: avoid; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="plate"><img src="savemor-logo.jpg" alt="SPAR SaveMor"></div>
+  <div><h1>SaveMor Partner Portal</h1><div class="sub">Installation, set-up and user guide – SaveMor stores, SPAR IT and the retail-system vendor</div></div>
+  <div class="meta">SPAR Sri Lanka · IT Department · Version 1.0 · October 2026<br>For: IT administrators, SPAR IT service desk, SaveMor store owners and staff, vendor coordinators and agents</div>
+</section>
+
+<section class="chapter">
+  <h1>Contents</h1>
+  <ol class="toc">
+    <li>What the Partner Portal is</li><li>Install or update</li><li>First-time setup and settings</li><li>Internet access for stores and the vendor</li>
+    <li>Set up organisations, stores, teams and users</li><li>Catalogue, SLA targets and working hours</li><li>For SaveMor stores</li><li>For SPAR IT agents and supervisors</li>
+    <li>For the vendor</li><li>Reports and the report maker</li><li>System switch</li><li>Security, data protection and backups</li><li>Troubleshooting</li>
+  </ol>
+  <h1 style="margin-top:14pt">1. What the Partner Portal is</h1>
+  <p>A separate helpdesk for <b>SPAR SaveMor independent retailers</b>. It runs next to the corporate system but on its own:</p>
+  <table><tr><th style="width:24%">Separate</th><th>Shared</th></tr>
+    <tr><td>Windows service <span class="mono">SparHelpdesk</span>, web port 8090, its own users, sign-in, cookie, screens and API</td><td>The server PC and the SQL Server database <span class="mono">SPAR_Lifecycle</span>. Its data is in its own schema <span class="mono">hd</span>, which its SQL login can use; it cannot read the corporate data, and the corporate system does not read it.</td></tr></table>
+  <table><tr><th style="width:18%">Party</th><th>Role</th></tr>
+    <tr><td>SaveMor store (IR)</td><td>Customer: reports problems and requests, approves requests (owner), follows tickets, confirms and rates the result. Owners manage their own staff accounts.</td></tr>
+    <tr><td>SPAR IT</td><td>Service integrator and single point of contact: triage, fixes master data, network, accounts and hardware, hands software faults to the vendor, keeps the customer SLA.</td></tr>
+    <tr><td>Retail-system vendor (24 × 7)</td><td>Works the tickets SPAR passes to it, in the vendor workspace, against its own contract targets (UC).</td></tr></table>
+  <p>The design document <i>SaveMor_Partner_Helpdesk_Design.pdf</i> explains the operating model, SLAs and visibility rules in full.</p>
+</section>
+
+<section class="chapter">
+  <h1>2. Install or update</h1>
+  <p>Needs: the corporate system installed on the same PC (the database must exist), the update package folder, and a Windows account that is a SQL Server administrator.</p>
+  <h2>With SPAR Server Manager (recommended)</h2>
+  <div class="step"><div class="n">1</div><div>Open <b>SPAR-Manager.exe</b> from the new package folder with <span class="ui">Run as administrator</span>.</div></div>
+  <div class="step"><div class="n">2</div><div>Tab <span class="ui">Partner Portal</span> › leave port <b>8090</b> › tick <i>Restart the corporate service afterwards</i> if you want the system-switch button now (users are signed out for a moment – do it at a quiet time).</div></div>
+  <div class="step"><div class="n">3</div><div><span class="ui">Install / update Partner Portal</span> › confirm. The Log tab shows each step. At the end the <b>setup key</b> is shown (first install only).</div></div>
+  <p>For training, tick <i>Test instance</i>: service <span class="mono">SparHelpdeskTest</span>, port 8091, database <span class="mono">SPAR_Lifecycle_Test</span>; no e-mail is sent to people.</p>
+  <h2>With PowerShell</h2>
+  <div class="term">PS&gt; cd D:\SPAR-Updates\2026-10-17
+PS&gt; .\Install-Helpdesk.ps1                     # live: SparHelpdesk, port 8090
+PS&gt; .\Install-Helpdesk.ps1 -RestartCorporate   # also restart the corporate service for the switch button
+PS&gt; .\Install-Helpdesk.ps1 -Test               # test instance on port 8091</div>
+  <h2>What the installer does</h2>
+  <ol><li>Copies the program to <span class="mono">C:\SPAR\Helpdesk</span> (settings and App_Data are kept on updates).</li>
+    <li>Creates the service with its own Windows account <span class="mono">NT SERVICE\SparHelpdesk</span>; that account may write only to App_Data.</li>
+    <li>Creates the SQL login for that account, a database user that owns schema <span class="mono">hd</span> only, and allows it to create its own tables. No rights on the corporate data.</li>
+    <li>Writes <span class="mono">appsettings.Production.json</span> (connection, port, test/live mode) and the shared <b>system-switch secret</b> in both systems' settings (the corporate file is backed up first as <span class="mono">.before-helpdesk</span>).</li>
+    <li>Opens port 8090 on the office network only (Domain / Private), starts the service and checks it answers.</li></ol>
+  <div class="tip"><b>Updates:</b> run the same button / script from the new package. The data, settings and users stay. The database backup that already runs every night includes the helpdesk data.</div>
+</section>
+
+<section class="chapter">
+  <h1>3. First-time setup and settings</h1>
+  <div class="step"><div class="n">1</div><div>Open <span class="mono">http://localhost:8090</span> on the server. Enter the <b>setup key</b>, your name, a user name, e-mail and password. You become the first <b>SPAR IT administrator</b>.</div></div>
+  <div class="step"><div class="n">2</div><div><span class="path">Admin › E-mail</span>: SMTP server (Microsoft 365: <span class="mono">smtp.office365.com</span>, port 587, TLS), sender mailbox and password › <span class="ui">Save</span> › <span class="ui">Send test</span>. E-mail is needed for invitations, sign-in codes, password resets and notifications.</div></div>
+  <div class="step"><div class="n">3</div><div><span class="path">Admin › General</span>: <b>Public address</b> (e.g. <span class="mono">https://helpdesk.sparsl.com</span>) – used in every e-mail link; on-call e-mail addresses; auto-close days; major-incident alert; e-mail sign-in codes; out-of-hours routing to the vendor.</div></div>
+  <div class="step"><div class="n">4</div><div><span class="path">Admin › Branding</span>: the official SPAR SaveMor logo is built in. Change texts or colours if needed.</div></div>
+  <div class="note"><b>Until e-mail is set up</b>, inviting a person shows the invitation link once on screen – pass it on privately (not in a group chat). Sign-in codes are only required once e-mail works.</div>
+  <h1 style="margin-top:14pt">4. Internet access for stores and the vendor</h1>
+  <p>Stores and the vendor are outside the office. Publish <b>only the Partner Portal</b>, on HTTPS, with Cloudflare Tunnel – no router port is opened and the corporate system stays internal.</p>
+  <div class="step"><div class="n">1</div><div>Cloudflare dashboard › <span class="path">Zero Trust › Networks › Tunnels</span> › <span class="ui">Create a tunnel</span> › <b>Cloudflared</b> › name <i>spar-helpdesk</i>. Install the connector on the server with the command shown (PowerShell as Administrator).</div></div>
+  <div class="step"><div class="n">2</div><div><span class="ui">Public Hostname</span>: subdomain <span class="mono">helpdesk</span>, domain <span class="mono">sparsl.com</span>, type <b>HTTP</b>, URL <span class="mono">localhost:8090</span> › Save. Cloudflare provides and renews the certificate.</div></div>
+  <div class="step"><div class="n">3</div><div>Recommended: Cloudflare <b>WAF</b> rate limiting on <span class="mono">/api/auth/*</span> and blocking countries you never serve. The helpdesk itself also limits sign-in attempts, locks accounts after 5 failures and asks privileged and partner users for an e-mail code on new devices.</div></div>
+  <div class="step"><div class="n">4</div><div>Enter <span class="mono">https://helpdesk.sparsl.com</span> in <span class="path">Admin › General › Public address</span>. Test from a phone on mobile data.</div></div>
+  <div class="warn"><b>Never</b> give stores a plain http:// internet address, and never forward port 8090 on the router.</div>
+</section>
+
+<section class="chapter">
+  <h1>5. Set up organisations, stores, teams and users</h1>
+  <table><tr><th style="width:28%">Where</th><th>What</th></tr>
+    <tr><td><span class="path">Admin › Organisations</span></td><td>Rename <i>Retail system vendor (rename)</i> to the vendor company. Add each SaveMor retailer as type <b>IR</b> (company name, support plan STANDARD or PREMIUM, contact).</td></tr>
+    <tr><td><span class="path">Admin › Stores</span></td><td>Each SaveMor store: IR organisation, store code, name, address, phone, opening hours, go-live date.</td></tr>
+    <tr><td><span class="path">Admin › Store devices</span></td><td>Tills, PIN pads, printers, scales, back-office PC / server, router, UPS – model, serial, software version, IP. SPAR IT and the vendor see them on every ticket of the store.</td></tr>
+    <tr><td><span class="path">Users</span> › <span class="ui">Invite a person</span></td><td>SPAR IT agents / supervisors / administrators; the vendor coordinator; each store's <b>owner</b>. Owners and vendor coordinators then invite their own people (store managers and staff; vendor agents).</td></tr>
+    <tr><td><span class="path">Admin › Teams</span> › Members</td><td>Put people into <i>Service desk (Level 1)</i>, <i>Master data team</i>, <i>Network team</i>, <i>Field and hardware support</i>; vendor agents into <i>Vendor 24 x 7 support</i>. New tickets notify the team.</td></tr>
+    <tr><td><span class="path">Users</span> › Edit › On call</td><td>Tick for SPAR IT people who receive urgent (P1) and after-hours alerts.</td></tr></table>
+  <h2>Roles</h2>
+  <table><tr><th>Role</th><th>Can</th></tr>
+    <tr><td>Store staff</td><td>Raise tickets for their store(s); see their own tickets; reply, confirm, rate.</td></tr>
+    <tr><td>Store manager</td><td>As staff, plus all tickets of their stores, approve staff requests, store reports.</td></tr>
+    <tr><td>Store owner</td><td>Everything of the organisation; approve requests; invite / switch off their people; reports and report maker; store list.</td></tr>
+    <tr><td>Vendor agent / coordinator</td><td>Tickets passed to the vendor; accept, workaround, fix, return; partner chat with SPAR. Coordinator: all vendor tickets, UC reports, vendor users.</td></tr>
+    <tr><td>SPAR IT agent / supervisor / administrator</td><td>All tickets and actions. Supervisor: users, major incidents, catalogue, stores. Administrator: everything incl. settings, SLA, hours, branding.</td></tr></table>
+  <h1 style="margin-top:14pt">6. Catalogue, SLA targets and working hours</h1>
+  <ul><li><span class="path">Admin › Services</span> and <span class="path">Issue types and forms</span>: 8 services and 39 issue types are ready (POS, card payments, back office, master data, network, hardware, accounts, other). Each type has keywords (for smart assist), a default impact, request form fields, owner approval and a target for requests.</li>
+    <li><span class="path">Admin › SLA / UC targets</span>: customer SLA per support plan and priority, vendor UC targets (response, workaround, permanent fix). Minutes; "all hours" = 24 × 7.</li>
+    <li><span class="path">Admin › Hours and holidays</span>: SPAR service-desk hours (default Mon–Sat 08:00–18:00) and Sri Lanka public / Poya holidays (2026 and some 2027 dates included – add later years from the gazette).</li>
+    <li>Outside the hours, P1 / P2 POS and back-office incidents go straight to the vendor's 24 × 7 queue and on-call people are alerted (switch off in <span class="path">Admin › General</span>).</li></ul>
+</section>
+
+<section class="chapter">
+  <h1>7. For SaveMor stores</h1>
+  <div class="step"><div class="n">1</div><div>Open the helpdesk address, sign in with your user name (or e-mail) and password. Forgot it? <span class="ui">Forgot your password?</span> sends a reset link to your e-mail.</div></div>
+  <div class="step"><div class="n">2</div><div><b>Report a problem</b>: tap the area (POS, Card payments, Back office, Master data, Network, Hardware, Accounts, Other) and what it is about (e.g. Receipt printer, Price change).</div></div>
+  <div class="step"><div class="n">3</div><div>Write a short title and what happened. <b>Smart assist</b> suggests the right type, shows if the same problem is already open at your store, and offers quick fixes – try them first.</div></div>
+  <div class="step"><div class="n">4</div><div>Fill in the details asked (till number; for a price change the item code, new price and effective date – an error message only if one is shown). Choose how the store is affected – <b>The store cannot trade</b> is the most urgent: also phone the SPAR IT service desk. A <b>call-back number is required on every ticket</b>.</div></div>
+  <div class="step"><div class="n">5</div><div>Add a photo of the error or device and <span class="ui">Send to SPAR IT</span>. You see the ticket number and when we will respond.</div></div>
+  <h2>Follow and close</h2>
+  <ul><li><b>Home</b> shows open tickets and anything waiting for you: a question from SPAR IT, a request to approve (owners / managers), or a resolved ticket to confirm.</li>
+    <li>Reply in the ticket – the SLA clock pauses only while SPAR IT waits for your answer.</li>
+    <li>When resolved: <span class="ui">Solved – confirm and rate</span> (1–5 stars) or <span class="ui">Still not working</span> (within 7 days). Resolved tickets close by themselves after 3 days.</li>
+    <li><b>Self-help</b>: search quick fixes. <b>Owners</b>: <i>Our users</i> (invite, switch off leavers), <i>Our stores</i>, <i>Reports</i>.</li></ul>
+  <h1 style="margin-top:14pt">8. For SPAR IT agents and supervisors</h1>
+  <ul><li><b>Dashboard</b>: open, unassigned, breaching soon, with the vendor, mine, major incidents, plus 30-day SLA, response, resolution, vendor UC, satisfaction and first-contact resolution.</li>
+    <li><b>Ticket workspace</b>: three conversations – <b>Store conversation</b> (the store sees it), <b>SPAR ↔ vendor</b>, <b>SPAR internal</b>. SLA bars for the customer and the vendor; store devices; smart-assist history ("solved before").</li>
+    <li>Actions: <span class="ui">Take it</span>, <span class="ui">Assign</span>, <span class="ui">Ask the store</span> (pauses the SLA), <span class="ui">Hand off to vendor</span> (summary required; option to let the vendor reply to the store), <span class="ui">Change priority</span> (reason shown to the store), <span class="ui">Change category</span>, <span class="ui">Resolve</span> (resolution code and text), <span class="ui">Duplicate of</span>, <span class="ui">Cancel</span>, <span class="ui">Reopen</span>, <span class="ui">Create knowledge article</span>.</li>
+    <li><b>Major incident</b> (supervisor): when the system warns that several stores report the same service, declare the master ticket, link the store tickets and post updates once – every store gets them. Post a <b>Service status</b> banner for outages and planned maintenance.</li>
+    <li><b>New ticket</b> for a store that phones or walks in: choose the store, the person and how it was received.</li>
+    <li><b>Knowledge</b>: write articles for stores (public), the vendor (partner) or SPAR IT (internal). Public articles by agents are reviewed by a supervisor.</li></ul>
+</section>
+
+<section class="chapter">
+  <h1>9. For the vendor</h1>
+  <ul><li>Sign in (an e-mail code is asked on a new device). <b>Dashboard</b>: tickets waiting to be accepted, your queue, breaching soon; coordinators also see UC performance.</li>
+    <li>Open a ticket: you see the store conversation (read only unless SPAR allowed direct replies), the SPAR ↔ vendor chat, the store's devices and your UC clock.</li>
+    <li><span class="ui">Accept</span> (with your reference number) – this meets the response target. <span class="ui">Give workaround</span> restores service; <span class="ui">Permanent fix</span> completes your part. SPAR IT then checks with the store and resolves.</li>
+    <li><span class="ui">Return to SPAR IT</span> when the cause is not the POS / back-office software (e.g. network, master data, hardware), with the reason.</li>
+    <li>Write knowledge articles for SPAR and stores – SPAR approves them.</li></ul>
+  <h1 style="margin-top:14pt">10. Reports and the report maker</h1>
+  <ul><li><b>Reports</b>: one filter bar (period, IR organisation, store, service, priority, type, team, vendor, status) with KPIs – SLA met, first response, resolution time, satisfaction, reopened, first-contact resolution, major incidents – the vendor UC section, the daily trend and breakdowns. Each person sees only what they may: owners their organisation, vendor coordinators the vendor's tickets.</li>
+    <li><b>Report maker</b>: tick columns, add filters (is, contains, greater / less, on / after / before, last N days, empty), group and total (count, sum, average, highest, lowest), sort; <span class="ui">Run report</span>, Excel, Print, <span class="ui">Save…</span> (private or shared with your organisation).</li></ul>
+  <h1 style="margin-top:14pt">11. System switch</h1>
+  <ul><li>SPAR IT staff switch between the corporate system and the Partner Portal with one click – <span class="ui">SaveMor Partner Portal ↗</span> in the corporate top bar, <span class="ui">Corporate system</span> in the helpdesk – without signing in again.</li>
+    <li>Set-up: the installer writes the shared secret into both systems' settings. An administrator links each SPAR IT person: helpdesk <span class="path">Users</span> › Edit › <i>Linked corporate user name</i> = their corporate user name. The corporate service must have restarted once after installation.</li>
+    <li>The switch uses a signed token that works once and expires in 60 seconds. Store and vendor users never see it and cannot reach the corporate system.</li></ul>
+</section>
+
+<section class="chapter">
+  <h1>12. Security, data protection and backups</h1>
+  <table><tr><th style="width:26%">Protection</th><th>How</th></tr>
+    <tr><td>Separation</td><td>Own service, port, users, cookie and API; SQL login with rights only on schema <span class="mono">hd</span>.</td></tr>
+    <tr><td>Who sees what</td><td>Checked on the server for every request: stores only their organisation (staff only their own tickets), the vendor only tickets passed to it, internal notes only SPAR IT, partner chat only SPAR and the vendor; attachments follow their message.</td></tr>
+    <tr><td>Sign-in</td><td>PBKDF2-SHA256 passwords, lockout after 5 failures, rate limits, e-mail code on new devices for SPAR IT, vendor users and store owners, invitation and reset links that work once.</td></tr>
+    <tr><td>Browser</td><td>Strict Content-Security-Policy (no inline scripts), no framing, HttpOnly SameSite cookies, a custom header on every change.</td></tr>
+    <tr><td>Files</td><td>Pictures, PDF, text and Office files without macros only, checked by content; max 10 MB each.</td></tr>
+    <tr><td>Audit</td><td><span class="path">Admin › Audit log</span>: every sign-in, change and action with the IP address.</td></tr>
+    <tr><td>PDPA No. 9 of 2022</td><td>Only names, work e-mail and mobile are kept; owners review their users every quarter; ask SPAR IT for a copy, correction or removal.</td></tr>
+    <tr><td>Backups</td><td>The helpdesk data is in the same database – the nightly SQL backup and the backup before each update cover it.</td></tr></table>
+  <h1 style="margin-top:14pt">13. Troubleshooting</h1>
+  <table><tr><th style="width:36%">Symptom</th><th>Fix</th></tr>
+    <tr><td>Installer: <i>The database does not exist</i></td><td>Install the corporate system first (it creates <span class="mono">SPAR_Lifecycle</span>).</td></tr>
+    <tr><td>Installer: <i>Could not create the SQL login</i></td><td>Run as a Windows user who is a SQL Server administrator.</td></tr>
+    <tr><td><i>The helpdesk is not available</i> / 503</td><td>The service is starting or SQL Server is stopped. Start <b>SQL Server (SQLEXPRESS)</b>, then the helpdesk (Manager › Partner Portal › Start).</td></tr>
+    <tr><td>No e-mails arrive</td><td><span class="path">Admin › E-mail</span> › Send test; <span class="path">Sent messages</span> shows errors. On the test instance messages are SKIPPED on purpose.</td></tr>
+    <tr><td>E-mail links point to localhost</td><td>Set <span class="path">Admin › General › Public address</span>.</td></tr>
+    <tr><td>Switch button missing in the corporate system</td><td>Restart the corporate service once after installing the helpdesk; check the person has the helpdesk or user-accounts permission there and is linked in helpdesk Users.</td></tr>
+    <tr><td><i>Your corporate account is not linked</i></td><td>Helpdesk Users › Edit › Linked corporate user name.</td></tr>
+    <tr><td>Stores cannot open the address</td><td>Check the Cloudflare tunnel status (connector healthy) and the Public Hostname <span class="mono">localhost:8090</span>.</td></tr></table>
+</section>
+</body>
+</html>

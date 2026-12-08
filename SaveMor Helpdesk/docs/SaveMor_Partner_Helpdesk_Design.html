@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SaveMor Partner Portal – Solution Design</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --red:#EC303F; --red-d:#A3141F; --red-l:#FDECEE; --green:#00843E; --green-d:#006B32; --green-l:#E6F4EC; --ink:#1E2421; --muted:#5A6560; --line:#DDE2DF; --blue:#1B5B9E; --blue-l:#E8F0FA; --amber:#9A5B00; --amber-l:#FFF3DC; --violet:#5B3FA0; --violet-l:#EFEAF8; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.48 "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  h1 { font-size: 18pt; color: var(--red-d); margin: 0 0 6pt; border-bottom: 3pt solid var(--green); padding-bottom: 4pt; page-break-after: avoid; }
+  h2 { font-size: 13pt; color: var(--red-d); margin: 14pt 0 5pt; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+  p { margin: 0 0 6pt; } ul { margin: 0 0 6pt; padding-left: 16pt; } li { margin: 1.5pt 0; }
+  .chapter { page-break-before: always; }
+  .cover { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #EC303F, #A3141F); color: #fff; margin: -16mm -15mm 0; padding: 26mm 20mm 18mm; border-bottom: 9mm solid var(--green); }
+  .cover .plates { display: flex; gap: 12px; align-items: center; }
+  .cover .plate { background: #fff; border-radius: 10px; padding: 10px 14px; }
+  .cover .plate img { height: 58px; display: block; }
+  .cover h1 { color: #fff; border: 0; font-size: 28pt; line-height: 1.15; margin: 0 0 8pt; }
+  .cover .sub { font-size: 13pt; opacity: .95; max-width: 150mm; }
+  .cover .meta { font-size: 9.5pt; opacity: .92; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 9pt; font-size: 9pt; }
+  tr { page-break-inside: avoid; }
+  th { background: var(--red-l); color: var(--red-d); text-align: left; padding: 4pt 5pt; border-bottom: 1.5pt solid var(--red); vertical-align: bottom; }
+  td { padding: 4pt 5pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.c, th.c { text-align: center; }
+  .note, .tip, .warn, .decide { border-radius: 5pt; padding: 6pt 9pt; margin: 6pt 0; page-break-inside: avoid; border-left: 4pt solid; }
+  .note { background: var(--blue-l); border-color: var(--blue); } .tip { background: var(--green-l); border-color: var(--green); } .warn { background: var(--amber-l); border-color: var(--amber); }
+  .decide { background: var(--violet-l); border-color: var(--violet); }
+  .fig { border: 1px solid var(--line); border-radius: 6pt; padding: 8pt; margin: 6pt 0 9pt; page-break-inside: avoid; }
+  .fig .cap { font-size: 8.3pt; color: var(--muted); margin-top: 5pt; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .small { font-size: 8.6pt; color: var(--muted); }
+  .k { display: inline-block; padding: 0 5pt; border-radius: 8pt; font-size: 8pt; font-weight: 700; color: #fff; }
+  .k.ir { background: var(--red); } .k.sp { background: var(--green); } .k.vd { background: var(--blue); } .k.ad { background: var(--violet); }
+  .y { color: var(--green-d); font-weight: 700; } .n { color: #B42318; } .p { color: var(--amber); font-weight: 600; }
+  .toc { columns: 2; column-gap: 16pt; } .toc li { break-inside: avoid; }
+  .mono { font-family: Consolas, monospace; font-size: 8.6pt; background: #F0F2F1; padding: 0 3pt; border-radius: 3pt; }
+  .footer-note { color: var(--muted); font-size: 8pt; margin-top: 14pt; border-top: 1px solid var(--line); padding-top: 5pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="plates"><div class="plate"><img src="savemor-logo.jpg" alt="SPAR SaveMor"></div><div class="plate"><img src="spar-logo.png" alt="SPAR"></div></div>
+  <div>
+    <h1>SaveMor Partner Portal</h1>
+    <div class="sub">Solution design – a separate, international-standard service desk for SPAR SaveMor independent retailers, run by SPAR IT as service integrator with the 24 × 7 retail-system vendor</div>
+  </div>
+  <div class="meta">SPAR Sri Lanka · IT Department<br>Design version 1.0 (for approval) · 16 October 2026<br>Audience: Head of IT, SPAR IT service desk, SaveMor business team, retail-system vendor</div>
+</section>
+
+<section class="chapter">
+  <h1>Summary</h1>
+  <p><b>The decision:</b> SPAR SaveMor gets its <b>own helpdesk system</b>, the <b>SaveMor Partner Portal</b>. It is separate from the corporate Employee Lifecycle, Asset and Helpdesk system in its web address, application service, user accounts, screens, API and sign-in. It shares only the <b>SQL Server database</b>, in its own protected area (schema <span class="mono">hd</span>), so there is one backup and one server to run. The SaveMor changes made inside the corporate system in October 2026 are removed again. The corporate system stays purely for SPAR staff.</p>
+  <h2>What the new system does</h2>
+  <ul>
+    <li><b>IR customers</b> (independent retailers) raise and follow issues for their stores: POS, payments, back office, master data, network, hardware and accounts. They see only their own organisation's stores.</li>
+    <li><b>SPAR IT</b> is the <b>service integrator</b> and single point of contact. It triages, fixes what it owns (master data, network, accounts, hardware) and hands software faults to the vendor.</li>
+    <li><b>The retail-system vendor</b> (24 × 7) works the tickets assigned to it in its own <b>vendor workspace</b>, against its own contract SLA. SPAR IT watches every hand-off.</li>
+    <li>Built on international practice: <b>ITIL 4</b> (incident, service request, problem, knowledge, service level, supplier, major incident, change), <b>ISO/IEC 20000-1:2018</b> service management, <b>ISO/IEC 27001:2022</b> security, <b>ISO 10002</b> complaint handling, <b>Sri Lanka PDPA No. 9 of 2022</b>, <b>WCAG 2.1 AA</b> accessibility and <b>OWASP ASVS L2</b> application security.</li>
+    <li><b>System switch:</b> SPAR IT staff move between the corporate system and the Partner Portal with one click and no second password. Nobody else sees the switch.</li>
+  </ul>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Parties and operating model (SIAM)</li><li>Architecture: separate system, one database</li><li>Workspaces and screens</li><li>Organisations and users (user module)</li>
+    <li>Service catalogue and request forms</li><li>Ticket lifecycle and routing</li><li>Hand-off to the 24 × 7 vendor</li><li>Who sees what (visibility)</li>
+    <li>Priorities and SLAs (customer SLA, vendor UC, internal OLA)</li><li>Knowledge, smart assist and major incidents</li><li>Notifications</li><li>Reports and dashboards</li>
+    <li>Security and data protection</li><li>System switch and corporate link</li><li>Removing SaveMor from the corporate system</li><li>Deployment and operations</li>
+    <li>Delivery plan and acceptance</li><li>Decisions needed</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h1>1. Parties and operating model</h1>
+  <p>The model is <b>SIAM</b> (Service Integration and Management, as used with ITIL 4). There are three parties, and SPAR IT holds the relationship with the customer.</p>
+  <table>
+    <tr><th style="width:18%">Party</th><th style="width:30%">Role</th><th>In the system</th></tr>
+    <tr><td><span class="k ir">IR</span> SaveMor independent retailer</td><td>Customer. Owns one or more SaveMor stores.</td><td>Organisation with stores (sites) and users: IR Owner, Store Manager, Store Staff. Raises tickets, approves requests, confirms resolution, rates the service.</td></tr>
+    <tr><td><span class="k sp">SPAR IT</span> service integrator</td><td>Service provider and single point of contact (Level 1). Owns the customer SLA, master data, network, accounts and hardware coordination.</td><td>Agents, resolver teams (Master data, Network, Field and hardware), supervisor, service owner, administrators.</td></tr>
+    <tr><td><span class="k vd">Vendor</span> retail-system vendor (24 × 7)</td><td>Supplier (Level 2/3) for the POS and back-office software, under an underpinning contract (UC).</td><td>Vendor organisation with coordinator and agents. Sees and works only the tickets assigned to it. Owns the vendor SLA clock.</td></tr>
+    <tr><td>Other suppliers (optional)</td><td>Hardware repair, ISP, payment-terminal bank</td><td>Same vendor workspace, one organisation each (phase 2).</td></tr>
+  </table>
+  <h2>Who does what (RACI)</h2>
+  <table>
+    <tr><th>Activity</th><th class="c">IR</th><th class="c">SPAR IT L1</th><th class="c">SPAR resolver teams</th><th class="c">Vendor</th><th class="c">SPAR service owner</th></tr>
+    <tr><td>Raise incident / request</td><td class="c">R</td><td class="c">R (phone / walk-in)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+    <tr><td>Triage, priority, first response</td><td class="c">C</td><td class="c">A/R</td><td class="c">C</td><td class="c">I</td><td class="c">–</td></tr>
+    <tr><td>Fix master data, network, accounts</td><td class="c">I</td><td class="c">A</td><td class="c">R</td><td class="c">–</td><td class="c">–</td></tr>
+    <tr><td>Fix POS / back-office software</td><td class="c">I</td><td class="c">A</td><td class="c">C</td><td class="c">R</td><td class="c">I</td></tr>
+    <tr><td>Out-of-hours P1 / P2 (store cannot trade)</td><td class="c">R (raises)</td><td class="c">I (on-call)</td><td class="c">–</td><td class="c">A/R</td><td class="c">I</td></tr>
+    <tr><td>Confirm resolution, rate the service</td><td class="c">R</td><td class="c">A</td><td class="c">–</td><td class="c">I</td><td class="c">I</td></tr>
+    <tr><td>Problem (root cause) and known errors</td><td class="c">I</td><td class="c">C</td><td class="c">R</td><td class="c">R</td><td class="c">A</td></tr>
+    <tr><td>Monthly service review (SLA, UC, CSAT)</td><td class="c">I</td><td class="c">C</td><td class="c">C</td><td class="c">C</td><td class="c">A/R</td></tr>
+  </table>
+  <p class="small">R = responsible, A = accountable, C = consulted, I = informed.</p>
+</section>
+
+<section class="chapter">
+  <h1>2. Architecture: separate system, one database</h1>
+  <div class="fig"><svg viewBox="0 0 1000 470" font-family="Segoe UI,Arial" font-size="13">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4a43"/></marker></defs>
+    <rect x="10" y="10" width="980" height="120" rx="10" fill="#FDECEE" stroke="#EC303F" stroke-dasharray="6 4"/><text x="22" y="30" font-weight="700" fill="#A3141F">INTERNET – partners</text>
+    <rect x="30" y="45" width="170" height="70" rx="8" fill="#fff" stroke="#EC303F" stroke-width="2"/><text x="115" y="72" text-anchor="middle" font-weight="700">IR stores</text><text x="115" y="92" text-anchor="middle" font-size="11" fill="#5A6560">browser / phone</text>
+    <rect x="220" y="45" width="190" height="70" rx="8" fill="#fff" stroke="#1B5B9E" stroke-width="2"/><text x="315" y="72" text-anchor="middle" font-weight="700">Vendor 24 × 7</text><text x="315" y="92" text-anchor="middle" font-size="11" fill="#5A6560">browser · e-mail · API (ph. 2)</text>
+    <rect x="520" y="45" width="300" height="70" rx="8" fill="#fff" stroke="#E07A00" stroke-width="2"/><text x="670" y="70" text-anchor="middle" font-weight="700">Cloudflare (TLS, WAF, tunnel)</text><text x="670" y="90" text-anchor="middle" font-size="11" fill="#5A6560">https://helpdesk.sparsl.com – no open router port</text>
+    <line x1="200" y1="80" x2="518" y2="80" stroke="#3d4a43" stroke-width="1.6" marker-end="url(#a)"/>
+    <rect x="10" y="150" width="980" height="310" rx="10" fill="#F4F8F5" stroke="#00843E" stroke-dasharray="6 4"/><text x="22" y="170" font-weight="700" fill="#006B32">SPAR SERVER (office network)</text>
+    <rect x="520" y="185" width="300" height="100" rx="8" fill="#fff" stroke="#EC303F" stroke-width="2.5"/><text x="670" y="210" text-anchor="middle" font-weight="700" fill="#A3141F">SaveMor Partner Portal</text><text x="670" y="230" text-anchor="middle" font-size="11">new Windows service SparHelpdesk · port 8090</text><text x="670" y="248" text-anchor="middle" font-size="11">own API /api · own users · own cookie</text><text x="670" y="266" text-anchor="middle" font-size="11">customer, agent, vendor, admin workspaces</text>
+    <line x1="670" y1="117" x2="670" y2="183" stroke="#3d4a43" stroke-width="1.6" marker-end="url(#a)"/><text x="680" y="143" font-size="11" fill="#5A6560">tunnel → localhost:8090</text>
+    <rect x="40" y="185" width="300" height="100" rx="8" fill="#fff" stroke="#00843E" stroke-width="2.5"/><text x="190" y="210" text-anchor="middle" font-weight="700" fill="#006B32">Corporate system (unchanged)</text><text x="190" y="230" text-anchor="middle" font-size="11">service SparLifecycle · port 80 · LAN / VPN only</text><text x="190" y="248" text-anchor="middle" font-size="11">SPAR staff only – no SaveMor screens</text><text x="190" y="266" text-anchor="middle" font-size="11">SPAR staff PCs</text>
+    <line x1="342" y1="225" x2="518" y2="225" stroke="#5B3FA0" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/><line x1="518" y1="245" x2="342" y2="245" stroke="#5B3FA0" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#a)"/><text x="430" y="216" text-anchor="middle" font-size="11" fill="#5B3FA0">system switch</text><text x="430" y="262" text-anchor="middle" font-size="11" fill="#5B3FA0">(one-time signed hand-off)</text>
+    <rect x="250" y="320" width="500" height="120" rx="8" fill="#fff" stroke="#3d4a43" stroke-width="2"/><text x="500" y="342" text-anchor="middle" font-weight="700">SQL Server – database SPAR_Lifecycle (one backup)</text>
+    <rect x="270" y="355" width="210" height="70" rx="6" fill="#E6F4EC" stroke="#00843E"/><text x="375" y="380" text-anchor="middle" font-weight="700" fill="#006B32">schema dbo</text><text x="375" y="400" text-anchor="middle" font-size="11">corporate data · login spar_app</text>
+    <rect x="520" y="355" width="210" height="70" rx="6" fill="#FDECEE" stroke="#EC303F"/><text x="625" y="380" text-anchor="middle" font-weight="700" fill="#A3141F">schema hd</text><text x="625" y="400" text-anchor="middle" font-size="11">helpdesk data · login hd_app</text>
+    <line x1="190" y1="287" x2="350" y2="353" stroke="#00843E" stroke-width="1.6" marker-end="url(#a)"/><line x1="670" y1="287" x2="630" y2="353" stroke="#EC303F" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="500" y="455" text-anchor="middle" font-size="11" fill="#5A6560">hd_app has no rights on dbo; spar_app has no rights on hd (only read-only summary views for corporate reports, phase 2)</text>
+  </svg><div class="cap">Figure 1 – Separate application and API, one database with two protected schemas. Partners reach only the helpdesk, through Cloudflare. The corporate system stays on the office network.</div></div>
+  <table>
+    <tr><th style="width:24%">Item</th><th>Separated</th><th style="width:30%">Shared (on purpose)</th></tr>
+    <tr><td>Application</td><td>New project <span class="mono">Spar.Helpdesk</span> (ASP.NET Core 9), own Windows service <span class="mono">SparHelpdesk</span>, port 8090, own logs and health check</td><td>Same server PC, same .NET runtime, installed and updated by SPAR Server Manager (new tab)</td></tr>
+    <tr><td>Web address</td><td><span class="mono">https://helpdesk.sparsl.com</span> (partners) – the corporate address is never published</td><td>–</td></tr>
+    <tr><td>Users and sign-in</td><td>Own user table, own password policy, own session cookie, MFA by e-mail code for agents, vendor and IR owners</td><td>SPAR IT agents may link their corporate account (for the switch only)</td></tr>
+    <tr><td>Data</td><td>Schema <span class="mono">hd</span> with its own SQL login; relational tables (organisations, sites, tickets, comments, SLA clocks…)</td><td>Database, SQL Server instance, nightly backup, restore procedure</td></tr>
+    <tr><td>Screens</td><td>Purpose-built, mobile-first, SaveMor branded; English, with Sinhala and Tamil possible later</td><td>Visual style family of SPAR</td></tr>
+    <tr><td>Notifications</td><td>Own templates, sender name "SPAR SaveMor Helpdesk"</td><td>Same e-mail / SMS / WhatsApp gateway accounts</td></tr>
+  </table>
+  <div class="tip"><b>Why one database and not two?</b> One backup and one restore keep operations simple, and your PC's limited memory serves a single SQL Server instance. The separation is enforced by the database itself: each application's login can only touch its own schema. A future move to its own database or server needs only a different connection string.</div>
+</section>
+
+<section class="chapter">
+  <h1>3. Workspaces and screens</h1>
+  <p>One application with four <b>workspaces</b>. Each person sees only the workspace(s) of their role.</p>
+  <table>
+    <tr><th style="width:20%">Workspace</th><th style="width:16%">Who</th><th>Main screens</th></tr>
+    <tr><td><b>Customer portal</b> (SaveMor red)</td><td><span class="k ir">IR</span></td><td>Home with service tiles; report an issue with smart assist; my store's tickets (open, waiting for me, resolved – please confirm); request approvals (owner); knowledge / self-help; announcements and service status; my profile; store users (IR Owner); satisfaction survey.</td></tr>
+    <tr><td><b>Agent workspace</b></td><td><span class="k sp">SPAR IT</span></td><td>Queues (unassigned, mine, my team, waiting on vendor, breaching soon); ticket workspace: three-channel conversation, timeline, SLA bars for customer and vendor, linked tickets, store info and configuration items; hand-off to vendor; merge and link; major incident; problem record; knowledge authoring; canned responses.</td></tr>
+    <tr><td><b>Vendor workspace</b></td><td><span class="k vd">Vendor</span></td><td>Assigned queue with vendor SLA timers; accept, request info, propose workaround or resolution, return to SPAR; vendor reference number; partner chat with SPAR; vendor dashboard (UC performance); knowledge articles shared with partners.</td></tr>
+    <tr><td><b>Admin console</b></td><td><span class="k ad">SPAR admin</span></td><td>Organisations, sites, users and roles; service catalogue and forms; priorities, SLA / UC / OLA policies, business calendars and holidays; routing rules; notification templates; branding; audit log; data retention; system settings.</td></tr>
+  </table>
+  <h2>Customer portal – report an issue</h2>
+  <ul>
+    <li>Choose the service tile, then the issue type. A guided form asks only the needed fields: till number, error text, photo; for a price change the item code, new price and effective date.</li>
+    <li>While typing, smart assist shows: the suggested issue type, "already reported at your store" duplicates, and fixes from the knowledge base. A fix that solves the problem closes the case as <i>self-solved</i>, which is counted in the reports.</li>
+    <li>"How is the store affected?" sets impact and urgency, which give the priority. "The store cannot trade" asks for a call-back number and alerts the on-call team at once.</li>
+    <li>On submit, the person sees the ticket number and the promised response time.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h1>4. Organisations and users (user module)</h1>
+  <h2>Structure</h2>
+  <p><b>Organisation</b> (IR company, vendor, SPAR) → <b>Sites</b> (SaveMor stores: code, address, phone, opening hours, support plan, go-live date) → <b>Configuration items</b> per site (tills, PIN pads, printers, scales, back-office PC / server, POS version, internet line). The configuration items let the vendor see what is installed without asking. Users belong to one organisation. IR users can be limited to some of their organisation's stores.</p>
+  <h2>Roles and permissions</h2>
+  <table>
+    <tr><th>Permission</th><th class="c">IR Staff</th><th class="c">IR Store Mgr</th><th class="c">IR Owner</th><th class="c">Vendor Agent</th><th class="c">Vendor Coord.</th><th class="c">SPAR Agent</th><th class="c">SPAR Supervisor</th><th class="c">SPAR Admin</th></tr>
+    <tr><td>Raise tickets for own stores</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td><td class="c">–</td><td class="c">–</td><td class="c y">✓ (for IR)</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>See tickets</td><td class="c p">own</td><td class="c p">own stores</td><td class="c p">organisation</td><td class="c p">assigned</td><td class="c p">vendor's</td><td class="c y">all</td><td class="c y">all</td><td class="c y">all</td></tr>
+    <tr><td>Approve requests (cost / master data)</td><td class="c">–</td><td class="c p">store</td><td class="c y">✓</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+    <tr><td>Manage own organisation's users</td><td class="c">–</td><td class="c">–</td><td class="c y">✓</td><td class="c">–</td><td class="c y">✓</td><td class="c">–</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Work and resolve tickets</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c p">assigned</td><td class="c p">vendor's</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Internal SPAR notes</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Hand off to vendor, major incident</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Reports</td><td class="c">–</td><td class="c p">stores</td><td class="c p">organisation</td><td class="c">–</td><td class="c p">vendor</td><td class="c p">team</td><td class="c y">all</td><td class="c y">all</td></tr>
+    <tr><td>Configuration, SLA, catalogue, branding</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c p">catalogue, KB</td><td class="c y">✓</td></tr>
+  </table>
+  <h2>Account lifecycle</h2>
+  <ul>
+    <li><b>Invitation:</b> SPAR admin (or the IR Owner / Vendor Coordinator for their own people) enters name, e-mail, mobile, role and stores. The person gets an e-mail link valid 72 hours and sets their own password. Nobody else ever knows it.</li>
+    <li><b>Sign-in:</b> user name or e-mail plus password (at least 10 characters, breached-password check). Lockout after 5 failures. An e-mail one-time code (MFA) for SPAR agents, vendor users and IR Owners, and for everyone on a new device.</li>
+    <li><b>Forgot password:</b> a self-service e-mail link, because every partner user has an e-mail address. Users without e-mail get the request routed to the SPAR service desk.</li>
+    <li><b>Leavers:</b> the IR Owner or Vendor Coordinator deactivates their own staff at once. A quarterly <b>access review</b> asks every Owner and Coordinator to confirm their users (ISO/IEC 27001 A.5.18). Accounts unused for 90 days are suspended automatically.</li>
+    <li>Every change is audited: who, what, when, from which IP address.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h1>5. Service catalogue and request forms</h1>
+  <table>
+    <tr><th style="width:17%">Service</th><th>Issue / request types (examples)</th><th style="width:17%">Default resolver</th><th style="width:13%">Vendor-eligible</th></tr>
+    <tr><td><b>POS</b></td><td>Till frozen / not starting; POS software error; slow POS; wrong price or item not found at POS; day-end / Z-report; receipt printer; scanner; scale; cash drawer</td><td>SPAR L1 → vendor</td><td class="c y">Yes (software)</td></tr>
+    <tr><td><b>Payments</b></td><td>Card terminal (PIN pad) faults, settlement, bank terminal ID; QR / wallet payments</td><td>SPAR L1 → bank / vendor</td><td class="c y">Yes</td></tr>
+    <tr><td><b>Back office</b></td><td>GRN / receiving, purchase orders, stock count, transfers, reports, sales upload / end-of-day, back-office login</td><td>SPAR L1 → vendor</td><td class="c y">Yes</td></tr>
+    <tr><td><b>Master data</b> (service requests)</td><td>New item, price change, promotion, barcode, delist, supplier, POS user / cashier access – each with a request form and optional IR Owner approval</td><td>SPAR Master data team</td><td class="c">No</td></tr>
+    <tr><td><b>Network</b></td><td>Internet down / slow, POS cannot reach the server, Wi-Fi, VPN</td><td>SPAR Network → ISP</td><td class="c">ISP</td></tr>
+    <tr><td><b>Hardware</b></td><td>PC, printer, UPS, scale repair or replacement; preventive maintenance visit</td><td>SPAR Field → hardware supplier</td><td class="c">Supplier</td></tr>
+    <tr><td><b>Accounts and e-mail</b></td><td>New user, password, e-mail mailbox, access change</td><td>SPAR L1</td><td class="c">No</td></tr>
+    <tr><td><b>Other / question</b></td><td>How-to, training request, feedback, complaint (ISO 10002 complaint handling)</td><td>SPAR L1</td><td class="c">No</td></tr>
+  </table>
+  <p>Every request type has its own <b>form</b> (fields, required ones, attachments), optional <b>approval</b> (IR Owner, SPAR), a <b>fulfilment SLA</b>, a default <b>resolver group</b> and <b>knowledge articles</b>. SPAR admins maintain the forms in the admin console without code.</p>
+</section>
+
+<section class="chapter">
+  <h1>6. Ticket lifecycle and routing</h1>
+  <div class="fig"><svg viewBox="0 0 1000 400" font-family="Segoe UI,Arial" font-size="12">
+    <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4a43"/></marker></defs>
+    <rect x="0" y="0" width="1000" height="95" fill="#FDECEE"/><text x="10" y="18" font-weight="700" fill="#A3141F">IR customer</text>
+    <rect x="0" y="100" width="1000" height="140" fill="#E6F4EC"/><text x="10" y="118" font-weight="700" fill="#006B32">SPAR IT (integrator)</text>
+    <rect x="0" y="245" width="1000" height="150" fill="#E8F0FA"/><text x="10" y="263" font-weight="700" fill="#1B5B9E">Vendor 24 × 7</text>
+    <g font-size="11.5" text-anchor="middle">
+      <rect x="20" y="30" width="130" height="50" rx="7" fill="#fff" stroke="#EC303F" stroke-width="2"/><text x="85" y="52">Reports issue</text><text x="85" y="68" fill="#5A6560">smart assist</text>
+      <rect x="170" y="130" width="130" height="56" rx="7" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="235" y="153">Triage</text><text x="235" y="169" fill="#5A6560">priority · route</text>
+      <rect x="330" y="130" width="150" height="56" rx="7" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="405" y="153">SPAR team works</text><text x="405" y="169" fill="#5A6560">MDM · network · HW</text>
+      <rect x="330" y="290" width="150" height="56" rx="7" fill="#fff" stroke="#1B5B9E" stroke-width="2"/><text x="405" y="313">Vendor accepts</text><text x="405" y="329" fill="#5A6560">UC clock runs</text>
+      <rect x="510" y="290" width="160" height="56" rx="7" fill="#fff" stroke="#1B5B9E" stroke-width="2"/><text x="590" y="313">Workaround / fix</text><text x="590" y="329" fill="#5A6560">vendor reference</text>
+      <rect x="560" y="130" width="140" height="56" rx="7" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="630" y="153">Verify and resolve</text><text x="630" y="169" fill="#5A6560">public reply</text>
+      <rect x="730" y="30" width="130" height="50" rx="7" fill="#fff" stroke="#EC303F" stroke-width="2"/><text x="795" y="52">Confirms</text><text x="795" y="68" fill="#5A6560">or reopens</text>
+      <rect x="870" y="130" width="110" height="56" rx="7" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="925" y="153">Closed</text><text x="925" y="169" fill="#5A6560">survey</text>
+      <rect x="170" y="290" width="130" height="56" rx="7" fill="#fff" stroke="#1B5B9E" stroke-width="2" stroke-dasharray="5 3"/><text x="235" y="313">Out of hours</text><text x="235" y="329" fill="#5A6560">P1/P2 direct</text>
+    </g>
+    <g fill="none" stroke="#3d4a43" stroke-width="1.6">
+      <path d="M150 55 C 200 55, 200 110, 220 128" marker-end="url(#b)"/><path d="M300 158 H 328" marker-end="url(#b)"/>
+      <path d="M260 186 C 290 250, 320 300, 328 312" marker-end="url(#b)"/><path d="M480 318 H 508" marker-end="url(#b)"/>
+      <path d="M600 288 C 620 230, 630 210, 630 188" marker-end="url(#b)"/><path d="M480 158 H 558" marker-end="url(#b)"/>
+      <path d="M700 150 C 740 120, 770 100, 785 82" marker-end="url(#b)"/><path d="M860 55 C 910 70, 925 100, 925 128" marker-end="url(#b)"/>
+      <path d="M120 80 C 140 220, 160 300, 168 312" stroke-dasharray="5 3" marker-end="url(#b)"/><path d="M300 318 H 328" stroke-dasharray="5 3" marker-end="url(#b)"/>
+      <path d="M760 80 C 700 230, 520 230, 480 175" stroke="#B42318" stroke-dasharray="4 3" marker-end="url(#b)"/>
+    </g>
+    <text x="640" y="240" font-size="11" fill="#B42318">reopen (within 7 days)</text><text x="306" y="235" font-size="11" fill="#1B5B9E">hand-off</text>
+  </svg><div class="cap">Figure 2 – Normal path through SPAR IT. Dashed path: out-of-hours P1/P2 software incidents go straight to the vendor's 24 × 7 queue, and SPAR's on-call person is informed.</div></div>
+  <h2>States</h2>
+  <p><b>New → Triaged → In progress (SPAR team or vendor) → Pending (customer · vendor · approval · change window) → Resolved → Closed</b>. Also <b>Cancelled</b>, <b>Duplicate (merged)</b> and <b>Reopened</b>. "Pending customer" pauses the customer SLA. "Pending vendor" never pauses it: SPAR remains accountable to the store. Tickets are closed automatically 3 days after resolution unless the store reopens them.</p>
+  <h2>Routing rules (configurable, first match wins)</h2>
+  <ol>
+    <li><b>Out-of-hours P1/P2</b> in a vendor-eligible service → vendor 24 × 7 queue at once. SPAR on-call gets an SMS/WhatsApp alert.</li>
+    <li><b>Master data request</b> → Master data team (business hours). Owner approval first when the form requires it.</li>
+    <li><b>Network</b> → Network team. ISP reference recorded when passed to the ISP.</li>
+    <li>Everything else → SPAR L1 queue for triage. L1 resolves the case on first contact if possible (first-contact resolution is measured), or hands off.</li>
+    <li><b>Major incident:</b> the same fault at three or more stores within 30 minutes is flagged by the system. SPAR opens one major incident, links the store tickets as children, posts a service-status banner and updates all affected stores together.</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h1>7. Hand-off to the 24 × 7 vendor</h1>
+  <ul>
+    <li><b>Assign to vendor</b> (SPAR agent) with a hand-off summary: problem, steps already taken, store configuration items, attachments. Mandatory fields stop half-empty hand-offs.</li>
+    <li>The vendor coordinator is notified (e-mail, plus SMS/WhatsApp for P1/P2) and <b>accepts</b> the ticket. Acceptance starts the vendor's response measurement, and the vendor's own reference number is recorded.</li>
+    <li>The vendor talks to SPAR on the <b>partner channel</b>. With SPAR's permission per ticket it may also reply to the store on the customer channel, so stores always see one consistent conversation.</li>
+    <li>The vendor <b>proposes a workaround</b> (stops the "restore" clock) and later a <b>permanent fix</b> (stops the "fix" clock). It can <b>return to SPAR</b> with a reason, e.g. "not software – network".</li>
+    <li>SPAR verifies and resolves to the store. If the store reopens, the vendor assignment reopens too.</li>
+    <li><b>Integration (phase 2):</b> if the vendor uses its own ITSM tool, tickets are exchanged by REST API with signed webhooks, or by structured e-mail. Status, comments and attachments are kept in sync both ways.</li>
+    <li>The <b>vendor performance report</b> shows UC response, workaround and fix compliance, tickets returned, reopen rate and backlog. It feeds the monthly service review and any service credits in the vendor contract.</li>
+  </ul>
+  <div class="note"><b>Contract:</b> The UC targets in section 9 are a proposal. They must match the signed agreement with the vendor, and the system enforces whatever SPAR agrees.</div>
+  <h1 style="margin-top:16pt">8. Who sees what (visibility)</h1>
+  <table>
+    <tr><th>Information</th><th class="c">IR user</th><th class="c">Vendor</th><th class="c">SPAR IT</th></tr>
+    <tr><td>Ticket summary, status, customer SLA, public conversation</td><td class="c y">✓ (own)</td><td class="c y">✓ (assigned)</td><td class="c y">✓</td></tr>
+    <tr><td><b>Partner channel</b> (SPAR ↔ vendor)</td><td class="c n">✗</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td><b>Internal notes</b> (SPAR only)</td><td class="c n">✗</td><td class="c n">✗</td><td class="c y">✓</td></tr>
+    <tr><td>Vendor UC clocks and vendor reference</td><td class="c n">✗</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    <tr><td>Store configuration items (tills, versions)</td><td class="c y">✓ (own)</td><td class="c y">✓ (assigned store)</td><td class="c y">✓</td></tr>
+    <tr><td>Other IR organisations, other vendors</td><td class="c n">✗</td><td class="c n">✗</td><td class="c y">✓</td></tr>
+    <tr><td>Knowledge: public / partner / internal articles</td><td class="c">public</td><td class="c">public + partner</td><td class="c">all</td></tr>
+    <tr><td>Corporate system data (staff, assets, finance)</td><td class="c n">✗</td><td class="c n">✗</td><td class="c">via switch only</td></tr>
+  </table>
+  <p class="small">Enforced by the server on every request (tenant isolation by organisation and site), not by hiding screens. Attachments inherit the visibility of the message they belong to.</p>
+</section>
+
+<section class="chapter">
+  <h1>9. Priorities and SLAs</h1>
+  <h2>Priority (impact × urgency, retail definitions)</h2>
+  <table>
+    <tr><th style="width:12%">Priority</th><th>Definition</th><th style="width:30%">Example</th></tr>
+    <tr><td><b>P1 Critical</b></td><td>The store cannot trade, or the same fault hits several stores</td><td>All tills down; card payments down on all tills; POS server down</td></tr>
+    <tr><td><b>P2 High</b></td><td>Trading continues with serious difficulty</td><td>One of two tills down; back office cannot receive stock; day-end failed</td></tr>
+    <tr><td><b>P3 Medium</b></td><td>Degraded, with a workaround</td><td>Slow report; one scanner faulty with a spare</td></tr>
+    <tr><td><b>P4 Low</b></td><td>Question, minor fault, cosmetic</td><td>How-to; label printer alignment</td></tr>
+    <tr><td><b>Requests</b></td><td>Planned work with a catalogue target</td><td>Price change: done by the effective date (at least 1 business day notice); new item: 2 business days</td></tr>
+  </table>
+  <h2>Proposed targets (to agree with the business and the vendor)</h2>
+  <table>
+    <tr><th rowspan="2">Priority</th><th colspan="3" class="c">Customer SLA (SPAR → IR store)</th><th colspan="3" class="c">Vendor UC (vendor → SPAR)</th></tr>
+    <tr><th>Hours</th><th>First response</th><th>Restore service</th><th>Response</th><th>Workaround</th><th>Permanent fix</th></tr>
+    <tr><td><b>P1</b></td><td>24 × 7</td><td>15 min</td><td>4 h</td><td>15 min</td><td>2 h</td><td>2 days</td></tr>
+    <tr><td><b>P2</b></td><td>24 × 7</td><td>30 min</td><td>8 h</td><td>30 min</td><td>4 h</td><td>5 days</td></tr>
+    <tr><td><b>P3</b></td><td>Business hours</td><td>4 business hours</td><td>3 business days</td><td>4 business hours</td><td>2 business days</td><td>next release</td></tr>
+    <tr><td><b>P4</b></td><td>Business hours</td><td>1 business day</td><td>5 business days</td><td>1 business day</td><td>–</td><td>next release</td></tr>
+  </table>
+  <ul>
+    <li><b>OLA</b> (internal SPAR team targets) can be set for each team, e.g. Master data 1 business day.</li>
+    <li>Each party sees its own clock, with warnings at 75 % and escalations at 100 % / 150 % to the supervisor, the service owner and the vendor manager.</li>
+    <li>Business calendars include Sri Lanka public and Poya holidays. Store opening hours can make a store's SLA follow its own trading day.</li>
+    <li><b>Support plans</b> per IR organisation (e.g. Standard and Premium 24 × 7) can carry different targets.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h1>10. Knowledge, smart assist and major incidents</h1>
+  <ul>
+    <li><b>Knowledge base</b> (ITIL 4 knowledge management; KCS "solve and evolve"): articles with audience (public for stores, partner, internal), review dates and versions. The vendor may author partner and public articles, which SPAR approves. Feedback ("did this help?") and usage counts are kept.</li>
+    <li><b>Smart assist</b> (on our server, no outside AI service):
+      <ul>
+        <li>a text classifier suggests the issue type and priority;</li>
+        <li>duplicate detection works per store;</li>
+        <li>KB suggestions are offered before submit;</li>
+        <li>agents get the suggested resolver (SPAR team or vendor) and similar resolved tickets with their fixes;</li>
+        <li>the model learns from every closed ticket.</li>
+      </ul></li>
+    <li><b>Major incidents:</b> automatic detection (same service, three or more stores, 30 minutes), one master record, a status banner on the customer portal, timed updates (every 30 min for P1), and a post-incident review that leads to a problem record.</li>
+    <li><b>Problem management:</b> repeated incidents create problems and known errors with workarounds shared with stores. Vendor defects are tracked to the release that fixes them.</li>
+    <li><b>Service status page:</b> POS, payments, back office, network and e-mail shown as operational / degraded / outage, with planned maintenance notices (vendor release nights).</li>
+  </ul>
+  <h1 style="margin-top:14pt">11. Notifications</h1>
+  <table>
+    <tr><th>Event</th><th>IR</th><th>SPAR</th><th>Vendor</th><th>Channel</th></tr>
+    <tr><td>Ticket received (number and promised time)</td><td class="c y">✓</td><td class="c">queue</td><td class="c">–</td><td>e-mail (+ SMS for P1)</td></tr>
+    <tr><td>Public reply, waiting for you, resolved – please confirm</td><td class="c y">✓</td><td class="c">–</td><td class="c">–</td><td>e-mail / WhatsApp</td></tr>
+    <tr><td>Assigned / handed off</td><td class="c">–</td><td class="c y">✓</td><td class="c y">✓</td><td>e-mail (+ SMS/WhatsApp P1/P2)</td></tr>
+    <tr><td>SLA / UC warning and breach</td><td class="c">–</td><td class="c y">✓</td><td class="c y">✓ (UC)</td><td>e-mail + on-call SMS</td></tr>
+    <tr><td>Major incident and status updates</td><td class="c y">✓ (affected)</td><td class="c y">✓</td><td class="c y">✓</td><td>banner + e-mail/WhatsApp</td></tr>
+    <tr><td>Monthly service review pack</td><td class="c y">✓ (Owner)</td><td class="c y">✓</td><td class="c y">✓ (UC)</td><td>e-mail with PDF</td></tr>
+  </table>
+  <p class="small">Users choose their channels within what policy allows. Replying to a notification e-mail adds a comment to the ticket (phase 2).</p>
+</section>
+
+<section class="chapter">
+  <h1>12. Reports and dashboards</h1>
+  <table>
+    <tr><th style="width:22%">Audience</th><th>Dashboard / report</th></tr>
+    <tr><td>SPAR service desk</td><td>Live queues; breaching soon; backlog ageing; tickets by service / store / IR organisation; first-contact resolution; mean time to respond / restore / resolve; reopen rate; CSAT; agent workload; top issues; heat map of stores × services.</td></tr>
+    <tr><td>Service owner / management</td><td>SLA compliance by priority and support plan; trend month on month; IR organisation scorecards; vendor UC compliance and returns; major incidents; problems and known errors; cost-to-serve (tickets per store per month).</td></tr>
+    <tr><td>IR Owner</td><td>Their stores: open / resolved, response times achieved, recurring issues, pending approvals.</td></tr>
+    <tr><td>Vendor</td><td>Their queue and UC performance, ageing, returned tickets, defects awaiting release.</td></tr>
+  </table>
+  <ul>
+    <li><b>Advanced filters</b> on every dashboard: period, service, issue type, priority, IR organisation, store, region, team, agent, vendor, status, SLA met / breached.</li>
+    <li><b>Report maker:</b> choose the data, columns, filters, grouping and totals and a chart. Save it as private or shared, export to Excel / PDF, or <b>schedule</b> it by e-mail (e.g. the monthly service review).</li>
+  </ul>
+  <h1 style="margin-top:14pt">13. Security and data protection</h1>
+  <ul>
+    <li><b>Separation:</b> own service, own SQL login limited to schema <span class="mono">hd</span>, own cookie and session store. A fault in one system cannot expose the other.</li>
+    <li><b>Transport:</b> HTTPS only (Cloudflare, TLS 1.2+), HSTS. The corporate system is never published. A Cloudflare WAF and rate limits sit in front of the service.</li>
+    <li><b>Authentication:</b> PBKDF2-SHA256 hashed passwords, lockout, e-mail MFA for privileged and partner users, new-device check, sign-in alerts.</li>
+    <li><b>Authorisation:</b> every API call is checked against role, organisation and site (tenant isolation). Comment channel visibility is enforced on the server. Uploads are checked by content (images, PDF, Office without macros).</li>
+    <li><b>Audit:</b> who, when and what, from which IP address, for every change and every view of a ticket. The audit trail cannot be edited.</li>
+    <li><b>PDPA No. 9 of 2022:</b> minimal personal data (name, work e-mail, mobile); a privacy notice at first sign-in; retention (closed tickets kept 7 years, inactive accounts removed after 2 years); export or deletion on request; vendor data-processing terms in the vendor contract.</li>
+    <li><b>Testing before go-live:</b> OWASP ASVS level 2 checklist, a penetration test of the internet address, and a backup restore test.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h1>14. System switch and corporate link</h1>
+  <ul>
+    <li>A SPAR IT person links their corporate account and their helpdesk agent account <b>once</b>, with both passwords, in the admin console.</li>
+    <li>The corporate top bar then shows <b>SaveMor Partner Portal ↗</b>, and the helpdesk shows <b>Corporate system ↗</b>. One click creates a one-time sign-in token, signed with a key both services share and valid for 60 seconds. The other system opens already signed in. Each system still applies its own permissions.</li>
+    <li>Only linked SPAR IT staff see the switch. IR and vendor users never do, and they have no route to the corporate system at all.</li>
+    <li><b>Corporate reports (phase 2):</b> read-only summary views (counts by store, service and month) let the corporate Insight dashboards show SaveMor support figures without access to ticket content.</li>
+  </ul>
+  <h1 style="margin-top:14pt">15. Removing SaveMor from the corporate system</h1>
+  <p>The October 2026 SaveMor additions have <b>not been installed on the live site</b>, so no live data needs moving. The next corporate package will <b>remove</b>:</p>
+  <ul>
+    <li>the <span class="mono">/savemor</span> address, the public brand endpoint and the SaveMor sign-in look;</li>
+    <li>the Store Helpdesk page, SaveMor Stores &amp; Users, Branding, SaveMor ticket badges and the store-portal role / permission (deactivated by the data upgrade);</li>
+    <li>the server rules for outside store users (they move to the new system).</li>
+  </ul>
+  <p>The corporate system <b>keeps</b> the features that serve SPAR staff: My profile, forgot password, privacy notice once, Helpdesk Analytics and Report Maker, the POS / Back office / Master data categories (useful for SPAR stores too), smart assist for staff tickets, and international diagrams.</p>
+  <h1 style="margin-top:14pt">16. Deployment and operations</h1>
+  <ul>
+    <li><b>Server:</b> the same PC as today, plus the Windows service <span class="mono">SparHelpdesk</span> (port 8090), installed and updated by <b>SPAR Server Manager</b> (new "Partner Portal" tab), with a test instance on port 8091.</li>
+    <li><b>Internet:</b> Cloudflare Tunnel <span class="mono">helpdesk.sparsl.com → localhost:8090</span>. No router change is needed and the corporate site stays internal.</li>
+    <li><b>Database:</b> schema <span class="mono">hd</span> created by the installer, with login <span class="mono">hd_app</span>. Backups stay as today, the same nightly .bak.</li>
+    <li><b>Monitoring:</b> health page, Windows event log, alerts on service stop, an SLA engine heartbeat and e-mail gateway failures.</li>
+    <li><b>Capacity:</b> sized for 100 stores and around 50 tickets a day on the existing PC. Memory use is kept low for the shared SQL Server.</li>
+  </ul>
+</section>
+
+<section class="chapter">
+  <h1>17. Delivery plan and acceptance</h1>
+  <table>
+    <tr><th style="width:15%">Phase</th><th>Scope</th><th style="width:25%">Done when</th></tr>
+    <tr><td><b>0 – Cleanup</b></td><td>Remove SaveMor from the corporate system; corporate package without it.</td><td>The corporate system has no SaveMor screens; regression tests pass.</td></tr>
+    <tr><td><b>1 – Core helpdesk</b></td><td>New service and schema; organisations, sites, configuration items; user module (invite, MFA, roles, owner-managed users, access review); catalogue and forms; tickets with three channels; routing; customer SLA, vendor UC and OLA clocks with escalation; vendor workspace and hand-off; knowledge with audiences; smart assist; e-mail notifications; customer portal, agent and admin workspaces; dashboards and report maker; audit; branding; system switch; installer and Server Manager tab; guides.</td><td>A pilot with 2 IR stores and the vendor for 2 weeks: every P1 drill handled within SLA, no data leak in the security tests, users trained.</td></tr>
+    <tr><td><b>2 – Extend</b></td><td>SMS / WhatsApp; e-mail reply-to-ticket; vendor API and webhook integration; major incident automation and status page; problem and known-error workflow; scheduled reports; corporate summary views; Sinhala / Tamil interface.</td><td>The vendor exchanges tickets automatically; the monthly service review is fully automatic.</td></tr>
+    <tr><td><b>3 – Optimise</b></td><td>Asset sync of store devices, proactive monitoring alerts (POS offline → automatic ticket), chat on the portal, CSAT / NPS analytics, continual improvement register.</td><td>As agreed after phase 2.</td></tr>
+  </table>
+  <h1 style="margin-top:14pt">18. Decisions (agreed 16 October 2026)</h1>
+  <div class="tip"><b>1. Vendor way of working:</b> the vendor works in the Partner Portal <b>vendor workspace</b>. API integration is phase 2.</div>
+  <div class="tip"><b>2. Out of hours:</b> P1/P2 POS and back-office software incidents go <b>straight to the vendor's 24 × 7 queue</b>; SPAR on-call is alerted and stays accountable.</div>
+  <div class="tip"><b>3. IR users:</b> SPAR IT creates the organisation and its Owner; the <b>IR Owner invites and deactivates their own staff</b>; quarterly access review.</div>
+  <div class="tip"><b>4. Vendor ↔ store:</b> everything to the store goes through SPAR, unless an agent allows the vendor to reply to the store on that ticket.</div>
+  <div class="decide"><b>Still open:</b> 5. SLA targets and support plans (the proposed values are configured as defaults and can be changed in the admin console); 6. the internet name (default helpdesk.sparsl.com) and the vendor's company name (entered as an organisation).</div>
+  <div class="footer-note">SPAR Sri Lanka · SaveMor Partner Portal – solution design v1.0 for approval · Internal and partner use.</div>
+</section>
+</body>
+</html>

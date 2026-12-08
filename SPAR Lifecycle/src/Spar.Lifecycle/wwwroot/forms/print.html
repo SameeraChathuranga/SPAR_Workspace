@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SPAR form</title>
+<script src="../js/spar-forms.js"></script></head><body>
+<script>
+  /* Renders a blank controlled form: print.html?f=IT_REQUEST[&v=MOBILE]. Used by tools/Build-Forms.ps1 to produce the PDFs
+     in this folder; it contains no data. */
+  var q = new URLSearchParams(location.search);
+  var html = SPAR_FORMS.render(q.get('f') || 'IT_REQUEST', {}, { blank: true, base: '../', variant: q.get('v') || '' });
+  document.open(); document.write(html || '<p>Unknown form.</p>'); document.close();
+</script>
+</body></html>

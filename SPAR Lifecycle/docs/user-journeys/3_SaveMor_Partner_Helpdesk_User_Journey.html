@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SaveMor Partner Portal – Workflow and User Journey</title><link rel="stylesheet" href="journey.css"></head>
+<body class="savemor">
+<section class="cover">
+  <div class="plate"><img src="savemor-logo.jpg" alt="SPAR SaveMor"></div>
+  <div><h1>SaveMor Partner Portal</h1><div class="sub">Workflow and user journey, step by step – for SaveMor store staff, managers and owners, the SPAR IT team and the retail-system vendor. No IT knowledge needed.</div></div>
+  <div class="meta">SPAR Sri Lanka · IT Department · Document 3 of 3 · October 2026</div>
+</section>
+
+<section class="chapter">
+  <h1>Contents</h1>
+  <ol class="toc"><li>What the Partner Portal is and who uses it</li><li>The journey in one picture</li><li>Signing in for the first time</li><li>Signing in every day</li><li>Store: reporting a problem</li><li>Store: after you send</li><li>Store: answering, approving, confirming</li><li>Store owner: users, stores, reports</li><li>SPAR IT: handling a ticket</li><li>The vendor's part</li><li>Nights, Sundays and holidays</li><li>Big outages (major incidents)</li><li>How fast? The service promise</li><li>Who sees which messages</li><li>Switching between SPAR systems</li><li>Common questions and words used</li></ol>
+
+  <h1 style="margin-top:14pt">1. What it is and who uses it</h1>
+  <p>SaveMor stores are <b>independent retailers</b> using the SPAR till (POS) and back-office system. When something goes wrong – a till freezes, card payments fail, a price is wrong – the store tells <b>SPAR IT</b> through this website. SPAR IT solves it, or passes it to the <b>vendor</b>: the company that makes the till software and supports it 24 hours a day. SPAR IT stays in the middle as the partner of both sides, so the store always has one contact.</p>
+  <table><tr><th style="width:26%">Person</th><th>What they can do</th></tr>
+    <tr><td><b>Store staff</b></td><td>Report problems for their store, follow them, reply, confirm the fix.</td></tr>
+    <tr><td><b>Store manager</b></td><td>As staff, plus see all tickets of their store(s), approve staff requests, see reports.</td></tr>
+    <tr><td><b>Store owner</b></td><td>Everything for their company: all stores, approvals, adding and removing their own staff, reports.</td></tr>
+    <tr><td><b>SPAR IT agent / supervisor</b></td><td>Receives, solves or hands over every ticket; supervisors also handle big outages and announcements.</td></tr>
+    <tr><td><b>Vendor coordinator / agent</b></td><td>Fixes till and back-office software problems that SPAR IT hands over.</td></tr>
+    <tr><td><b>Administrator</b></td><td>Sets up stores, users, issue types, working hours and settings.</td></tr></table>
+</section>
+
+<section class="chapter">
+  <h1>2. The journey in one picture</h1>
+  <div class="fig"><svg viewBox="0 0 1000 400" font-family="Segoe UI,Arial" font-size="12">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3d4a43"/></marker></defs>
+    <rect x="0" y="0" width="1000" height="125" fill="#FDECEE"/><text x="10" y="18" font-weight="700" fill="#A3141F">SaveMor store</text>
+    <rect x="0" y="130" width="1000" height="130" fill="#E6F4EC"/><text x="10" y="148" font-weight="700" fill="#006B32">SPAR IT</text>
+    <rect x="0" y="265" width="1000" height="135" fill="#EFEAF8"/><text x="10" y="283" font-weight="700" fill="#5B3FA0">Retail-system vendor (24×7)</text>
+    <g text-anchor="middle">
+    <rect x="20" y="35" width="140" height="60" rx="8" fill="#fff" stroke="#EC303F" stroke-width="2"/><text x="90" y="59">1 Sign in, report</text><text x="90" y="76">the problem</text>
+    <rect x="190" y="165" width="140" height="60" rx="8" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="260" y="189">2 Take it, check,</text><text x="260" y="206">call back</text>
+    <rect x="190" y="35" width="140" height="60" rx="8" fill="#fff" stroke="#EC303F" stroke-width="2" stroke-dasharray="5 3"/><text x="260" y="59">Answer a question</text><text x="260" y="76">(if asked)</text>
+    <rect x="370" y="165" width="140" height="60" rx="8" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="440" y="189">3a SPAR IT</text><text x="440" y="206">solves it</text>
+    <rect x="370" y="305" width="140" height="60" rx="8" fill="#fff" stroke="#5B3FA0" stroke-width="2"/><text x="440" y="329">3b Hand off</text><text x="440" y="346">to the vendor</text>
+    <rect x="550" y="305" width="150" height="60" rx="8" fill="#fff" stroke="#5B3FA0" stroke-width="2"/><text x="625" y="329">4 Accept, workaround,</text><text x="625" y="346">fix</text>
+    <rect x="600" y="165" width="140" height="60" rx="8" fill="#fff" stroke="#00843E" stroke-width="2"/><text x="670" y="189">5 Check with store,</text><text x="670" y="206">resolve</text>
+    <rect x="690" y="35" width="150" height="60" rx="8" fill="#fff" stroke="#EC303F" stroke-width="2"/><text x="765" y="59">6 Confirm and rate</text><text x="765" y="76">or "still not working"</text>
+    <rect x="870" y="165" width="110" height="60" rx="8" fill="#fff" stroke="#3d4a43" stroke-width="2"/><text x="925" y="200" font-weight="700">Closed</text></g>
+    <g fill="none" stroke="#3d4a43" stroke-width="1.7">
+    <path d="M160 65 C 180 65, 200 120, 235 163" marker-end="url(#a)"/><path d="M260 165V97" stroke-dasharray="5 3" marker-end="url(#a)"/>
+    <path d="M330 195H368" marker-end="url(#a)"/><path d="M330 205 C 360 240, 380 270, 420 303" marker-end="url(#a)"/><path d="M510 335H548" marker-end="url(#a)"/>
+    <path d="M625 305V227" marker-end="url(#a)"/><path d="M510 195H598" marker-end="url(#a)"/><path d="M700 165 C 720 130, 740 110, 755 97" marker-end="url(#a)"/>
+    <path d="M840 65 C 890 65, 915 120, 922 163" marker-end="url(#a)"/></g>
+  </svg><div class="cap">Most problems are solved by SPAR IT (3a). Till and back-office software faults go to the vendor (3b). At night and on Sundays and holidays, urgent till problems go straight to the vendor (see section 11).</div></div>
+  <h2>The ticket's status – what you see as a store</h2>
+  <table><tr><th style="width:32%">Status</th><th>Meaning</th><th style="width:24%">Do you need to act?</th></tr>
+    <tr><td><span class="badge b-blue">New</span></td><td>Received, waiting for an agent to pick it up.</td><td>No</td></tr>
+    <tr><td><span class="badge b-blue">In progress</span></td><td>SPAR IT (or the vendor through SPAR IT) is working on it.</td><td>No – keep the phone near</td></tr>
+    <tr><td><span class="badge b-amber">Waiting for approval</span></td><td>A request needs the owner's or manager's OK.</td><td>Owner / manager: approve or reject</td></tr>
+    <tr><td><span class="badge b-amber">Waiting for your reply</span></td><td>SPAR IT asked you something.</td><td><b>Yes – reply</b></td></tr>
+    <tr><td><span class="badge b-green">Resolved – please confirm</span></td><td>SPAR IT believes it is fixed.</td><td><b>Yes – confirm or say it is not working</b></td></tr>
+    <tr><td><span class="badge">Closed</span> / <span class="badge">Cancelled</span></td><td>Finished.</td><td>No</td></tr></table>
+</section>
+
+<section class="chapter">
+  <h1>3. Signing in for the first time</h1>
+  <p>Nobody signs up alone. SPAR IT creates the owner's account; the owner then adds their own staff (section 8).</p>
+  <div class="step"><div class="n">1</div><div class="b"><b>Open the invitation e-mail</b>The e-mail "Welcome to the SaveMor Partner Portal" contains a link. It works for <b>72 hours</b>. Expired? Ask your owner or SPAR IT to resend it.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Choose your password</b>
+    <div class="screen"><div class="bar"><span>Choose your password</span><span>SPAR SaveMor</span></div><div class="body">
+      <div class="fld"><span>New password</span><span class="box">••••••••••</span></div><div class="fld"><span>Repeat password</span><span class="box">••••••••••</span></div><span class="btn">Save and sign in</span></div></div>
+    At least 10 characters with letters and numbers, not your user name – e.g. three words and a number. Never share it – each person has their own account.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>You are in</b>You see <b>Home</b>. Save the address as a favourite on the shop computer or your phone.</div></div>
+
+  <h1 style="page-break-before:always">4. Signing in every day</h1>
+  <div class="step"><div class="n">1</div><div class="b"><b>Open the helpdesk address</b>Use the address SPAR IT gave you (Edge, Chrome or a phone browser).</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>User name (or e-mail) and password</b>Click <i>Sign in</i>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>A code on a new device (owners, SPAR IT, vendor)</b>On a computer or phone used for the first time, a 6-digit code is e-mailed to you (valid 10 minutes). Type it in. Keep <i>Remember this device for 30 days</i> ticked on your own device; untick it on a shared one.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Forgot your password?</b>Click <i>Forgot your password?</i>, enter your user name or e-mail – a reset link arrives by e-mail.</div></div>
+  <div class="warn"><b>Locked out after many wrong tries?</b> The message shows the time you can try again, or ask your owner / SPAR IT. Never write the password on the till.</div>
+  <h2>Put the helpdesk on your phone (recommended)</h2>
+  <p>The helpdesk installs like an app – free, no app store. Tap <b>Get the mobile app</b> on the sign-in page (or scan the QR code shown on a computer under <b>More › Get the mobile app</b>). <b>Android</b> (Chrome): tap <i>Install the app</i>. <b>iPhone</b> (Safari): tap Share › <i>Add to Home Screen</i>. The red <b>SaveMor Help</b> icon opens it full screen, with a bar at the bottom: <b>Home · Report · Our tickets · Self-help · More</b>.</p>
+  <h2>What is on Home</h2>
+  <ul><li><b>Report a problem</b> – the big button.</li><li><b>Waiting for you</b> – questions from SPAR IT, requests to approve, resolved tickets to confirm.</li><li><b>Open tickets</b> of your store(s).</li><li><b>Service status</b> – a banner when SPAR IT already knows about an outage or planned maintenance. Check it first: if your problem is listed, you do not need to report it.</li></ul>
+  <p>Menu: <b>Home · Report a problem · Our tickets · Self-help</b> (+ <b>Reports</b> for managers, <b>Our users · Our stores</b> for owners). Pop-up messages at the top: green = done, red = something to fix.</p>
+</section>
+
+<section class="chapter">
+  <h1>5. Store: reporting a problem</h1>
+  <div class="step"><div class="n">1</div><div class="b"><b>Click "Report a problem"</b>You see tiles: <b>POS / tills, Card payments, Back office, Master data</b> (items, prices, promotions), <b>Network / internet, Hardware, Accounts and access, Other / questions</b>. Not sure? Choose <i>Other / questions</i> – SPAR IT will route it.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Choose what it is about</b>For example under POS: <i>Till frozen</i>, <i>Receipt printer</i>, <i>Scanner</i>; under Master data: <i>Price change</i>, <i>New item</i>, <i>Promotion</i>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Write a title and what happened</b>Title in one line: "Till 2 freezes when paying by card". Then what you see, since when, and what you already tried.
+    <div class="tip"><b>Smart assist</b> reads what you type and helps: it suggests the right type, warns if the <b>same problem is already open at your store</b> (add to that ticket instead of a new one), and shows <b>quick fixes</b>. Try them – many problems are solved in two minutes.</div></div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Fill in the details asked</b>Each type asks only what is needed, e.g. till number; for a price change the item code, new price and from which date. <b>The exact error message is optional</b> – copy it only if one is shown.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>How is the store affected? (this sets the urgency)</b>
+    <table><tr><th style="width:38%">Choose</th><th>Example</th><th style="width:14%">Priority</th></tr>
+      <tr><td><b>The store cannot trade</b></td><td>All tills, card payments or the whole system are down.</td><td><span class="badge p1">P1</span></td></tr>
+      <tr><td><b>Part of the store is affected</b></td><td>One till, one device or one function does not work.</td><td><span class="badge p2">P2</span></td></tr>
+      <tr><td><b>Slow, or there is a workaround</b></td><td>We can still work, but it is slow or awkward.</td><td><span class="badge p3">P3</span></td></tr>
+      <tr><td><b>Request or question</b></td><td>Nothing is broken – a change, a new item, information.</td><td><span class="badge p4">P4</span></td></tr></table>
+    <div class="warn"><b>Store cannot trade?</b> Send the ticket <b>and phone the SPAR IT service desk</b> at once. Please do not choose this for smaller problems – it pulls people away from stores that really cannot sell.</div></div></div>
+  <div class="step"><div class="n">6</div><div class="b"><b>Call-back number – required</b>A number SPAR IT or the vendor can call about this ticket, at least 7 digits. Use a phone someone will answer at the store.</div></div>
+  <div class="step"><div class="n">7</div><div class="b"><b>Add a photo (recommended)</b>A phone photo of the screen or the device helps more than a long description.</div></div>
+  <div class="step"><div class="n">8</div><div class="b"><b>Click "Send to SPAR IT"</b>
+    <div class="sdo"><div class="see"><i>You see</i>A green pop-up with the ticket number (e.g. SM-000123) and when SPAR IT will respond.</div><div class="do"><i>You do</i>Keep the call-back phone nearby.</div><div class="next"><i>Next</i>An e-mail confirms it; the ticket is in Our tickets.</div></div></div></div>
+  <div class="screen"><div class="bar"><span>Report a problem › POS / tills › Till frozen</span><span>SaveMor</span></div><div class="body">
+    <div class="fld"><span>Title *</span><span class="box">Till 2 freezes when paying by card</span></div><div class="fld"><span>What happened *</span><span class="box">Since this morning, the screen stops after card is inserted…</span></div>
+    <div class="fld"><span>Till number</span><span class="box">2</span></div><div class="fld"><span>Error message (optional)</span><span class="box"></span></div>
+    <div class="fld"><span>How is the store affected? *</span><span class="box">● Part of the store is affected</span></div><div class="fld"><span>Call-back number *</span><span class="box">077 123 4567</span></div>
+    <div class="fld"><span>Photos</span><span class="box">screen.jpg</span></div><span class="btn">Send to SPAR IT</span></div></div>
+</section>
+
+<section>
+  <h1 style="margin-top:16pt">6. Store: after you send</h1>
+  <ol><li>The ticket is <b>New</b>. A SPAR IT agent takes it, usually calls you, and the status becomes <b>In progress</b>.</li>
+    <li>Everything is written in the ticket: open <b>Our tickets</b> and click it to see the conversation, photos and status. You also get an e-mail and a notification (bell) for every update.</li>
+    <li>If the vendor is working on it you still see <b>In progress</b> – SPAR IT keeps you informed. Sometimes SPAR IT allows the vendor to write to you directly; then you see their message in the same conversation.</li>
+    <li>Want to add something (a new photo, "it happened again on till 3")? Write in the ticket – do not open a second ticket.</li></ol>
+  <div class="tip"><b>Self-help</b> has quick fixes written by SPAR IT and the vendor – e.g. "Internet down at the store: switch the router off, wait 30 seconds, switch on, wait 5 minutes". Search it before reporting.</div>
+
+  <h1 style="margin-top:12pt">7. Store: answering, approving, confirming</h1>
+  <h2>Waiting for your reply</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>SPAR IT asks a question</b>The status becomes <span class="badge b-amber">Waiting for your reply</span> and it appears in <b>Waiting for you</b> on Home.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Reply in the ticket</b>Write the answer, attach a photo if asked, click <i>Send</i>. The ticket goes back to SPAR IT. <span class="small">(The promised time is paused while waiting for you, so answering quickly gets it fixed faster.)</span></div></div>
+  <h2>Approving a request (owner / manager)</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>A staff request needs your OK</b>Some requests (e.g. a new user, price or promotion changes) need the owner's or manager's approval. They appear in <b>Waiting for you</b> as <span class="badge b-amber">Waiting for approval</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Approve or reject</b>Open it, read it, click <i>Approve</i> or <i>Reject</i> (with a reason). Approved goes to SPAR IT; rejected is cancelled and the reporter is told why.</div></div>
+  <h2>Confirming the fix</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>SPAR IT resolves the ticket</b>Status <span class="badge b-green">Resolved – please confirm</span> with a note of what was done.</div></div>
+  <div class="step"><div class="n">2</div><div class="b inl"><b>Test it</b> – make a sale, print a receipt, check the price.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Choose</b><b>Solved – confirm and rate</b>: give 1–5 stars and an optional comment. The ticket closes.<br><b>Still not working</b>: say what is still wrong; the same ticket goes back to SPAR IT. Possible within <b>7 days</b>.</div></div>
+  <div class="note"><b>If you do nothing</b>, a resolved ticket closes by itself after <b>3 days</b>. After that, report a new problem and mention the old ticket number.</div>
+</section>
+
+<section>
+  <h1 style="margin-top:16pt">8. Store owner: users, stores, reports</h1>
+  <h2>Our users – adding and removing your people</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Add a person</b><b>Our users › Add</b>: name, e-mail, phone, role (<i>staff</i> or <i>manager</i>) and their store(s). Click <i>Send invitation</i> – they receive the link from section 3.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Someone leaves</b>Open the person and <b>switch them off</b> the same day. Their old tickets stay; they can no longer sign in.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Forgotten password</b>Click <i>Password link</i> to send them a new link.</div></div>
+  <h2>Our stores</h2><p>Address, phone, opening hours and the devices SPAR IT and the vendor know about. Something changed (new till, new phone number)? Tell SPAR IT through <i>Report a problem › Other / questions</i>.</p>
+  <h2>Reports (managers and owners)</h2>
+  <p>Choose the period and store; see how many tickets, how fast they were answered and fixed, promises met, satisfaction and the most common problems. <b>Report maker</b>: choose columns and filters, group and total, then <i>Run report</i>, Excel or Print; save it for next month. You only ever see your own company's tickets.</p>
+  <h1 style="margin-top:14pt">9. SPAR IT: handling a ticket</h1>
+  <div class="step"><div class="n">1</div><div class="b"><b>Dashboard and queues</b>After sign-in: open, unassigned, breaching soon, with the vendor, mine, major incidents; plus 30-day performance. Queues are sorted by urgency and time left.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Take it or Assign it</b>Open the ticket. The first response stops the response clock. Check the store's devices and smart-assist history ("solved before").</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Call back and diagnose</b>Use the call-back number. Correct the category or <b>priority</b> if needed – the reason is shown to the store.</div></div>
+  <div class="step"><div class="n">4</div><div class="b inl"><b>Ask the store</b> when information is missing (pauses the store clock).</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Solve it, or Hand off to vendor</b>Hand-off needs a clear summary for the vendor. Tick <i>Allow the vendor to reply to the store</i> only when useful – it is a per-ticket choice. The vendor's own clock starts.</div></div>
+  <div class="step"><div class="n">6</div><div class="b"><b>Resolve</b>Choose a resolution code (Fixed, Workaround in place, Configuration / master data changed, Advice / training, Fixed by the vendor, Hardware repaired / replaced, No fault found, Request completed) and write what was done in plain words for the store. Useful fix? <i>Create knowledge article</i>.</div></div>
+  <p>Other actions: <i>Duplicate of</i>, <i>Cancel</i>, <i>Reopen</i>, <b>New ticket</b> for a store that phones or walks in (choose the store, the person, how it was received).</p>
+</section>
+
+<section>
+  <h1 style="margin-top:16pt">10. The vendor's part</h1>
+  <div class="step"><div class="n">1</div><div class="b inl"><b>Sign in (code on new devices)</b>. The dashboard shows <i>Waiting for vendor</i>, your queue and what is breaching soon.</div></div>
+  <div class="step"><div class="n">2</div><div class="b inl"><b>Accept</b> with your own reference number – this meets the vendor response target. Status: <span class="badge b-violet">Vendor working</span>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b inl"><b>Work with SPAR IT</b> in the SPAR ↔ vendor conversation. You can read the store conversation; you can write to the store only if SPAR IT allowed it on that ticket.</div></div>
+  <div class="step"><div class="n">4</div><div class="b inl"><b>Give workaround</b> – the store can trade again (restore target met). <b>Permanent fix</b> – your part is complete. SPAR IT then checks with the store and resolves.</div></div>
+  <div class="step"><div class="n">5</div><div class="b inl"><b>Return to SPAR IT</b> when the cause is not the till / back-office software (network, master data, hardware), with the reason.</div></div>
+
+  <h1 style="margin-top:14pt">11. Nights, Sundays and holidays</h1>
+  <p>The SPAR IT service desk works <b>Monday–Saturday, 08:00–18:00</b> (except public holidays). Outside these hours:</p>
+  <ul><li>An <b>urgent</b> till or back-office problem (<span class="badge p1">P1</span> or <span class="badge p2">P2</span>) is <b>sent straight to the vendor</b>, who works 24×7. SPAR IT sees everything the next morning.</li>
+    <li>Other tickets wait for SPAR IT's next working day; their clock does not run while the desk is closed.</li>
+    <li>For a store that cannot trade at night, also use the emergency phone number given by SPAR IT.</li></ul>
+  <h1 style="margin-top:14pt">12. Big outages (major incidents)</h1>
+  <p>When several stores report the same thing (e.g. card payments down everywhere), the system warns SPAR IT. A supervisor declares a <b>major incident</b>: one master ticket is linked to all store tickets, and every update is sent to every store at once. A <b>Service status</b> banner appears on Home – if you see it, your problem is already known; you do not need to report it again.</p>
+</section>
+
+<section class="chapter">
+  <h1>13. How fast? The service promise (SLA)</h1>
+  <p>Every ticket has two promises: how soon SPAR IT <b>responds</b> and how soon the problem is <b>fixed or worked around</b>. They depend on the priority (standard plan):</p>
+  <table><tr><th>Priority</th><th>Responds within</th><th>Fixed / workaround within</th><th>Clock runs</th></tr>
+    <tr><td><span class="badge p1">P1</span> Store cannot trade</td><td>15 minutes</td><td>4 hours</td><td>Day and night</td></tr>
+    <tr><td><span class="badge p2">P2</span> Part of the store</td><td>30 minutes</td><td>8 hours</td><td>Day and night</td></tr>
+    <tr><td><span class="badge p3">P3</span> Slow / workaround</td><td>4 working hours</td><td>3 working days</td><td>Desk hours only</td></tr>
+    <tr><td><span class="badge p4">P4</span> Request / question</td><td>1 working day</td><td>5 working days</td><td>Desk hours only</td></tr></table>
+  <p class="small">A working day = 10 hours (08:00–18:00, Mon–Sat). The clock pauses while waiting for your reply. SPAR IT sees a coloured bar per ticket that turns amber and red as time runs out. The vendor has its own separate promises with SPAR.</p>
+
+  <h1 style="margin-top:14pt">14. Who sees which messages</h1>
+  <table><tr><th style="width:26%">Conversation</th><th>Who sees it</th><th>Used for</th></tr>
+    <tr><td><b>Store conversation</b></td><td>Store, SPAR IT, vendor (vendor writes only if allowed)</td><td>Everything the store needs to know.</td></tr>
+    <tr><td><b>SPAR ↔ vendor</b></td><td>SPAR IT and the vendor – not the store</td><td>Technical details, logs, test results.</td></tr>
+    <tr><td><b>SPAR internal</b></td><td>SPAR IT only</td><td>Internal notes.</td></tr></table>
+  <p>Stores see only their own company's tickets – never another retailer's.</p>
+
+  <h1 style="margin-top:14pt">15. Switching between SPAR systems (SPAR IT only)</h1>
+  <p>SPAR IT staff use both the corporate SPAR system and this helpdesk. In the corporate system click the red <b>SaveMor Partner Portal</b> button in the top bar; in the helpdesk click the green <b>SPAR corporate system</b> button. You move across <b>without signing in again</b>. The link works once and only for 60 seconds, and stores and the vendor never see it.</p>
+</section>
+
+<section class="chapter">
+  <h1>16. Common questions</h1>
+  <dl class="qa">
+    <dt>Our whole store cannot sell. What first?</dt><dd>Report it as <i>The store cannot trade</i> and <b>phone</b> SPAR IT (or the emergency number at night). Check the Service status banner – it may already be known.</dd>
+    <dt>Do I have to type the exact error message?</dt><dd>No. It is optional. A photo of the screen is even better.</dd>
+    <dt>Why must I give a call-back number?</dt><dd>Most problems are solved fastest by a short phone call. Without it SPAR IT cannot reach you.</dd>
+    <dt>I see "In progress" for a long time.</dt><dd>Open the ticket and read the latest message; you can write to ask for an update.</dd>
+    <dt>A colleague already reported the same problem.</dt><dd>Smart assist will show it. Add your information to that ticket instead of a new one.</dd>
+    <dt>The fix did not work.</dt><dd>Click <b>Still not working</b> within 7 days, or after closing report a new problem with the old number.</dd>
+    <dt>Can the vendor see our sales or other stores?</dt><dd>No. The vendor sees only the tickets SPAR IT hands to them.</dd>
+    <dt>A staff member left.</dt><dd>The owner switches their account off in <b>Our users</b> the same day.</dd></dl>
+  <h1 style="margin-top:14pt">Words used</h1>
+  <table><tr><th style="width:24%">Word</th><th>Meaning</th></tr>
+    <tr><td>Ticket</td><td>One reported problem or request, with a number.</td></tr><tr><td>IR</td><td>Independent retailer – a SaveMor store company.</td></tr>
+    <tr><td>POS</td><td>Point of sale – the till system.</td></tr><tr><td>Back office</td><td>The store computer system for stock, orders, prices and reports.</td></tr>
+    <tr><td>Master data</td><td>Item details: codes, names, prices, promotions.</td></tr><tr><td>Vendor</td><td>The company that makes and supports the till software (24×7).</td></tr>
+    <tr><td>Priority P1–P4</td><td>How urgent – P1 most urgent; set from "How is the store affected".</td></tr><tr><td>SLA</td><td>The promised time to respond and to fix.</td></tr>
+    <tr><td>Workaround</td><td>A temporary way to keep trading until the real fix.</td></tr><tr><td>Major incident</td><td>One outage affecting many stores, handled as one.</td></tr>
+    <tr><td>Smart assist</td><td>Help while typing: suggests the type, finds open tickets, offers quick fixes.</td></tr></table>
+  <div class="footer-note">SPAR Sri Lanka – SaveMor Partner Portal workflow and user journey · Document 3 of 3 · October 2026.</div>
+</section>
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00843E">
+<meta name="robots" content="noindex, nofollow">
+<title>SPAR app – install on your phone</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPAR">
+<style>
+  :root { --green: #00843E; --green-d: #006B32; --red: #E4253A; --ink: #1E2421; --muted: #5A6560; --line: #DDE2DF; --panel: #fff; --bg: #F4F6F5; --warn-bg: #FFF3DC; --warn: #9A5B00; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #E6ECE8; --muted: #A5B0AA; --line: #2E3833; --panel: #1A211D; --bg: #121815; --warn-bg: #3A2E14; --warn: #F0C46B; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  header { background: var(--green); color: #fff; border-bottom: 5px solid var(--red); padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 18px; }
+  header .in, main { max-width: 980px; margin: 0 auto; }
+  header .plate { display: inline-block; background: #fff; border-radius: 10px; padding: 8px 12px; } header .plate img { height: 34px; display: block; }
+  header h1 { margin: 12px 0 2px; font-size: 24px; } header p { margin: 0; opacity: .95; }
+  main { padding: 16px 16px calc(30px + env(safe-area-inset-bottom, 0px)); }
+  .hero { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .hero img { width: 64px; height: 64px; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); flex: none; }
+  .hero h2 { margin: 0; font-size: 20px; } .hero p { margin: 2px 0 0; color: var(--muted); }
+  .cta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .btn.pri { background: var(--green); border-color: var(--green); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .card h3 { margin: 0; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 15px; } .card .b { padding: 12px 14px; }
+  .qr { text-align: center; } .qr svg { max-width: 100%; height: auto; border-radius: 8px; }
+  .url { font: 12.5px Consolas, monospace; color: var(--muted); word-break: break-all; margin-top: 6px; }
+  ol, ul { margin: 0; padding-left: 20px; } li { margin: 6px 0; }
+  .warn { background: var(--warn-bg); color: var(--ink); border-left: 4px solid var(--warn); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+  .ok { background: #E6F4EC; color: #1E2421; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; }
+  .small { font-size: 13px; color: var(--muted); }
+  @media (max-width: 600px) { .cta .btn { flex: 1; } header h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header><div class="in"><div class="plate"><img src="img/spar-logo.png" alt="SPAR" onerror="this.src='icons/icon-192.png'"></div>
+  <h1>SPAR on your phone</h1><p>Employee lifecycle, assets and IT helpdesk – SPAR Sri Lanka</p></div></header>
+<main>
+  <div class="hero"><img src="icons/icon-192.png" alt=""><div><h2>SPAR app</h2><p>iPhone and Android · free · no app store needed</p></div></div>
+  <div id="state"></div>
+  <div class="grid" id="grid"></div>
+  <div class="card"><h3>What you get</h3><div class="b"><ul>
+    <li>Opens full screen from its own icon, like any other app</li>
+    <li>Report an IT issue with a photo from the camera, follow tickets and approve requests</li>
+    <li>The same data and permissions as on the computer – live, nothing is stored on the phone</li>
+    <li>Always up to date: it updates itself, there is nothing to download again</li></ul></div></div>
+  <p style="margin-top:16px"><a class="btn" href="index.html">Open SPAR in the browser</a></p>
+</main>
+<script src="js/spar-qr.js"></script>
+<script>
+(function () {
+  'use strict';
+  var link = new URL('app.html', location.href).href;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(navigator.userAgent);
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var phone = ios || android || matchMedia('(max-width: 760px)').matches;
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var share = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px" aria-label="Share"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>';
+  var qr = '<div class="card qr"><h3>On a computer? Scan with your phone</h3><div class="b">' + (window.SparQR ? SparQR.svg(link, { size: 190 }) : '') +
+    '<div class="url">' + esc(link) + '</div><p class="small" style="margin-bottom:0">Point the phone\'s camera at the code and tap the link that appears.</p></div></div>';
+  var and = '<div class="card"><h3>Android – Chrome</h3><div class="b"><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap <b>Install the app</b> – or Chrome\'s menu <b>⋮</b> › <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b>. The SPAR icon appears on your home screen.</li></ol></div></div>';
+  var iph = '<div class="card"><h3>iPhone / iPad – Safari</h3><div class="b"><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button ' + share + ' (bottom of the screen).</li><li>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div></div>';
+  var platform = ios ? iph + and : and + iph;
+  document.getElementById('grid').innerHTML = phone ? platform + qr : qr + platform;
+  var st = document.getElementById('state');
+  if (standalone) { st.innerHTML = '<div class="ok">✓ You are using the installed app.</div>'; return; }
+  st.innerHTML = '<div class="cta"><button class="btn pri" id="inst" type="button">Install the app</button><button class="btn" id="shr" type="button">Send the link</button></div>' +
+    (window.isSecureContext ? '' : '<div class="warn"><b>Note:</b> this address is not secure (it does not start with https://). iPhone can still add SPAR to the home screen; Android adds a shortcut that opens in Chrome. For the full app on Android, ask SPAR IT for the secure https address.</div>');
+  var evt = null;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); evt = e; });
+  document.getElementById('inst').onclick = function () {
+    if (evt) { evt.prompt(); evt = null; return; }
+    alert(ios ? 'In Safari: tap the Share button, then "Add to Home Screen", then "Add".' : 'Open the browser menu (⋮ in Chrome, … in Edge) and choose "Install app" or "Add to Home screen".');
+  };
+  document.getElementById('shr').onclick = function () {
+    if (navigator.share) { navigator.share({ title: 'SPAR app', text: 'Install the SPAR app on your phone:', url: link }).catch(function () {}); return; }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(link).then(function () { alert('Link copied – paste it into WhatsApp, SMS or e-mail.'); }); return; }
+    prompt('Copy this link and send it:', link);
+  };
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>

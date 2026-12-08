@@ -1,0 +1,61 @@
+Partner Portal workflow tests - 2026-11-08 23:15 - http://localhost:5090
+58 passed, 0 failed
+
+T1    PASS  Partner creates a myPOS ticket: Pending myPOS Review, channel Partner Portal TK-2026-0000038
+T4b   PASS  SPAR IT sees the myPOS ticket for oversight 
+T2a   PASS  Work is refused before the ticket is accepted 400
+T2    PASS  myPOS accepts: user, time and status recorded; number unchanged 
+T9    PASS  External number is optional at acceptance 
+T10a  PASS  Resolve is refused without myPOS number or exception 400
+T10b  PASS  myPOS number is recorded 
+T10c  PASS  An agent cannot silently replace the number 403
+T10d  PASS  Correction by the coordinator needs a reason 400
+T10e  PASS  Correction with a reason is accepted and kept in history 
+T10f  PASS  Search finds the ticket by myPOS number 
+T10   PASS  Resolve succeeds with the number 200
+T10g  PASS  Resolve succeeds with an approved No External Ticket reason 200/200
+T3a   PASS  Reject without a reason is refused 400
+T3    PASS  myPOS rejects with a reason: ticket kept, history kept, partner sees it 
+T3b   PASS  A supervisor can send a rejection back for review 
+T4a   PASS  Transfer without a reason is refused 400
+T4    PASS  myPOS transfers to SPAR: same number, SPAR owns it 
+T4c   PASS  Internal transfer reason is hidden from the partner 
+T4d   PASS  myPOS keeps read-only sight of what it transferred 
+T5    PASS  A SPAR ticket goes straight to SPAR IT 
+T5b   PASS  myPOS cannot see an unrelated SPAR ticket 404
+T6    PASS  SPAR transfers to myPOS 
+T7    PASS  The transfer lands in Pending myPOS Review 
+T8    PASS  The ticket number is unchanged 
+T11   PASS  SPAR takes part in the myPOS conversation 
+T13a  PASS  Master Data cannot see a ticket before being added 
+T12   PASS  SPAR IT adds the Master Data group 200
+T13   PASS  Master Data sees the ticket it was added to 
+T13b  PASS  Master Data sees only tickets it was added to 
+T14   PASS  Master Data replies without becoming owner 
+T14b  PASS  Master Data cannot resolve, transfer or take 403/403/403
+T14c  PASS  Master Data marks its input complete 200
+T15   PASS  Internal notes are hidden from the partner (API and notifications) 
+T15b  PASS  A partner cannot write an internal note 403
+T16   PASS  A Partner-visible reply is shown to the partner 
+T17   PASS  Call request logged on behalf of the partner 200
+T18   PASS  WhatsApp request logged on behalf of the partner 200
+T19   PASS  Email request logged on behalf of the partner 200
+T19b  PASS  Other needs an explanation 400
+T19c  PASS  The requesting person is required 400
+T19d  PASS  myPOS logs a request: enters the intake workflow 200
+T19e  PASS  myPOS cannot log a ticket on a SPAR topic 403
+T20   PASS  Submission channel is reported correctly 4 rows
+T21   PASS  Opening a ticket marks that person's notifications read 2 to 0
+T22   PASS  It does not mark other people's notifications read 1 still unread for the agent
+T21b  PASS  Mark as unread works 
+T21c  PASS  Mark all as read works 
+T27   PASS  Light version check returns no ticket content 
+T27b  PASS  Version check is permission-checked 
+T36   PASS  Custom report drops fields the person may not have 403 
+T36b  PASS  A store owner cannot select staff-only report fields number
+T36c  PASS  Staff-only fields are not offered to a store owner 
+T33   PASS  Dashboard has the new measures 
+T45   PASS  Partner isolation: a store cannot open another partner's ticket SM-000047
+T45b  PASS  A store owner sees own-partner tickets; staff fields are withheld 
+H1    PASS  Health check answers 
+R1    PASS  Product name comes from settings as SaveMor Partner Portal SaveMor Partner Portal

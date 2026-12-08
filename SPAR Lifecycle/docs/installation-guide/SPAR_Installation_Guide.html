@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPAR Lifecycle – Installation and Go-Live Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --green:#00843E; --green-d:#006B32; --green-l:#E6F4EC; --red:#E4253A; --ink:#1E2421; --muted:#5A6560; --line:#DDE2DF; --amber:#9A5B00; --amber-l:#FFF3DC; --blue:#1B5B9E; --blue-l:#E8F0FA; }
+  * { box-sizing: border-box; }
+  body { font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  h1 { font-size: 20pt; color: var(--green-d); margin: 0 0 6pt; border-bottom: 3pt solid var(--red); padding-bottom: 4pt; page-break-after: avoid; }
+  h2 { font-size: 14pt; color: var(--green-d); margin: 16pt 0 6pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  .chapter { page-break-before: always; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: var(--green); color: #fff; margin: -18mm -16mm 0; padding: 30mm 20mm 20mm; border-bottom: 10mm solid var(--red); }
+  .cover .plate { background: #fff; border-radius: 10px; padding: 14px 20px; display: inline-block; align-self: flex-start; }
+  .cover .plate img { height: 54px; display: block; }
+  .cover h1 { color: #fff; border: 0; font-size: 30pt; line-height: 1.15; margin: 0 0 10pt; }
+  .cover .sub { font-size: 14pt; opacity: .95; max-width: 140mm; }
+  .cover .meta { font-size: 10pt; opacity: .9; }
+  .toc ol { padding-left: 18pt; } .toc li { margin: 3pt 0; }
+  .step { display: flex; gap: 10pt; margin: 9pt 0; page-break-inside: avoid; }
+  .step .n { flex: none; width: 22pt; height: 22pt; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 10pt; margin-top: 1pt; }
+  .step .b { flex: 1; min-width: 0; }
+  .step .b > b:first-child { display: block; margin-bottom: 2pt; }
+  .term { background: #0F1A14; color: #DCEBE2; border-radius: 6pt; padding: 8pt 10pt; font: 8.8pt/1.45 Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-word; margin: 5pt 0 8pt; page-break-inside: avoid; border-left: 4pt solid var(--green); }
+  .term .cap { display: block; font: 600 7.5pt "Segoe UI", Arial; letter-spacing: .05em; text-transform: uppercase; color: #9FCFB2; margin-bottom: 4pt; }
+  .term .p { color: #F2C14E; } .term .c { color: #6FD3E8; } .term .g { color: #7EE2A0; } .term .y { color: #F2E05E; } .term .w { color: #F0A050; } .term .d { color: #8A9A92; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #F0F2F1; padding: 0 3pt; border-radius: 3pt; }
+  .note, .warn, .tip, .danger { border-radius: 5pt; padding: 7pt 10pt; margin: 7pt 0; page-break-inside: avoid; border-left: 4pt solid; }
+  .note { background: var(--blue-l); border-color: var(--blue); }
+  .tip { background: var(--green-l); border-color: var(--green); }
+  .warn { background: var(--amber-l); border-color: var(--amber); }
+  .danger { background: #FDEBED; border-color: var(--red); }
+  .note b:first-child, .tip b:first-child, .warn b:first-child, .danger b:first-child { margin-right: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: var(--green-l); color: var(--green-d); text-align: left; padding: 5pt 6pt; border-bottom: 1.5pt solid var(--green); }
+  td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .check li { list-style: none; margin-left: -14pt; } .check li::before { content: "\2610  "; font-size: 11pt; }
+  .flow { display: flex; gap: 4pt; align-items: stretch; margin: 8pt 0 12pt; }
+  .flow div { flex: 1; background: var(--green-l); border: 1px solid #B3DCC3; border-radius: 5pt; padding: 6pt; font-size: 8.5pt; text-align: center; }
+  .flow div b { display: block; color: var(--green-d); font-size: 9.5pt; }
+  .flow i { align-self: center; color: var(--muted); font-style: normal; }
+  .ui { display: inline-block; border: 1px solid #B9C2BD; border-radius: 3pt; padding: 0 5pt; background: #F7F9F8; font-weight: 600; font-size: 9pt; }
+  .path { font-weight: 600; color: var(--green-d); }
+  .fig { border: 1px solid var(--line); border-radius: 6pt; padding: 10pt; margin: 8pt 0; page-break-inside: avoid; }
+  .fig .cap { font-size: 8.5pt; color: var(--muted); margin-top: 6pt; }
+  .arch { display: grid; grid-template-columns: 1fr 22pt 1.3fr 22pt 1fr; align-items: center; gap: 0; }
+  .arch .box { border: 1.5pt solid var(--green); border-radius: 6pt; padding: 8pt; text-align: center; font-size: 9pt; background: #fff; }
+  .arch .box b { display: block; color: var(--green-d); font-size: 10pt; margin-bottom: 2pt; }
+  .arch .ar { text-align: center; color: var(--green); font-size: 16pt; }
+  .footer-note { color: var(--muted); font-size: 8.5pt; margin-top: 18pt; border-top: 1px solid var(--line); padding-top: 6pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="plate"><img src="spar-logo.png" alt="SPAR"></div>
+  <div>
+    <h1>Employee Lifecycle, Asset and Helpdesk Management</h1>
+    <div class="sub">Installation and go-live guide – server edition (ASP.NET Core and Microsoft SQL Server)</div>
+  </div>
+  <div class="meta">SPAR Sri Lanka · IT Department<br>Version 1.0 · October 2026<br>For: IT administrators, system administrator, HR and asset officers</div>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<section class="chapter toc">
+  <h1>Contents</h1>
+  <ol>
+    <li>Overview – what is installed and how it fits together</li>
+    <li>Before you start – requirements and checklist</li>
+    <li>Part A – Prepare the server (Windows, SQL Server, DNS, certificate)</li>
+    <li>Part B – Build the installation package</li>
+    <li>Part C – Install the service on the server (C5: SQL Server on another computer)</li>
+    <li>Part D – Verify the installation</li>
+    <li>Part E – First-time setup in the browser</li>
+    <li>Part F – Configure the organisation</li>
+    <li>Part G – Load employees and assets</li>
+    <li>Part H – Create user accounts and go live</li>
+    <li>Part I – Daily running: backups, monitoring, restore</li>
+    <li>Part J – Updating to a new version (no coding)</li>
+    <li>Part K – Access from other PCs and from the internet</li>
+    <li>Part L – SPAR features: identity, compliance, cash and data protection</li>
+    <li>Part M – Approval workflows and e-mail, SMS and WhatsApp notifications</li>
+    <li>Part N – Mobile app on Android and iPhone</li>
+    <li>Part O – Service management, SLA, AMC and IAS 16 – first-time setup</li>
+    <li>Part P – Document library and digital IT forms</li>
+    <li>Part Q – Invoice Lifecycle and Approval Management</li>
+<li>Part R – Budget Control</li>
+<li>Part R2 – Phone directory, SIM register, location filter and IT asset dashboard</li>
+<li>Part R3 – ELV Systems: Network and Power &amp; UPS</li>
+<li>Part S – Live site, test site and account recovery</li>
+<li>Part T – Helpdesk Analytics and Report Maker</li>
+    <li>Troubleshooting</li>
+    <li>Appendix 1 – Settings reference</li>
+    <li>Appendix 2 – Removing the system</li>
+    <li>Appendix 3 – Security checklist and known limitation</li>
+  </ol>
+  <div class="note"><b>How to read this guide.</b> Steps are numbered and must be done in order. Grey boxes with a dark background show exactly what to type (yellow lines start with the prompt <span class="mono">PS&gt;</span>) and a sample of what the screen should then show. Your names, paths and keys will differ. Buttons and menu items in the application are shown like <span class="ui">Set up the system</span>, and menu paths like <span class="path">Administration › User Accounts</span>.</div>
+  <div class="warn"><b>Screenshots.</b> This edition shows the command output and every screen field in text. Screen images of the application will be added after the pilot installation.</div>
+</section>
+
+<!-- ============================== 1 OVERVIEW ============================== -->
+<section class="chapter">
+  <h1>1. Overview</h1>
+  <p>The system runs on <b>one Windows server</b> inside the company network. Staff open it in a web browser (Edge or Chrome) from stores and head office. Nothing is installed on staff PCs.</p>
+  <div class="fig">
+    <div class="arch">
+      <div class="box"><b>Staff browsers</b>Stores, head office, IT, HR<br><span class="small">Edge / Chrome</span></div>
+      <div class="ar">&#8644;</div>
+      <div class="box"><b>SparLifecycle service</b>Windows service on the server<br>Sign-in, permission checks, sync, file storage, backups<br><span class="small">HTTPS port 443</span></div>
+      <div class="ar">&#8644;</div>
+      <div class="box"><b>SQL Server</b>Database <span class="mono">SPAR_Lifecycle</span><br>Records, change history, files, backups</div>
+    </div>
+    <div class="cap">Figure 1 – How the parts connect. Only the server talks to SQL Server; browsers talk only to the service.</div>
+  </div>
+  <h2>What the installer sets up</h2>
+  <table>
+    <tr><th style="width:32%">Item</th><th>Detail</th></tr>
+    <tr><td>Application folder</td><td><span class="mono">C:\SPAR\Lifecycle</span> (configurable)</td></tr>
+    <tr><td>Windows service</td><td><b>SparLifecycle</b> – “SPAR Lifecycle, Asset and Helpdesk”. Starts automatically, restarts itself after a failure.</td></tr>
+    <tr><td>Service account</td><td><span class="mono">NT SERVICE\SparLifecycle</span> – a built-in low-privilege account; no password to manage.</td></tr>
+    <tr><td>Database</td><td><span class="mono">SPAR_Lifecycle</span> on SQL Server. The service account is owner of this database only.</td></tr>
+    <tr><td>Backups</td><td>Nightly SQL Server backup to <span class="mono">C:\SPAR\Backups</span> (kept 30 days) and a daily in-app snapshot.</td></tr>
+    <tr><td>Firewall</td><td>Inbound rule <b>SPAR Lifecycle web</b> for the web port(s), Domain and Private networks only.</td></tr>
+    <tr><td>Logs</td><td>Event Viewer › Windows Logs › Application, source <b>SparLifecycle</b>.</td></tr>
+  </table>
+  <h2>The whole job at a glance</h2>
+  <div class="flow">
+    <div><b>A</b>Prepare server</div><i>&#9654;</i><div><b>B</b>Build package</div><i>&#9654;</i><div><b>C</b>Install</div><i>&#9654;</i><div><b>D</b>Verify</div><i>&#9654;</i><div><b>E</b>First-time setup</div><i>&#9654;</i><div><b>F–G</b>Configure &amp; load data</div><i>&#9654;</i><div><b>H</b>Users &amp; go live</div>
+  </div>
+  <table>
+    <tr><th>Part</th><th>Who</th><th>Time</th></tr>
+    <tr><td>A – Prepare server, DNS, certificate</td><td>IT / network team</td><td>1–2 hours (+ certificate request)</td></tr>
+    <tr><td>B, C, D – Build, install, verify</td><td>IT administrator</td><td>30 minutes</td></tr>
+    <tr><td>E – First-time setup</td><td>System administrator</td><td>5 minutes</td></tr>
+    <tr><td>F – Configure organisation</td><td>System administrator with HR and IT</td><td>1–3 days</td></tr>
+    <tr><td>G – Load employees and assets</td><td>HR, asset officer</td><td>depends on volume</td></tr>
+    <tr><td>H – Users, testing, go live</td><td>System administrator</td><td>1 day</td></tr>
+  </table>
+</section>
+
+<!-- ============================== 2 BEFORE YOU START ============================== -->
+<section class="chapter">
+  <h1>2. Before you start</h1>
+  <h2>Server requirements</h2>
+  <table>
+    <tr><th style="width:30%">Item</th><th>Minimum</th><th>Recommended</th></tr>
+    <tr><td>Operating system</td><td>Windows 10/11 Pro (pilot only)</td><td>Windows Server 2019 or 2022</td></tr>
+    <tr><td>CPU / memory</td><td>2 cores / 4 GB RAM</td><td>4 cores / 8 GB RAM</td></tr>
+    <tr><td>Disk</td><td>20 GB free</td><td>60 GB free (backups grow over time)</td></tr>
+    <tr><td>Network</td><td colspan="2">Fixed IP address, reachable from every store over the company network or VPN</td></tr>
+    <tr><td>Database</td><td>SQL Server 2019 or 2022 Express (free, 10 GB limit)</td><td>SQL Server Standard when data grows</td></tr>
+    <tr><td>.NET</td><td colspan="2">Not needed – the package includes everything it needs</td></tr>
+  </table>
+  <h2>What you need in hand</h2>
+  <ul class="check">
+    <li>Administrator access to the server (local Administrators group).</li>
+    <li>The installation package folder <span class="mono">publish</span> (Part B).</li>
+    <li>A DNS name for the system, e.g. <span class="mono">elm.spar.lk</span>, pointing to the server's IP.</li>
+    <li>An HTTPS certificate for that name as a <span class="mono">.pfx</span> file, and its password.</li>
+    <li>The name and e-mail of the person who will be the <b>system administrator</b>.</li>
+    <li>If staff already used the prototype HTML file: its export file (<span class="path">Administration › Data Administration › Export all data</span> in the prototype).</li>
+  </ul>
+  <div class="tip"><b>Tip:</b> For a pilot you can install on a PC that stays switched on, without a certificate (HTTP on port 8080). Move to a proper server with HTTPS before using real employee data.</div>
+</section>
+
+<!-- ============================== PART A ============================== -->
+<section class="chapter">
+  <h1>Part A – Prepare the server</h1>
+
+  <h2>A1. Install SQL Server Express (2019 or 2022)</h2>
+  <p class="small">Skip this if SQL Server 2019 or later is already installed (check: open <b>Services</b> and look for <b>SQL Server (SQLEXPRESS)</b> or <b>SQL Server (MSSQLSERVER)</b>). Older versions (2016, 2017) also work but are near or past the end of Microsoft support. If your instance is the default one (MSSQLSERVER), use <span class="mono">-SqlInstance .</span> with the installer.</p>
+  <div class="step"><div class="n">1</div><div class="b"><b>Download</b>From Microsoft, download <b>SQL Server 2022 Express</b> (search “SQL Server 2022 Express download” on microsoft.com). <b>SQL Server 2019</b> (Express, Standard or Enterprise) works equally well – if it is already installed, keep it and skip to step 3.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Run the installer</b>Choose <span class="ui">Basic</span> installation type, accept the licence, keep the default install location, click <span class="ui">Install</span>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Note the instance name</b>At the end the installer shows the connection string. The instance is usually <span class="mono">SQLEXPRESS</span>, so the server name is <span class="mono">.\SQLEXPRESS</span>. Write it down.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Install SQL Server Management Studio (SSMS)</b>On the same final screen click <span class="ui">Install SSMS</span> (or download SSMS from Microsoft). SSMS also installs <span class="mono">sqlcmd</span>, which the installer script needs.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Check it works</b>Open PowerShell and run:</div></div>
+  <div class="term"><span class="cap">PowerShell – check SQL Server</span><span class="p">PS&gt;</span> sqlcmd -S .\SQLEXPRESS -E -Q "SELECT @@VERSION"
+<span class="d">Microsoft SQL Server 2019 (RTM-CU..) - 15.0.xxxx.x (X64)
+        Express Edition (64-bit) on Windows Server 2022 Standard ...
+(1 rows affected)</span></div>
+  <div class="note"><b>Note:</b> The Windows user who installed SQL Server is automatically a SQL Server administrator. Run the installer script (Part C) as that user or another SQL Server administrator.</div>
+
+  <h2>A2. Fixed IP address and DNS name</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Fixed IP</b>Ask the network team to give the server a fixed (reserved) IP address, e.g. <span class="mono">10.10.1.25</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>DNS record</b>Ask them to create a DNS “A” record, e.g. <span class="mono">elm.spar.lk → 10.10.1.25</span>, in the company DNS.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Check from another PC</b></div></div>
+  <div class="term"><span class="cap">PowerShell – on any office PC</span><span class="p">PS&gt;</span> Resolve-DnsName elm.spar.lk
+<span class="d">Name           Type   TTL   Section    IPAddress
+----           ----   ---   -------    ---------
+elm.spar.lk    A      3600  Answer     10.10.1.25</span></div>
+
+  <h2>A3. HTTPS certificate (.pfx)</h2>
+  <p>HTTPS encrypts passwords and employee data on the network. You need a certificate issued for exactly the DNS name above.</p>
+  <div class="step"><div class="n">1</div><div class="b"><b>Request the certificate</b>From your internal certificate authority (Active Directory Certificate Services) or a public provider, request a <b>web server</b> certificate for <span class="mono">elm.spar.lk</span>. Staff browsers must trust the issuer (automatic for an AD CA on domain PCs).</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Export as .pfx with the private key</b>On the machine where the certificate was installed: press <span class="ui">Win + R</span>, type <span class="mono">certlm.msc</span>, open <span class="path">Personal › Certificates</span>, right-click the certificate › <span class="path">All Tasks › Export…</span> › <span class="ui">Yes, export the private key</span> › format <b>Personal Information Exchange (.PFX)</b> › tick <span class="ui">Password</span> and enter a strong password › save as <span class="mono">C:\certs\elm.pfx</span>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Keep the file safe</b>Copy the <span class="mono">.pfx</span> to the server (e.g. <span class="mono">C:\certs</span>). Give the password to the installer only – do not e-mail it together with the file.</div></div>
+  <div class="warn"><b>No certificate yet?</b> You can install with HTTP for a pilot (Part C, option 2) and add the certificate later with one command. Do not load real NIC numbers until HTTPS is on.</div>
+</section>
+
+<!-- ============================== PART B ============================== -->
+<section class="chapter">
+  <h1>Part B – Build the installation package</h1>
+  <p>Done once per version, on the development PC that holds the project folder <span class="mono">SPAR</span> (needs the .NET 9 SDK – already present on the development PC).</p>
+  <div class="step"><div class="n">1</div><div class="b"><b>Open PowerShell in the project folder</b>In File Explorer open the <span class="mono">SPAR</span> folder, click the address bar, type <span class="mono">powershell</span> and press <span class="ui">Enter</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Run the publish script</b></div></div>
+  <div class="term"><span class="cap">PowerShell – development PC</span><span class="p">PS C:\Users\...\Desktop\SPAR&gt;</span> .\tools\Publish.ps1
+<span class="d">  Determining projects to restore...
+  Spar.Lifecycle -&gt; C:\...\SPAR\src\Spar.Lifecycle\bin\Release\net9.0\win-x64\Spar.Lifecycle.dll
+  Spar.Lifecycle -&gt; C:\...\SPAR\publish\app\</span>
+
+<span class="g">Package ready: C:\Users\...\Desktop\SPAR\publish</span>
+Copy this folder to the server and run Install-Server.ps1 as Administrator.</div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Check the package</b>The <span class="mono">publish</span> folder (about 110 MB) contains:
+    <table style="margin-top:4pt"><tr><th>Item</th><th>Purpose</th></tr>
+    <tr><td><span class="mono">app\</span></td><td>The complete application (self-contained)</td></tr>
+    <tr><td><span class="mono">Install-Server.ps1</span></td><td>The installer / updater</td></tr>
+    <tr><td><span class="mono">GO-LIVE-GUIDE.md</span></td><td>Short text version of this guide</td></tr></table></div></div>
+  <div class="note"><b>If PowerShell says scripts are disabled:</b> run <span class="mono">Set-ExecutionPolicy -Scope Process Bypass</span> first, then run the script again. This only affects the current window.</div>
+</section>
+
+<!-- ============================== PART C ============================== -->
+<section class="chapter">
+  <h1>Part C – Install on the server</h1>
+  <h2>C1. Copy the package</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Copy</b>Copy the whole <span class="mono">publish</span> folder to the server, e.g. to <span class="mono">C:\Install\SPAR</span> (USB drive or network share).</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Unblock</b>If the files came from a download, e-mail or another network, Windows may block them. Run <span class="mono">Get-ChildItem C:\Install\SPAR -Recurse | Unblock-File</span>.</div></div>
+
+  <h2>C2. Open PowerShell as Administrator</h2>
+  <div class="step"><div class="n">1</div><div class="b">Click <span class="ui">Start</span>, type <b>PowerShell</b>, right-click <b>Windows PowerShell</b> › <span class="ui">Run as administrator</span> › <span class="ui">Yes</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Go to the package folder and allow scripts for this window:</div></div>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS C:\WINDOWS\system32&gt;</span> cd C:\Install\SPAR
+<span class="p">PS C:\Install\SPAR&gt;</span> Set-ExecutionPolicy -Scope Process Bypass</div>
+
+  <h2>C3. Run the installer</h2>
+  <h3>Option 1 – with HTTPS (recommended for live use)</h3>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS C:\Install\SPAR&gt;</span> .\Install-Server.ps1 -HostName elm.spar.lk -PfxPath C:\certs\elm.pfx -PfxPassword (Read-Host -AsSecureString 'Certificate password')
+<span class="d">Certificate password: ************</span></div>
+  <h3>Option 2 – pilot without a certificate (HTTP)</h3>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS C:\Install\SPAR&gt;</span> .\Install-Server.ps1 -HttpPort 8080</div>
+
+  <h3>Optional settings</h3>
+  <table>
+    <tr><th style="width:28%">Option</th><th style="width:24%">Default</th><th>Use when</th></tr>
+    <tr><td><span class="mono">-InstallDir</span></td><td>C:\SPAR\Lifecycle</td><td>You want the application on another drive, e.g. D:</td></tr>
+    <tr><td><span class="mono">-SqlInstance</span></td><td>.\SQLEXPRESS</td><td>SQL Server has another name or is on another server</td></tr>
+    <tr><td><span class="mono">-Database</span></td><td>SPAR_Lifecycle</td><td>You want a different database name (e.g. for a training copy)</td></tr>
+    <tr><td><span class="mono">-HttpPort / -HttpsPort</span></td><td>80 / 443</td><td>IIS or another program already uses 80/443 – use e.g. 8080 / 8443</td></tr>
+    <tr><td><span class="mono">-BackupFolder</span></td><td>C:\SPAR\Backups</td><td>Backups should go to another disk</td></tr>
+    <tr><td><span class="mono">-ResetConfig</span></td><td>off</td><td>Rewrite the settings file (e.g. adding HTTPS after a pilot)</td></tr>
+  </table>
+
+  <h3>What you should see</h3>
+  <div class="term"><span class="cap">Installer output (sample – HTTPS install)</span><span class="c">== Stopping the existing service (if any)</span>
+
+<span class="c">== Copying the application to C:\SPAR\Lifecycle</span>
+
+<span class="c">== Writing configuration</span>
+Written C:\SPAR\Lifecycle\appsettings.Production.json
+
+<span class="c">== Registering the Windows service (SparLifecycle)</span>
+
+<span class="c">== Registering the event log source</span>
+
+<span class="c">== Setting folder permissions</span>
+
+<span class="c">== Preparing the SQL Server database [SPAR_Lifecycle] on .\SQLEXPRESS</span>
+
+<span class="c">== Preparing the backup folder C:\SPAR\Backups</span>
+SQL Server service account NT Service\MSSQL$SQLEXPRESS can write backups.
+
+<span class="c">== Opening the firewall</span>
+Inbound TCP 80, 443 allowed (Domain and Private networks).
+
+<span class="c">== Starting the service</span>
+
+<span class="g">Installed. Open: https://elm.spar.lk:443</span>
+<span class="y">First-time setup key: 3F9A61C0D2B47E15</span></div>
+  <div class="danger"><b>Write down the setup key.</b> It is needed once, in Part E. It is also saved on the server in <span class="mono">C:\SPAR\Lifecycle\App_Data\setup-key.txt</span> and is deleted automatically after setup.</div>
+  <div class="note"><b>If the installer stops with a red error,</b> read the message – it says what to fix (most often: not running as Administrator, <span class="mono">sqlcmd</span> missing, or the Windows user is not a SQL Server administrator). Fix it and simply run the same command again; the installer is safe to repeat.</div>
+</section>
+
+<section class="chapter">
+  <h1>Part C5 – SQL Server on another computer (optional)</h1>
+  <p>Normally SQL Server runs on the same server as the system. If your company has a separate database server, the system can use it with a <b>SQL login</b> (user name and password), because the service's own Windows account is only known on its own computer.</p>
+  <h2>On the SQL Server computer (database administrator)</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Allow SQL logins.</b> In SQL Server Management Studio connect to the server, right-click the server name › <span class="ui">Properties</span> › <span class="ui">Security</span> › choose <b>SQL Server and Windows Authentication mode</b> › <span class="ui">OK</span>. Then restart the SQL Server service.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Allow network connections.</b> Open <b>SQL Server Configuration Manager</b> › <span class="path">SQL Server Network Configuration › Protocols for SQLEXPRESS</span> (or MSSQLSERVER) › right-click <b>TCP/IP</b> › <span class="ui">Enable</span>. Restart the SQL Server service. For a named instance such as SQLEXPRESS also set the <b>SQL Server Browser</b> service to <i>Automatic</i> and start it.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Open the firewall on the SQL Server computer</b> for the application server: TCP <b>1433</b> (default instance) or the instance's port, and UDP <b>1434</b> (SQL Server Browser, named instances).</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Test from the application server</b> (it asks for the sa password):</div></div>
+  <div class="term"><span class="cap">PowerShell – application server</span><span class="p">PS&gt;</span> sqlcmd -S SQLSRV01\SQLEXPRESS -U sa -Q "SELECT @@VERSION"
+<span class="d">Password: ********
+Microsoft SQL Server 2019 (RTM-CU..) - 15.0.xxxx.x (X64) ...</span></div>
+  <h2>Install with SPAR Server Manager</h2>
+  <table>
+    <tr><th style="width:34%">Field</th><th>Enter</th></tr>
+    <tr><td>SQL Server instance</td><td>The database server and instance, e.g. <span class="mono">SQLSRV01\SQLEXPRESS</span> or <span class="mono">SQLSRV01</span></td></tr>
+    <tr><td>SQL sign-in</td><td><b>SQL login (user name and password)</b> – chosen automatically when the server is another computer</td></tr>
+    <tr><td>SQL login name / password</td><td>A new login for this system, e.g. <span class="mono">spar_app</span>, with a strong password (at least 8 characters; SQL Server's password rules apply). The installer creates it.</td></tr>
+    <tr><td>SQL admin login / password</td><td>Only needed to create the database and the login, e.g. <span class="mono">sa</span>. Leave empty if your Windows account is a SQL Server administrator on that server. This is not saved.</td></tr>
+  </table>
+  <p>Then click <span class="ui">Install</span>. The installer creates the database and the login, makes the login owner of <b>this database only</b>, checks that the login can sign in, and starts the service.</p>
+  <h2>Or with PowerShell</h2>
+  <div class="term"><span class="cap">PowerShell (Administrator) – application server</span><span class="p">PS C:\Install\SPAR&gt;</span> .\Install-Server.ps1 -SqlInstance SQLSRV01\SQLEXPRESS -SqlUser spar_app -SqlPassword (Read-Host -AsSecureString 'Password for spar_app') -SqlAdminUser sa -SqlAdminPassword (Read-Host -AsSecureString 'sa password')</div>
+  <div class="note"><b>If the DBA prefers to create things themselves:</b> they run <span class="mono">CREATE DATABASE [SPAR_Lifecycle]; CREATE LOGIN [spar_app] WITH PASSWORD = '…'; USE [SPAR_Lifecycle]; CREATE USER [spar_app] FOR LOGIN [spar_app]; ALTER ROLE db_owner ADD MEMBER [spar_app];</span> and you install without the SQL admin fields.</div>
+  <div class="warn"><b>Backups:</b> with the database on another server, the nightly <span class="mono">.bak</span> backups must be scheduled on that SQL Server by the DBA (SQL Agent maintenance plan, or their backup job). The daily in-app backups still run. <span class="ui">Back up now</span> in SPAR Server Manager writes to that SQL Server's default backup folder.</div>
+  <div class="tip"><b>Security:</b> the SQL login can only use the SPAR database. Its password is kept only in the settings file, which only administrators and the service can read, and the connection to SQL Server is encrypted.</div>
+</section>
+<!-- ============================== PART D ============================== -->
+<section class="chapter">
+  <h1>Part D – Verify the installation</h1>
+  <div class="step"><div class="n">1</div><div class="b"><b>Service is running</b>Press <span class="ui">Win + R</span>, type <span class="mono">services.msc</span>. Find <b>SPAR Lifecycle, Asset and Helpdesk</b>: Status <b>Running</b>, Startup type <b>Automatic (Delayed Start)</b>, Log On As <b>NT SERVICE\SparLifecycle</b>. Or in PowerShell:</div></div>
+  <div class="term"><span class="cap">PowerShell – server</span><span class="p">PS&gt;</span> Get-Service SparLifecycle
+<span class="d">Status   Name            DisplayName
+------   ----            -----------
+Running  SparLifecycle   SPAR Lifecycle, Asset and Helpdesk</span></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>The server answers</b></div></div>
+  <div class="term"><span class="cap">PowerShell – server</span><span class="p">PS&gt;</span> Invoke-RestMethod http://localhost/api/status
+<span class="d">initialized        : False
+authenticated      : False
+mustChangePassword : False
+maxUploadMB        : 10
+version            : 1.0.0</span></div>
+  <p class="small"><b>initialized: False</b> is correct before first-time setup. (If you installed with <span class="mono">-HttpPort 8080</span>, use <span class="mono">http://localhost:8080/api/status</span>.)</p>
+  <div class="step"><div class="n">3</div><div class="b"><b>Reachable from another PC</b>On an office PC open Edge and go to <span class="mono">https://elm.spar.lk</span>. You should see the green <b>Set up the server</b> page with the SPAR logo and the heading <b>First-time setup</b>, and a padlock in the address bar.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Reachable from a store</b>Repeat from one store PC. If it fails there but works in head office, the network route or VPN to the server needs opening for port 443 (ask the network team).</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Database exists</b></div></div>
+  <div class="term"><span class="cap">PowerShell – server</span><span class="p">PS&gt;</span> sqlcmd -S .\SQLEXPRESS -E -Q "SELECT name, state_desc FROM sys.databases WHERE name='SPAR_Lifecycle'"
+<span class="d">name             state_desc
+---------------- ----------
+SPAR_Lifecycle   ONLINE</span></div>
+</section>
+
+<!-- ============================== PART E ============================== -->
+<section class="chapter">
+  <h1>Part E – First-time setup in the browser</h1>
+  <p>Done once, by the person who will be the system administrator. Open <span class="mono">https://elm.spar.lk</span>. The <b>First-time setup</b> form has these fields:</p>
+  <table>
+    <tr><th style="width:30%">Field on screen</th><th>What to enter</th></tr>
+    <tr><td><b>Setup key</b></td><td>The key printed by the installer (Part C). Capitals and digits, 16 characters.</td></tr>
+    <tr><td><b>Starting data</b></td><td>Choose one of the three options below.</td></tr>
+    <tr><td><b>Administrator full name</b></td><td>Your name as staff should see it, e.g. <i>Sameera Dissanayake</i>. (Only for Clean start.)</td></tr>
+    <tr><td><b>Administrator user name</b></td><td>What you will type to sign in, e.g. <span class="mono">it.admin</span>. 3–40 lowercase letters, numbers, dot or dash.</td></tr>
+    <tr><td><b>Administrator password</b> / <b>Repeat password</b></td><td>At least 10 characters with letters and numbers, not containing the user name. Use a long passphrase and keep it private.</td></tr>
+  </table>
+  <h2>Choosing the starting data</h2>
+  <table>
+    <tr><th style="width:28%">Option</th><th>Choose when</th><th style="width:34%">Result</th></tr>
+    <tr><td><b>Clean start</b> (recommended)</td><td>Going live and no real data was entered in the prototype</td><td>All standard configuration (roles, permissions, approval workflows, statuses, ticket categories, SLA rules). No people, assets or tickets. One administrator – you.</td></tr>
+    <tr><td><b>Import an export file from the prototype</b></td><td>Staff already entered real data in the prototype HTML</td><td>Everything in the file, including users and any passwords set in the prototype. Choose the administrator from the list shown.</td></tr>
+    <tr><td><b>Sample data</b></td><td>Training or demonstration server <b>only</b></td><td>Demo employees, stores and tickets. Never on the live server.</td></tr>
+  </table>
+  <h2>Steps</h2>
+  <div class="step"><div class="n">1</div><div class="b">Type the <b>Setup key</b>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Leave <b>Clean start</b> selected (or choose an option above). With <i>Import</i>, click <span class="ui">Choose File</span> and select the export <span class="mono">.json</span>; the screen then shows how many employees, users, items and tickets it contains – check the numbers look right.</div></div>
+  <div class="step"><div class="n">3</div><div class="b">Fill in the administrator name, user name and password twice.</div></div>
+  <div class="step"><div class="n">4</div><div class="b">Click <span class="ui">Set up the system</span>. After a few seconds the <b>Dashboard</b> opens (“Good morning, …”) and a message confirms the system is set up. The setup key is deleted and the setup page can never be shown again.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Sign out and back in</b> once (top-right <span class="ui">&#x23FB;</span> icon) to confirm your password works. The sign-in page asks for <b>User name</b> and <b>Password</b>.</div></div>
+  <div class="tip"><b>First backup:</b> setup automatically stores a backup called “Initial data set”. You can see it in <span class="path">Administration › Data Administration › Server backups</span>.</div>
+  <div class="warn"><b>Message “The setup key is not correct”</b> – re-read the key from <span class="mono">App_Data\setup-key.txt</span>. <b>“The system is already set up”</b> – someone completed setup already; sign in instead.</div>
+</section>
+
+<!-- ============================== PART F ============================== -->
+<section class="chapter">
+  <h1>Part F – Configure the organisation</h1>
+  <p>Open <span class="path">Administration › Configuration</span>. The lists are grouped on the left; click a list to see its records, <span class="ui">Add</span> to create one, or click a record to edit it. A clean start contains SPAR example values for the organisation lists – rename, add or <b>deactivate</b> them to match reality. Records are deactivated rather than deleted, so history stays correct.</p>
+  <div class="note"><b>Order matters.</b> Later lists refer to earlier ones (a location needs a region and a type; a designation needs a department). Work top to bottom.</div>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:36%">Group › list</th><th>What to do</th><th style="width:16%">Owner</th></tr>
+    <tr><td>1</td><td>Organisation › <b>Regions</b></td><td>Your operating regions (e.g. Colombo Metro, Central, Southern, Head Office and Support)</td><td>Operations</td></tr>
+    <tr><td>2</td><td>Organisation › <b>Location types</b></td><td>Supermarket, Head Office, Distribution Centre…</td><td>Operations</td></tr>
+    <tr><td>3</td><td>Organisation › <b>Locations</b></td><td>Every store, head office and DC with region, type, address, and <i>Operational location</i> ticked for trading sites</td><td>Operations</td></tr>
+    <tr><td>4</td><td>Organisation › <b>Departments</b>, <b>Designations</b></td><td>Departments, then job titles linked to a department</td><td>HR</td></tr>
+    <tr><td>5</td><td>Employment › all lists</td><td>Review employment types, statuses, separation types and reasons, rejoin reasons</td><td>HR</td></tr>
+    <tr><td>6</td><td>Applications and accounts › <b>Applications</b>, <b>Account types</b>, <b>Account roles</b></td><td>POS, Back Office, Microsoft 365, e-mail, VPN… and their roles and risk levels</td><td>IT</td></tr>
+    <tr><td>7</td><td>Applications and accounts › <b>Location account limits</b></td><td>Maximum POS / back-office logins per store</td><td>IT</td></tr>
+    <tr><td>8</td><td>Requests and workflow › <b>Approval workflow steps</b></td><td>Which role approves each workflow step</td><td>IT + Operations</td></tr>
+    <tr><td>9</td><td>Issued items › asset, accessory, SIM and security item types</td><td>What you issue to staff, and whether it must be returned at exit</td><td>Asset officer</td></tr>
+    <tr><td>10</td><td>Repair logistics › <b>Suppliers</b>, <b>Supplier contacts</b></td><td>Repair and service vendors (or load by Excel in Part G)</td><td>IT</td></tr>
+    <tr><td>11</td><td><span class="path">Administration › Helpdesk Configuration</span></td><td>Support groups, technicians, business hours and SLA targets, authorised store reporters</td><td>IT</td></tr>
+    <tr><td>12</td><td>Security › <b>System roles</b>, <b>Role-permission mappings</b></td><td>Review what each role may do before creating users</td><td>System admin</td></tr>
+  </table>
+  <h2>Organisation settings</h2>
+  <p>On the Configuration page open the <b>settings</b> panel and set the <b>Organisation name</b> and the <b>Employee ID prefix</b> (e.g. <span class="mono">SPR</span>).</p>
+  <div class="tip"><b>When finished</b> take a backup: <span class="path">Administration › Data Administration</span> › <span class="ui">Create backup now</span>.</div>
+</section>
+
+<!-- ============================== PART G ============================== -->
+<section class="chapter">
+  <h1>Part G – Load employees and assets</h1>
+  <h2>G1. Bulk load with Excel (recommended)</h2>
+  <p>Open <span class="path">Administration › Excel Import</span>. Registers that can be imported:</p>
+  <table>
+    <tr><th>Register</th><th>Typical owner</th><th>Load order</th></tr>
+    <tr><td>Employees</td><td>HR</td><td>1</td></tr>
+    <tr><td>Suppliers</td><td>IT</td><td>2</td></tr>
+    <tr><td>Assets</td><td>Asset officer</td><td>3</td></tr>
+    <tr><td>SIM cards and dongles</td><td>IT</td><td>4</td></tr>
+    <tr><td>Microsoft 365 accounts</td><td>IT</td><td>5</td></tr>
+    <tr><td>Software licences</td><td>IT</td><td>6</td></tr>
+    <tr><td>24x7 Retail users</td><td>IT</td><td>7</td></tr>
+    <tr><td>Consumables</td><td>Asset officer</td><td>8</td></tr>
+  </table>
+  <div class="step"><div class="n">1</div><div class="b"><b>Choose the register</b> in the drop-down at the top right.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Download the template</b> with <span class="ui">Template</span>. Required columns are marked with a red <b>*</b>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Fill it in Excel.</b> Names of locations, departments, designations, types and suppliers must match Part F exactly (name or code). Save as <span class="mono">.xlsx</span>.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Upload and run the dry run.</b> Every row is checked by the same rules as the screens. The result lists each problem with its row number – nothing is saved yet.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Fix and repeat</b> until there are no problems, then confirm the import.</div></div>
+  <div class="tip"><b>Start small:</b> import 10 rows first, check them in <span class="path">People › Employees</span> or <span class="path">Asset management › Asset Register</span>, then import the rest.</div>
+  <h2>G2. Other ways</h2>
+  <table>
+    <tr><th style="width:38%">Where</th><th>Use for</th></tr>
+    <tr><td><span class="path">People › Employees</span></td><td>Registering a single employee (new joiners after go-live)</td></tr>
+    <tr><td><span class="path">Administration › Import Previous System</span></td><td>A backup file from the earlier “SPAR IT Asset &amp; Helpdesk” tool</td></tr>
+    <tr><td><span class="path">Administration › Bulk Update (Excel)</span></td><td>Correcting many existing records at once</td></tr>
+  </table>
+  <div class="warn"><b>Passwords and PINs are never imported or stored</b> – the importers drop Microsoft 365 passwords and SIM PIN/PUK codes on purpose. Change any password that was kept in an old spreadsheet.</div>
+  <div class="tip"><b>When finished</b> take a backup: <span class="path">Administration › Data Administration</span> › <span class="ui">Create backup now</span>.</div>
+</section>
+
+<!-- ============================== PART H ============================== -->
+<section class="chapter">
+  <h1>Part H – Create user accounts and go live</h1>
+  <h2>H1. Create a user account</h2>
+  <div class="step"><div class="n">1</div><div class="b">Open <span class="path">Administration › User Accounts</span> and click <span class="ui">Create user account</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Account type</b> Staff (an employee) or Vendor (supplier portal). For staff, choose the <b>employee</b> – they must have an active employment. Their <b>user name is their employee number</b>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Roles</b> – tick one or more, e.g. Store Manager, IT User, HR Registration User, Asset Officer.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Scope</b> – all locations, a region, specific stores or a department. Scope decides which stores' work the person sees and handles.</div></div>
+  <div class="step"><div class="n">5</div><div class="b">Click <span class="ui">Create and generate password</span>. A box shows the <b>user name</b> and a <b>temporary password</b> – <b>shown only once</b>. Use <span class="ui">Copy details</span> and give them to the person privately (in person or by phone, not on a shared group).</div></div>
+  <div class="step"><div class="n">6</div><div class="b">At first sign-in the person must choose their own password before they can make any change. The staff privacy notice is shown once, after the new password is set; it is not shown again after later password resets.</div></div>
+  <h2>H2. Everyday account tasks</h2>
+  <table>
+    <tr><th style="width:36%">Task</th><th>How</th></tr>
+    <tr><td>Forgotten password</td><td>The person clicks <span class="ui">Forgot password?</span> on the sign-in page; every account manager is notified. Open <span class="path">Administration › Password Reset Requests</span>, check it is really them (call back on a known number) and click <span class="ui">Issue temporary password</span> – the request closes. Or <span class="path">Administration › User Accounts</span> › click the user › <span class="ui">Reset password</span>.</td></tr>
+    <tr><td>Profile, picture, details</td><td>Everyone: <span class="path">Overview › My profile</span> – picture, work contact details, password. Changes to personal details (mobile, personal e-mail, address, emergency contact) are requests approved by HR (employee edit right).</td></tr>
+    <tr><td>Locked out (5 wrong passwords)</td><td>Wait 15 minutes, or <span class="path">Administration › Sign-in &amp; Passwords</span> › <span class="ui">Unlock</span></td></tr>
+    <tr><td>Change roles or stores</td><td>Click the user, change roles/scope, <span class="ui">Save changes</span></td></tr>
+    <tr><td>Leaver</td><td>Automatic – the sign-in is deactivated when final clearance is granted in <span class="path">Lifecycle › Separation and Clearance</span></td></tr>
+    <tr><td>Change my own password</td><td>Click your initials (top right) › <span class="ui">Change my password</span></td></tr>
+  </table>
+  <h2>H3. Go-live checklist</h2>
+  <ul class="check">
+    <li>HTTPS works – padlock in the browser, no certificate warning, from head office and from a store.</li>
+    <li>One real user per role has signed in and checked they see the right menus and stores.</li>
+    <li>A test helpdesk ticket, access request, transfer and separation were taken end to end, then cancelled.</li>
+    <li>Two people edited at the same time and both saw each other's changes within a few seconds.</li>
+    <li>Nightly backups appear in <span class="mono">C:\SPAR\Backups</span> and are copied off the server (Part I).</li>
+    <li>The administrator password is strong and known only to the administrator; a second administrator account exists for cover.</li>
+    <li>Staff have the address (intranet link or browser favourite) and a one-page “how to report an issue” note.</li>
+    <li>Old prototype HTML files and export files are deleted from shared drives and laptops.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART I ============================== -->
+<section class="chapter">
+  <h1>Part I – Daily running</h1>
+  <h2>I1. Backups – what happens automatically</h2>
+  <table>
+    <tr><th style="width:26%">Backup</th><th>Where</th><th style="width:18%">Kept</th><th style="width:24%">Restore with</th></tr>
+    <tr><td>SQL Server full backup (.bak)</td><td><span class="mono">C:\SPAR\Backups\SPAR_Lifecycle_yyyyMMdd_HHmmss.bak</span>, once a day</td><td>30 days</td><td>SQL Server Management Studio (I3)</td></tr>
+    <tr><td>Application snapshot</td><td>Inside the database; listed in <span class="path">Data Administration › Server backups</span></td><td>14 automatic + all manual</td><td><span class="ui">Restore</span> button in the app</td></tr>
+  </table>
+  <div class="danger"><b>You must copy the backups off the server.</b> A backup on the same disk is lost if the disk fails or the server is stolen. Create a daily Windows scheduled task on the server that runs:</div>
+  <div class="term"><span class="cap">Scheduled task action – copy backups to the NAS</span>robocopy C:\SPAR\Backups \\nas01\backups\SPAR_Lifecycle *.bak /MIR /R:2 /W:30</div>
+  <p class="small">Task Scheduler › Create Task › run whether user is logged on or not, daily at 03:00, as an account that can write to the NAS share.</p>
+  <h2>I2. Monitoring</h2>
+  <table>
+    <tr><th style="width:30%">Check</th><th>Where</th></tr>
+    <tr><td>Is the service running?</td><td><span class="mono">services.msc</span> › SPAR Lifecycle, Asset and Helpdesk</td></tr>
+    <tr><td>Errors</td><td>Event Viewer › Windows Logs › Application, filter source <b>SparLifecycle</b></td></tr>
+    <tr><td>Last backups</td><td>Folder <span class="mono">C:\SPAR\Backups</span> – a new file each day</td></tr>
+    <tr><td>Who changed what</td><td><span class="path">Insight › Audit History</span> in the app (every change is also versioned in the database table <span class="mono">RecordHistory</span>)</td></tr>
+    <tr><td>Database size (Express limit 10 GB)</td><td>SSMS › right-click SPAR_Lifecycle › Properties › Size</td></tr>
+  </table>
+  <h2>I3. Restoring the whole database (disaster recovery)</h2>
+  <div class="step"><div class="n">1</div><div class="b">Stop the service: <span class="mono">Stop-Service SparLifecycle</span></div></div>
+  <div class="step"><div class="n">2</div><div class="b">Open SSMS, connect to <span class="mono">.\SQLEXPRESS</span>, right-click <span class="path">Databases › Restore Database…</span></div></div>
+  <div class="step"><div class="n">3</div><div class="b">Source: <b>Device</b> › <span class="ui">…</span> › <span class="ui">Add</span> › choose the <span class="mono">.bak</span> file. Destination database: <span class="mono">SPAR_Lifecycle</span>.</div></div>
+  <div class="step"><div class="n">4</div><div class="b">Page <b>Options</b> › tick <span class="ui">Overwrite the existing database (WITH REPLACE)</span> and <span class="ui">Close existing connections</span> › <span class="ui">OK</span>.</div></div>
+  <div class="step"><div class="n">5</div><div class="b">Start the service: <span class="mono">Start-Service SparLifecycle</span>. Users refresh their browser and sign in again.</div></div>
+  <div class="note"><b>Restoring onto a new server:</b> install as in Part C first (it creates the login), then restore the .bak as above, then run once in SSMS: <span class="mono">USE SPAR_Lifecycle; ALTER ROLE db_owner ADD MEMBER [NT SERVICE\SparLifecycle];</span></div>
+  <h2>I4. Undoing a mistake (single records)</h2>
+  <p>For a wrong import or reset, use <span class="path">Administration › Data Administration › Server backups</span> › <span class="ui">Restore</span> on the snapshot taken just before. The system takes an extra safety snapshot before every restore, import and reset.</p>
+</section>
+
+<!-- ============================== PART J ============================== -->
+<section class="chapter">
+  <h1>Part J – Updating to a new version (no coding)</h1>
+  <p>When the designers send a new version of the prototype HTML file, it can be applied without any programming. The server stores whatever records the application uses, so new screens, fields, registers and configuration lists work automatically.</p>
+  <h2>What needs coding and what does not</h2>
+  <table>
+    <tr><th style="width:52%">Change</th><th style="width:18%">Coding?</th><th>How it is applied</th></tr>
+    <tr><td>Configuration values – stores, regions, roles and permissions, workflows, statuses, ticket categories, SLA times, suppliers, item types</td><td><b>No</b></td><td>In the app: <span class="path">Administration › Configuration</span> / <span class="path">Helpdesk Configuration</span>. Takes effect immediately – no update needed.</td></tr>
+    <tr><td>A new register (a simple list with your own fields)</td><td><b>No</b></td><td>In the app: <span class="path">Administration › Module Builder</span></td></tr>
+    <tr><td>New version of the prototype HTML – changed screens, new fields, new modules, new configuration lists, changed business rules, data upgrades</td><td><b>No</b></td><td>Double-click <span class="mono">Update-System.bat</span> (steps below)</td></tr>
+    <tr><td>The update tool stops with “Patch point not found” or “structure has changed”</td><td>Developer</td><td>The new file was built differently. Send the message and the new HTML file to the developer – the running system is not affected.</td></tr>
+    <tr><td>New server features (e.g. server-side read filtering, single sign-on, e-mail sending)</td><td>Developer</td><td>Change in the server code, then the same update steps</td></tr>
+  </table>
+  <h2>Steps</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Save the new prototype file</b> received from the designers (e.g. in Downloads).</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>On the development PC,</b> open the <span class="mono">SPAR</span> folder and double-click <span class="mono">Update-System.bat</span>. A window asks <i>“Choose the NEW SPAR prototype file (.html)”</i> – select the new file and click <span class="ui">Open</span>.</div></div>
+  <div class="term"><span class="cap">Update-System window (sample)</span><span class="c">== Connecting the new version to the server: SPAR_..._v4.html</span>
+Patched ...\SPAR_..._v4.html -&gt; ...\src\Spar.Lifecycle\wwwroot\index.html
+Wrote server write rules for 103 configuration lists -&gt; ...\src\Spar.Lifecycle\access-rules.json
+
+<span class="c">== Building the installation package</span>
+<span class="g">Package ready: C:\Users\...\Desktop\SPAR\publish</span>
+
+<span class="g">== Update package ready</span></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>A message box explains the next step</b> and the <span class="mono">publish</span> folder opens. (If the development PC is also the server, the box offers to install straight away – answer <span class="ui">Yes</span> and approve the administrator prompt.)</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Take a backup</b> in the app (<span class="path">Data Administration</span> › <span class="ui">Create backup now</span>) and tell users there will be a one-minute pause.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Install on the server</b> – copy the new <span class="mono">publish</span> folder to the server and run the installer <b>with no options</b> in PowerShell as Administrator:</div></div>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS C:\Install\SPAR-new&gt;</span> Set-ExecutionPolicy -Scope Process Bypass
+<span class="p">PS C:\Install\SPAR-new&gt;</span> .\Install-Server.ps1
+<span class="d">...
+Keeping existing C:\SPAR\Lifecycle\appsettings.Production.json (use -ResetConfig to rewrite it)
+...</span>
+<span class="g">Installed. Open: https://SERVER01:443</span>
+The system is already set up - existing data was kept.</div>
+  <p class="small">Settings, data, certificate, ports and backups are kept.</p>
+  <div class="step"><div class="n">6</div><div class="b"><b>A data administrator signs in first.</b> If the new version changes how data is stored, the system upgrades it at this sign-in and shows <i>“The data was upgraded for the new version of the system.”</i> Until then other users see <i>“A data administrator must sign in once to finish upgrading the data.”</i></div></div>
+  <div class="step"><div class="n">7</div><div class="b"><b>Users press <span class="ui">F5</span></b> (refresh) in their browser.</div></div>
+  <div class="tip"><b>Going back:</b> the previous version is kept as <span class="mono">src\Spar.Lifecycle\wwwroot\index.previous.html</span>. To roll back, run <span class="mono">Update-System.bat</span>, choose that file, and install the package again. If the new version had already upgraded the data, also restore the server backup taken in step 4.</div>
+  <h2>Adding HTTPS after a pilot</h2>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS C:\Install\SPAR&gt;</span> .\Install-Server.ps1 -HostName elm.spar.lk -PfxPath C:\certs\elm.pfx -PfxPassword (Read-Host -AsSecureString 'Certificate password') -ResetConfig</div>
+  <h2>Renewing the certificate</h2>
+  <p>Before the certificate expires, export the new one as <span class="mono">.pfx</span> and run the command above again with the new file.</p>
+</section>
+
+<section class="chapter">
+  <h1>Part K – Access from other PCs and from the internet</h1>
+  <h2>K1. Other PCs in the office (company network)</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Connect the server to the office network</b> by network cable (best) or office Wi-Fi. A phone hotspot or USB tethering does <b>not</b> work – other PCs cannot reach a computer through a phone. SPAR Server Manager shows this in the <b>Other PCs</b> row.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Allow other PCs.</b> If the <b>Other PCs</b> row says <i>“Blocked by Windows Firewall – the network is set to ‘Public’”</i>, click <span class="ui">Allow other PCs</span> in SPAR Server Manager. This marks the office network as <i>Private</i>, which the firewall rule allows. Only do this on the company network.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Note the address</b> shown in the <b>Other PCs</b> row, e.g. <span class="mono">http://192.168.10.25/</span>, and open it in Edge or Chrome on another office PC.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Make the address permanent:</b> ask the network team for a <b>fixed IP</b> (DHCP reservation) for the server and a DNS name such as <span class="mono">elm.spar.lk</span> (Part A2), so the address never changes.</div></div>
+  <div class="term"><span class="cap">PowerShell – test from another office PC</span><span class="p">PS&gt;</span> Test-NetConnection 192.168.10.25 -Port 80
+<span class="d">ComputerName     : 192.168.10.25
+RemotePort       : 80
+TcpTestSucceeded : True</span></div>
+  <p class="small"><b>TcpTestSucceeded : False</b> means the server is not on the same network, the network is still “Public”, or another firewall (antivirus, router) blocks port 80.</p>
+
+  <h2>K2. Access from outside the office (internet)</h2>
+  <div class="danger"><b>Do not simply open port 80/443 on the router to this server.</b> It exposes the server to the whole internet, and it does not work at all on mobile or many fibre connections (no public address). Use one of the two safe options below. Both need no open incoming ports.</div>
+  <table>
+    <tr><th style="width:20%">Option</th><th>Best for</th><th style="width:30%">What users need</th><th style="width:18%">Cost</th></tr>
+    <tr><td><b>A. VPN</b> (company VPN or Tailscale)</td><td>Staff and stores – most secure: the system stays private</td><td>A VPN app on each PC/phone, signed in with their company account</td><td>Company VPN: existing. Tailscale: free for small teams</td></tr>
+    <tr><td><b>B. Cloudflare Tunnel + Cloudflare Access</b></td><td>A normal web address that works from any browser, with a login gate before the system</td><td>Only a browser; a one-time e-mail code (or company sign-in) before the SPAR sign-in page</td><td>Free plan (up to 50 users); needs your domain (e.g. spar.lk) on Cloudflare</td></tr>
+  </table>
+
+  <h3>Option A – VPN</h3>
+  <p>If SPAR already has a company VPN (stores to head office), put the server on that network – stores then open it exactly as in K1. No other change is needed.</p>
+  <p>Without a company VPN, <b>Tailscale</b> is the simplest:</p>
+  <div class="step"><div class="n">1</div><div class="b">On the server, download and install <b>Tailscale</b> from tailscale.com and sign in with the company account that will own the network.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">In the Tailscale admin console, note the server's name (e.g. <span class="mono">sparsl-it-002</span>) and turn on <b>MagicDNS</b>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b">Invite users; each installs Tailscale on their PC or phone and signs in.</div></div>
+  <div class="step"><div class="n">4</div><div class="b">Users open <span class="mono">http://sparsl-it-002/</span>. Tailscale encrypts the connection end to end.</div></div>
+  <div class="note"><b>Firewall:</b> the <b>SPAR Lifecycle web</b> rule allows Private and Domain networks. After installing Tailscale, check the <b>Other PCs</b> row in SPAR Server Manager; if it reports a Public network, click <span class="ui">Allow other PCs</span>.</div>
+
+  <h3>Option B – Cloudflare Tunnel with Cloudflare Access</h3>
+  <p class="small">Needs: the company domain (e.g. <span class="mono">spar.lk</span>) managed in a Cloudflare account, and someone allowed to change its DNS.</p>
+  <div class="step"><div class="n">1</div><div class="b"><b>Create the tunnel.</b> In the Cloudflare dashboard open <span class="path">Zero Trust › Networks › Tunnels</span> › <span class="ui">Create a tunnel</span> › <b>Cloudflared</b> › name it <i>spar-lifecycle</i> › <span class="ui">Save tunnel</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Install the connector on the server.</b> Choose <b>Windows</b>, download <span class="mono">cloudflared</span>, and run the shown command in PowerShell as Administrator. It installs a Windows service that keeps an <b>outgoing</b> connection to Cloudflare.</div></div>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server (the token comes from the Cloudflare page)</span><span class="p">PS&gt;</span> cloudflared.exe service install eyJhIjoi...your-token...</div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Publish the address.</b> On the tunnel's <span class="ui">Public Hostname</span> tab: Subdomain <span class="mono">elm</span>, Domain <span class="mono">spar.lk</span>, Service type <b>HTTP</b>, URL <span class="mono">localhost:80</span> › <span class="ui">Save</span>. Cloudflare provides the HTTPS certificate automatically.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Add the login gate (strongly recommended).</b> <span class="path">Zero Trust › Access › Applications</span> › <span class="ui">Add an application</span> › <b>Self-hosted</b> › Application domain <span class="mono">elm.spar.lk</span> › policy <b>Allow</b> with rule <i>Emails ending in</i> <span class="mono">@spar.lk</span> (login method: One-time PIN, or your Microsoft 365 sign-in) › <span class="ui">Save</span>.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Test</b> from a phone on mobile data: open <span class="mono">https://elm.spar.lk</span>. Cloudflare asks for the e-mail code first, then the SPAR sign-in page appears.</div></div>
+  <div class="tip"><b>The server is ready for this:</b> it trusts the tunnel running on the same computer, so it sees the visitor's real address (for lockouts and rate limits) and the HTTPS connection. No change to the SPAR settings is needed.</div>
+
+  <h2>K3. Before opening access from outside</h2>
+  <ul class="check">
+    <li>All user accounts have strong passwords; unused accounts are deactivated.</li>
+    <li>Option B uses the Cloudflare Access login gate – do not publish the tunnel without it.</li>
+    <li>Check that users have the narrowest scope (store / region) and that only HR holds “View full NIC, passport and contact details”.</li>
+    <li>Watch <span class="path">Insight › Audit History</span> for SIGN_IN_FAILED and ACCOUNT_LOCKED entries during the first weeks.</li>
+  </ul>
+</section>
+<section class="chapter">
+  <h1>Part L – SPAR features: identity, compliance, cash and data protection</h1>
+  <p>These features are part of the server edition (they live in separate extension files, so they stay when a new prototype version is applied). After installing an update, a <b>data administrator signs in first</b>: this adds the new permissions, lists and the privacy notice.</p>
+
+  <h2>L1. Who can do what (new permissions)</h2>
+  <table>
+    <tr><th style="width:34%">Permission</th><th>Given to (change in Configuration › Role-permission mappings)</th></tr>
+    <tr><td>Approve foreign (passport) employee registrations</td><td>System Administrator</td></tr>
+    <tr><td>View full NIC, passport and contact details</td><td>HR Registration User, System Administrator (everyone else sees masked values, e.g. <span class="mono">••••••••0268</span>)</td></tr>
+    <tr><td>Manage personal data protection (PDPA)</td><td>HR Registration User, System Administrator</td></tr>
+    <tr><td>View / record / configure compliance documents</td><td>View: store and operations managers, HR · Record: HR, Store Manager, Store Admin · Configure: HR, System Administrator</td></tr>
+    <tr><td>View cashier shifts / open and close / sign off</td><td>View: store, operations and regional managers · Open/close: Store Manager, Store Admin · Sign off: Store Manager</td></tr>
+  </table>
+
+  <h2>L2. Registering employees – NIC and passport</h2>
+  <ul>
+    <li><b>NIC:</b> both formats are accepted – new 12 digits (<span class="mono">199316600268</span>) and old 9 digits + V/X (<span class="mono">931660268V</span>). The system checks the number, shows the date of birth, gender and age, and recognises the old and new numbers of the same person, across all stores. People under 16 cannot be registered.</li>
+    <li><b>Foreign national:</b> choose <span class="ui">Foreign national – passport (no NIC)</span> in <span class="path">People › Employees › Register employee</span>. Enter passport number, nationality, passport expiry, date of birth and (if any) visa / work permit. You confirm with <b>your password</b>. Without the approval permission, the registration goes to <span class="path">People › Identity Approvals</span>; an administrator approves it (again with a password) and only then is the employee created.</li>
+    <li><b>Document alerts:</b> passports and visas expiring within 60 days appear on the dashboard.</li>
+  </ul>
+
+  <h2>L3. Compliance documents</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Review the document types</b> in <span class="path">Administration › Configuration › Compliance › Compliance document types</span>. Seven common types are created (health certificate, police report, fire safety, food hygiene, cash handling, first aid, driving licence) – set which <b>departments / designations</b> need each one, the validity in months and whether a copy must be attached.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Record documents</b> in <span class="path">People › Compliance Documents</span>: click a status chip (✗ missing, ! expiring) next to the employee, enter the number, dates, attach a photo or PDF and tick “I have seen the original”. Renewals replace the old document automatically.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Follow up alerts:</b> the dashboard shows missing, expired and soon-expiring documents for each manager's stores; Employee 360 shows each person's status.</div></div>
+
+  <h2>L4. Cashier shifts</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Set up tills</b> in <span class="path">Configuration › Cash › Tills and cash points</span>: store, POS terminal, default float and variance tolerance (e.g. LKR 100).</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Open a shift</b> (<span class="path">Store operations › Cashier Shifts</span> › <span class="ui">Open a shift</span>): till, cashier (their POS login is filled in), opening float – count it together with the cashier.</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Close and count:</b> enter the notes and coins counted, the cash sales from the POS report and any pickups / safe drops. The variance is calculated live; above the tolerance an explanation is required and the store manager is notified.</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>Sign off</b> (store manager, never their own shift): accept, write off, recover from the cashier, or investigate. Recoveries stay open until marked resolved. The <span class="ui">Cashier variances</span> tab flags repeated shortages.</div></div>
+  <div class="note"><b>Clearance:</b> an employee's <b>final clearance is blocked</b> while they have an open shift, a shift awaiting sign-off or an unresolved recovery.</div>
+
+  <h2>L5. Personal data protection (PDPA, Act No. 9 of 2022)</h2>
+  <table>
+    <tr><th style="width:30%">Requirement</th><th>How the system supports it</th></tr>
+    <tr><td>Need to know / minimisation</td><td>The server sends each user only the people and records of their own stores, regions or departments; NIC, passport, date of birth and contact details are masked unless the user has the sensitive-data permission. Duplicate checks across stores are done by the server without revealing the records.</td></tr>
+    <tr><td>Transparency</td><td>Every user must acknowledge the staff privacy notice at sign-in. <b>Update the notice text and the Data Protection Officer contact</b> in <span class="path">Configuration › Data protection › Privacy notices</span> before go-live (a new version code makes everyone acknowledge again).</td></tr>
+    <tr><td>Data subject rights</td><td><span class="path">Administration › Data Protection (PDPA)</span>: log access / correction / erasure / objection requests with due dates; produce a <b>personal data report</b> (print or download) for any person.</td></tr>
+    <tr><td>Storage limitation</td><td>Retention review lists former employees past the retention period (default 7 years, <span class="path">Configuration › Retention periods</span>); anonymising removes identity and contact data permanently (data protection officer + password).</td></tr>
+    <tr><td>Breaches</td><td>Breach register with risk, containment, and dates the Authority and the people affected were notified.</td></tr>
+    <tr><td>Security and accountability</td><td>Server sign-in and lockout, HTTPS, password confirmation for sensitive actions, versioned history of every change, audit log.</td></tr>
+  </table>
+  <div class="warn"><b>Important:</b> these tools support compliance but are not legal advice. Have the privacy notice, retention period and breach procedure reviewed by your legal adviser / Data Protection Officer. If you use Cloudflare or another overseas service for internet access (Part K), check the Act's rules on cross-border data transfers.</div>
+</section>
+
+<!-- ============================== PART M ============================== -->
+<section class="chapter">
+  <h1>Part M – Approval workflows and e-mail, SMS and WhatsApp notifications</h1>
+  <p>Every notification appears under the bell. In addition, the server can send it by <b>e-mail</b> (Microsoft 365 or any SMTP server), <b>SMS</b> (any HTTP SMS gateway – Dialog, Mobitel, Hutch, Airtel or a reseller) and <b>WhatsApp</b> (WhatsApp Business Cloud API from Meta, or a WhatsApp provider's HTTP API). Messages are queued in the database and retried after 1, 5 and 30 minutes. Passwords and API keys are encrypted on the server (Windows Data Protection, keys in <span class="mono">App_Data\keys</span>) and are never sent to browsers.</p>
+
+  <h2>M1. E-mail</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Create a mailbox</b> for the system, e.g. <span class="mono">notifications@spar.lk</span>. For Microsoft 365 the Exchange administrator must allow <b>Authenticated SMTP (SMTP AUTH)</b> for this one mailbox (Microsoft 365 admin centre › Users › the mailbox › Mail › Manage email apps).</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Sign in as an administrator and open <span class="path">Administration › Notification Channels</span>. Under E-mail tick <span class="ui">Send e-mails</span>, enter server <span class="mono">smtp.office365.com</span>, port <span class="mono">587</span>, tick <span class="ui">Use TLS</span>, the mailbox user name and password, the sender address and name. Click <span class="ui">Save settings</span>.</div></div>
+  <div class="step"><div class="n">3</div><div class="b">Enter your own address next to <span class="ui">Send test</span>, click it and check the <span class="ui">Delivery log</span> tab: the status must become <b>SENT</b>. If it shows FAILED, the error explains why (wrong password, SMTP AUTH disabled, firewall blocking port 587).</div></div>
+
+  <h2>M2. SMS gateway</h2>
+  <p>Ask your SMS provider for their HTTP API document, an API key and an approved <b>sender ID</b> (mask, e.g. <span class="mono">SPAR</span>). In <span class="path">Notification Channels › SMS gateway</span> enter:</p>
+  <table>
+    <tr><th style="width:30%">Field</th><th>What to enter</th></tr>
+    <tr><td>Method</td><td><span class="mono">GET</span> or <span class="mono">POST</span>, as in the provider's document.</td></tr>
+    <tr><td>Gateway address</td><td>The address with placeholders, e.g. <span class="mono">https://sms.provider.lk/send?key={apiKey}&amp;to={to}&amp;from={from}&amp;text={message}</span>. The system replaces <span class="mono">{to}</span>, <span class="mono">{message}</span>, <span class="mono">{from}</span> and <span class="mono">{apiKey}</span>.</td></tr>
+    <tr><td>POST body / headers</td><td>Only for POST gateways, e.g. body <span class="mono">{"to":"{to}","message":"{message}","sender":"{from}"}</span>, header <span class="mono">Authorization: Bearer {apiKey}</span>.</td></tr>
+    <tr><td>Number format</td><td><span class="mono">94</span> sends <span class="mono">9477…</span>, <span class="mono">0</span> sends <span class="mono">077…</span>, <span class="mono">+94</span> sends <span class="mono">+9477…</span>.</td></tr>
+    <tr><td>Reply must contain</td><td>Optional text the gateway returns on success (e.g. <span class="mono">success</span>); otherwise any HTTP 2xx counts as sent.</td></tr>
+  </table>
+  <p>Send a test to your mobile and check the Delivery log.</p>
+
+  <h2>M3. WhatsApp</h2>
+  <ul>
+    <li><b>Meta (WhatsApp Business Cloud API):</b> in Meta Business Manager create a WhatsApp Business account and phone number, a permanent access token (system user), and a <b>message template</b> approved by Meta whose body has three variables – <span class="mono">{{1}}</span> subject, <span class="mono">{{2}}</span> message, <span class="mono">{{3}}</span> link. Enter mode <span class="mono">Meta</span>, the phone number ID, token, template name and language (e.g. <span class="mono">en</span>).</li>
+    <li><b>Provider (Generic):</b> enter mode <span class="mono">Generic</span> and the provider's address, body and headers with the same placeholders as SMS.</li>
+  </ul>
+
+  <h2>M4. Which events go where, and personal choices</h2>
+  <div class="step"><div class="n">1</div><div class="b"><span class="path">Notification Channels › Which events</span>: tick e-mail / SMS / WhatsApp for each event (approvals, SLA escalation, cash variance, change reviews, contract renewals…). Events without their own row use <span class="ui">Any other notification</span>. Keep SMS and WhatsApp for urgent events – they cost money per message.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Each person sets their own address, mobile and WhatsApp number under <span class="path">their initials › Notification settings</span> and agrees to be contacted. <b>SMS and WhatsApp are only sent to people who switched them on themselves.</b> People who have not set anything still receive <b>e-mail</b> at the e-mail address on their employee profile (can be switched off in the E-mail section).</div></div>
+  <div class="step"><div class="n">3</div><div class="b">Address in messages: enter the public address of the system (e.g. <span class="mono">https://elm.spar.lk</span>) at the top of Notification Channels so the “Open SPAR” link works.</div></div>
+
+  <h2>M5. Approval workflows</h2>
+  <p><span class="path">Administration › Workflows</span> shows every approval chain and where it is used. <span class="ui">New workflow</span> / <span class="ui">Edit</span>: add the steps in order, choose the approving role for each, and optionally <b>remind after N hours</b> and <b>escalate after N hours to another role</b>. Tick where the workflow is used (request types, account types, transfers, limit exceptions). The server checks every 5 minutes and sends reminders and escalations through the same channels. <span class="ui">Approval monitor</span> shows what is waiting and for how long.</p>
+</section>
+
+<!-- ============================== PART N ============================== -->
+<section class="chapter">
+  <h1>Part N – Mobile app on Android and iPhone</h1>
+  <p>The system is an <b>installable web app</b>: staff open it in the phone's browser and add it to the home screen. It then opens full-screen with the SPAR icon, like an app from the store, and always shows the current version – there is nothing to publish in Google Play or the App Store.</p>
+  <div class="warn"><b>HTTPS is required.</b> Phones only offer “Install” for an address with a valid certificate (Part A3 / Part K: company DNS name with a certificate, or Cloudflare Tunnel / VPN for use outside the office). Plain <span class="mono">http://</span> works in the phone browser but cannot be installed.</div>
+  <h2>N1. Android (Chrome)</h2>
+  <div class="step"><div class="n">1</div><div class="b">Open the system address in <b>Chrome</b> and sign in.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Tap <span class="ui">Install app</span> in the Help Centre, or Chrome's menu <span class="ui">⋮ › Install app</span> (or <span class="ui">Add to Home screen</span>).</div></div>
+  <h2>N2. iPhone and iPad (Safari)</h2>
+  <div class="step"><div class="n">1</div><div class="b">Open the address in <b>Safari</b> (not another browser) and sign in.</div></div>
+  <div class="step"><div class="n">2</div><div class="b">Tap the <span class="ui">Share</span> button, then <span class="ui">Add to Home Screen</span> › <span class="ui">Add</span>.</div></div>
+  <div class="note"><b>Security on phones:</b> no personal data is stored on the phone – every screen is loaded live from the server, and the app shows “Cannot reach the server” when offline. Sign-in, lock-out and permissions are exactly the same as on a PC. Ask staff to use a screen lock on their phone and to sign out on shared devices.</div>
+</section>
+
+<!-- ============================== PART O ============================== -->
+<section class="chapter">
+  <h1>Part O – Service management, SLA, AMC and IAS 16 – first-time setup</h1>
+  <p>These modules follow international practice: <b>ITIL 4</b> (service catalogue, change enablement, service level management, continual improvement), <b>ISO/IEC 20000-1</b> (service management system) and <b>IAS 16 / LKAS 16</b> (property, plant and equipment, as adopted in Sri Lanka). They are added automatically when a data administrator signs in after the update.</p>
+
+  <h2>O1. New permissions and the Finance role</h2>
+  <table>
+    <tr><th style="width:36%">Permission</th><th>Given to (change in Configuration › Role-permission mappings)</th></tr>
+    <tr><td>Manage the service catalogue</td><td>IT Admin, System Administrator</td></tr>
+    <tr><td>View changes and the change calendar</td><td>IT, managers, Store Manager (to see planned work at their store)</td></tr>
+    <tr><td>Raise and implement changes / Change manager / CAB member</td><td>IT User · IT Admin, System Administrator · IT Admin, System Administrator, Head of Operations, Operations Manager</td></tr>
+    <tr><td>Manage the continual improvement register</td><td>IT Admin, System Administrator, Head of Operations</td></tr>
+    <tr><td>View fixed asset values / Post depreciation, impairments and revaluations</td><td>Asset Officer, Head of Operations, System Administrator, <b>Finance – fixed assets</b> · System Administrator, <b>Finance – fixed assets</b></td></tr>
+  </table>
+  <p>A new role <b>Finance – fixed assets</b> is created. Give it to the accountant who closes the fixed asset register each month (<span class="path">Administration › User Accounts</span>).</p>
+
+  <h2>O2. Setup checklist</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:33%">Where</th><th>What to check</th></tr>
+    <tr><td>1</td><td>Helpdesk › Service Catalogue › Manage catalogue</td><td>Ten typical services are loaded. Adjust names, “what to expect” and support hours to your real service levels; add or deactivate services.</td></tr>
+    <tr><td>2</td><td>SLA &amp; OLA › Targets &amp; escalation</td><td>Escalation levels (100% technician and team, 150% IT Admin, 200% Head of Operations), OLA targets per IT team, and the <b>public holiday calendar</b> – Sri Lanka 2026 is loaded from the Government calendar (with the April 2026 Vesak amendment). <b>Add next year's holidays from the gazette every December.</b></td></tr>
+    <tr><td>3</td><td>Helpdesk Configuration › Business hours calendars</td><td>Tick <span class="ui">Pause the SLA clock on public holidays</span> on the calendars where IT does not work on holidays (ticked for Head office hours).</td></tr>
+    <tr><td>4</td><td>Change Management › Freeze windows &amp; standard changes</td><td>Freeze windows for peak trading (Avurudu, Christmas / year-end stock count are loaded) and pre-approved standard changes with their procedures.</td></tr>
+    <tr><td>5</td><td>AMC &amp; Vendor Contracts</td><td>For each maintenance contract click <span class="ui">AMC terms</span>: cover type, preventive visits per year, supplier response and fix hours, renewal notice days. Covered assets are set in the contract details.</td></tr>
+    <tr><td>6</td><td>Depreciation (IAS 16) › Classes &amp; policy</td><td>With the finance team: method, useful life, residual value, capitalisation threshold and <b>GL account codes</b> for each class. Check that every asset has a cost and a received / available-for-use date (Fixed asset register shows missing ones as “Not capitalised”).</td></tr>
+    <tr><td>7</td><td>Depreciation (IAS 16) › Monthly depreciation</td><td>Choose the first month to post (normally the first month after go-live). After that, months are posted in order; download the journal for the accounting system.</td></tr>
+    <tr><td>8</td><td>Notification Channels › Which events</td><td>Decide which new events go by e-mail / SMS / WhatsApp: SLA escalation, change review, planned IT work at your store, contract renewal, satisfaction survey, low rating.</td></tr>
+  </table>
+  <div class="note"><b>Satisfaction survey:</b> nothing to set up – when a ticket is resolved, the reporter is asked to rate it (1–5 stars). Results are in <span class="path">Service management › Customer Satisfaction</span>, and low ratings can be logged in <span class="path">Continual Improvement</span>.</div>
+  <div class="warn"><b>Accounting:</b> the depreciation module supports the cost model of IAS 16 (with impairment, revaluation and subsequent cost). Have the classes, useful lives and the capitalisation threshold approved by your finance manager / auditors, and keep posting the journal to the general ledger – this system is the fixed asset sub-ledger, not the general ledger.</div>
+</section>
+
+<!-- ============================== PART P ============================== -->
+<section class="chapter">
+  <h1>Part P – Document library and digital IT forms</h1>
+  <p>The <b>Document Library</b> (<span class="path">Documents › Document Library</span>) replaces shared folders of forms and policies: every department has a section, each document has a number, version, effective and review date, owner and classification (ISO 9001 / ISO/IEC 27001 document control), and staff see only what is published for their role. <b>Digital Forms</b> (<span class="path">Documents › Digital Forms</span>) replaces the paper IT forms.</p>
+
+  <h2>P1. The redesigned IT forms (version 2.0)</h2>
+  <table>
+    <tr><th style="width:30%">New form</th><th>Replaces / main changes</th></tr>
+    <tr><td>IT-F-001 Employee IT Request Form</td><td>Employee IT Request Form v1.2. <b>“WPS Office” replaced by “Door access”</b> (with doors / zones); request type, required-by date, business justification, Microsoft 365 licence and IT records added. <b>Joining workflow:</b> HR raises it → Head of Department approves (loaded automatically from the employee's department) → an authorised IT user creates the e-mail and domain account → the IT Department Head approves → the IT team checks and fulfils the request → completed. IT then issues the equipment with IT-F-002 / 004 / 005.</td></tr>
+    <tr><td>IT-F-002 IT Equipment Handover and Systems Checklist</td><td>IT Systems &amp; Check List Form v1.2. <b>“WPS Office” removed</b>; replacement purpose, charger / bag, and a security baseline (BitLocker, updates, no local admin rights, asset tag, backup) added. No approval: IT completes it and the receiver signs.</td></tr>
+    <tr><td>IT-F-003 IT Asset Receipt and Acceptance</td><td>Receipt of IT Assets (2020). Asset code, accessories and condition added; declaration rewritten in plain language (acceptable use, report within 24 hours, return on leaving).</td></tr>
+    <tr><td>IT-F-004 Mobile Phone Receipt and Acceptance</td><td>Receipt of Mobile Cellphone Assets (2020). IMEI, accessories and condition; <b>the SIM PIN is no longer written on the form and the PUK is kept by IT</b> (authentication codes are not recorded on paper). No approval.</td></tr>
+    <tr><td>IT-F-005 SIM Card Issue and Acceptance</td><td>New – SIM issue separated from the phone receipt: mobile number, ICCID, provider, package, use, monthly limit and SIM conditions. No approval.</td></tr>
+  </table>
+  <h2>P1a. Department heads and changing forms</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Department heads:</b> <span class="path">Digital Forms › Department heads</span> (or <span class="path">Configuration › Departments</span>) – choose the head of each department and which department is IT. When a form is filled in, the head of the employee's department is loaded automatically; without a head, the employee's reporting manager is used.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Changing forms without coding:</b> <span class="path">Digital Forms › Design forms</span> (System Administrator / IT Admin – permission “Design digital forms”). Add, remove, rename and reorder sections and fields, set types, options, required fields, auto-fill and “show only when”; change the workflow stages (approval or task, who acts, reminders, escalation). Save as draft, preview, then <b>publish as a new version</b> – forms already filled in keep their version. New forms (e.g. for HR or Finance) can be created the same way.</div></div>
+  <p>Each form can be filled in online (approvals and receipts recorded electronically, with reminders and escalation), printed with its approvals in the same controlled layout, or downloaded blank as PDF for places without the system. Receipt of equipment is confirmed with the <b>employee's own password</b>, a <b>signature on screen</b> (tablet / phone), or an uploaded <b>signed paper copy</b>.</p>
+  <div class="note"><b>Workflows of the forms</b> are part of each form's design (see P1a) – change the stages, who acts, reminders and escalation in Design forms without coding.</div>
+
+  <h2>P2. Setting up the library</h2>
+  <div class="step"><div class="n">1</div><div class="b"><b>Sections:</b> eight are created (IT, HR, Finance, Store operations, Loss prevention and security, Health and safety, Data protection (PDPA), Company policies). Change them in <span class="path">Document Library › Sections</span>.</div></div>
+  <div class="step"><div class="n">2</div><div class="b"><b>Document controllers:</b> the permission “Publish and manage library documents” is given to System Administrator, IT Admin and HR. Give it to each department's document owner through a role (<span class="path">Configuration › Role-permission mappings</span>).</div></div>
+  <div class="step"><div class="n">3</div><div class="b"><b>Load the department documents:</b> <span class="ui">Add document</span> – number (e.g. <span class="mono">HR-F-002</span>, <span class="mono">FIN-P-001</span>), title, section, type, classification, version, effective and review dates, the file, and who may see it. PDF is best for documents people read or print; Word / Excel / PowerPoint (.docx, .xlsx, .pptx) are accepted for editable templates. Files with macros and old .doc / .xls files are refused – save them as .docx / .xlsx or PDF. Maximum size 10 MB (setting <span class="mono">Files:MaxUploadMB</span>).</div></div>
+  <div class="step"><div class="n">4</div><div class="b"><b>PDPA and other policies:</b> publish the Data Protection Policy, IT Acceptable Use Policy, etc. with <span class="ui">Staff must confirm they have read and understood it</span>. Staff are notified and see a “Please read and acknowledge” bar; <span class="ui">Manage documents</span> shows who has confirmed and can send reminders. The staff privacy notice from Part L is listed in the Data protection section automatically.</div></div>
+  <div class="step"><div class="n">5</div><div class="b"><b>Withdraw the old paper versions</b> (v1.2 and the 2020 receipt forms) from shared folders and notice boards, and tell staff to use the library.</div></div>
+  <div class="note"><b>Security:</b> the blank form PDFs and every library file can only be downloaded by signed-in staff; files are checked by content (not by name) when uploaded, and each download, acknowledgement, approval and print is in the audit history.</div>
+</section>
+
+<!-- ============================== PART Q ============================== -->
+<section class="chapter">
+  <h1>Part Q – Invoice Lifecycle and Approval Management</h1>
+  <p>Replaces the paper invoice register. Menu group <span class="path">Finance</span>: <span class="ui">Invoice Dashboard</span>, <span class="ui">Invoice Register</span>, <span class="ui">Invoice Reports</span>. Full design: <span class="mono">docs\invoice-module\Invoice_Module_Design.pdf</span>.</p>
+  <h2>Q1. Workflow</h2>
+  <p>Requester registers the invoice with its copy (register no. <span class="mono">INV-YYYY-000001</span>) → asset purchases: Goods Received Voucher; services / maintenance: Service Completion Record / CLI with evidence → Department Head (loaded from the department; Approve / Reject / Send back / Clarify) → Finance Officer acknowledges (or requests documents / returns) → Finance Manager reviews (Approve for payment / Hold / Request information / Reject) → Finance records payment (status and date required, references optional) → Paid → Archived. Nobody approves an invoice they registered; the server enforces every step.</p>
+  <h2>Q2. Setup checklist</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:34%">Where</th><th>What</th></tr>
+    <tr><td>1</td><td>Administration › User Accounts</td><td>Give the new roles <b>Finance Officer</b>, <b>Finance Manager</b> and <b>Auditor (read-only)</b> to the right people. Requesters and department heads use their existing roles (see the permission matrix in the design document).</td></tr>
+    <tr><td>2</td><td>Digital Forms › Department heads</td><td>A head for every department – they approve their department's invoices.</td></tr>
+    <tr><td>3</td><td>Configuration › Finance › Invoice categories</td><td>Which categories need a GRV or a service record, and the payment terms (days).</td></tr>
+    <tr><td>4</td><td>Configuration › Finance › Invoice taxes</td><td>Loaded: VAT 18 % (on value + SSCL), SSCL 2.5 %, NBT (inactive – abolished 2019), Other. <b>Have Finance confirm the rates</b>; add new taxes here when the law changes.</td></tr>
+    <tr><td>5</td><td>Configuration › Finance › Cost centres</td><td>One per location was created – add department cost centres and link them.</td></tr>
+    <tr><td>6</td><td>Invoice Register › Settings</td><td>Target days per stage for reminders (default: Department 3, Finance acknowledgement 2, review 5, payment 7, requester 5).</td></tr>
+    <tr><td>7</td><td>Notification Channels › Which events</td><td>Route INV_* events (approval required, approved, rejected, returned, acknowledged, payment due, paid, overdue) to e-mail / SMS / WhatsApp.</td></tr>
+    <tr><td>8</td><td>Go-live</td><td>Register all open invoices from the book; run the book in parallel for one month; then close the book with a reference to the system.</td></tr>
+  </table>
+</section>
+<!-- ============================== PART R ============================== -->
+<section class="chapter">
+  <h1>Part R – Budget Control</h1>
+  <p>Every invoice is checked against the approved budget of its department / cost centre, category and financial year (April – March; FY27 = April 2026 – March 2027). Menu: <span class="path">Finance › Budgets</span> (Dashboard, Budgets, Monthly repair, Approvals, Import, Settings). Design: Part B of <span class="mono">docs\invoice-module\Invoice_Module_Design.pdf</span>.</p>
+  <h2>R1. Workflow</h2>
+  <p><b>Budget:</b> prepared by the Budget Controller (or Finance Manager / Department Head) → Department Head → Management (Head of Operations) → Finance Manager → <b>Active</b>. Changes are made with <span class="ui">Revise</span> (new version, reason required, same approvals; the old version becomes Superseded).<br><b>Invoice:</b> the Department Head sees the budget box (Green / Amber / Red). Red needs a justification and then, by policy: <b>Allow</b> → Finance; <b>Higher approval</b> → Budget Controller / Head of Operations (stage Budget approval); <b>Block</b> → cannot be approved. Finance approval for payment checks the budget again.</p>
+  <h2>R2. Setup checklist</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:34%">Where</th><th>What</th></tr>
+    <tr><td>1</td><td>Administration › User Accounts</td><td>Give the new role <b>Budget Controller</b> to the person who prepares and monitors budgets. Management approval of budgets and over-budget approval are given to <b>Head of Operations</b>; final budget approval to <b>Finance Manager</b>.</td></tr>
+    <tr><td>2</td><td>Budgets › Settings (system administrator)</td><td>Financial-year start month (April), value counted (total with tax, or without VAT if VAT is recovered), threshold (80 %), default overrun policy (Needs Budget Controller approval) and the no-budget policy (Allow). <b>Agree these with Finance before go-live.</b></td></tr>
+    <tr><td>3</td><td>Configuration › Finance › Invoice categories</td><td>Category <b>Repair</b> was added (needs a service record). Repair budgets normally cover Repair and Service.</td></tr>
+    <tr><td>4</td><td>Budgets › Budgets › New budget, or Budgets › Import</td><td>Enter the FY budgets: annual department / maintenance / operational, cost centre, and monthly repair budgets (12 months – paste one Excel row, or Spread evenly). Import creates drafts from rows copied from Excel.</td></tr>
+    <tr><td>5</td><td>Budgets › Approvals</td><td>Take every budget through Department Head → Head of Operations → Finance Manager. Until a budget is active, invoices follow the no-budget policy.</td></tr>
+    <tr><td>6</td><td>Notification Channels › Which events</td><td>Route BUDGET_APPROVAL, BUDGET_DECISION, BUDGET_THRESHOLD, BUDGET_EXCEEDED and INV_BUDGET_OVERRUN to e-mail / SMS / WhatsApp.</td></tr>
+    <tr><td>7</td><td>Invoice Register › Settings</td><td>Target days for the Budget approval stage (default 2) – reminders are sent after this.</td></tr>
+  </table>
+  <div class="note">Foreign-currency invoices: enter the currency and the exchange rate on the invoice; budgets and reports use the LKR value. Service and repair records now need a <b>job completion confirmation</b> before the invoice can be submitted.</div>
+</section>
+<!-- ============================== PART R2 ============================== -->
+<section class="chapter">
+  <h1>Part R2 – Phone directory, SIM register, location filter and IT asset dashboard</h1>
+  <table>
+    <tr><th style="width:26%">Feature</th><th>Setup / notes</th></tr>
+    <tr><td>Phone Directory (Overview)</td><td>Every role receives the permission <span class="mono">PHONE_DIRECTORY_VIEW</span> when a data administrator signs in after the update. The list is built by the server (<span class="mono">/api/directory</span>) from company SIMs issued to active employees, shared lines and location telephones – never personal numbers. Add store landlines in <span class="path">Configuration › Locations › Telephone</span>. To remove the directory from a role, remove that permission in Role-permission mappings.</td></tr>
+    <tr><td>SIM register</td><td>New tabs in <span class="path">Registers › SIM &amp; Dongles</span>: Costs &amp; analysis, Held by leavers, Number look-up &amp; directory (directory settings per SIM: hide, shared-line name, extension, note). Voice SIMs are listed automatically while issued; data SIMs and wingles only when ticked.</td></tr>
+    <tr><td>Location filter</td><td>The Location box in the top bar now narrows every working screen (administration screens excepted) and shows how many records were hidden. It never widens access.</td></tr>
+    <tr><td>IT Asset Dashboard</td><td><span class="path">Asset management › IT Asset Dashboard</span> (permission ASSET_REGISTER_VIEW): count anything, equipment counter per type, type × location matrix with click-through lists, warranty / replacement / data-quality cards, Excel.</td></tr>
+  </table>
+</section>
+<!-- ============================== PART R3 ============================== -->
+<section class="chapter">
+  <h1>Part R3 – ELV Systems: Network and Power &amp; UPS</h1>
+  <p>Menu group <span class="path">ELV Systems</span>: <b>Network</b> (VLANs and subnets, IP address plan, network diagram designer, health check, standards with reference diagrams) and <b>Power &amp; UPS</b> (UPS units with the devices they power, automatic power diagram, power diagram designer, health check, standards). Diagrams are stored per location with every version kept.</p>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:30%">Where</th><th>What</th></tr>
+    <tr><td>1</td><td>Role-permission mappings</td><td><span class="mono">NETWORK_VIEW</span> (IT User, IT Admin, System Administrator) and <span class="mono">NETWORK_MANAGE</span> (IT Admin, System Administrator) are given automatically when a data administrator signs in after the update. The server sends the register only to these roles and only for their locations; only NETWORK_MANAGE can change it.</td></tr>
+    <tr><td>2</td><td>ELV Systems › Network › + VLAN</td><td>Enter the VLANs of each store and office (VLAN ID 1–4094, subnet in CIDR, gateway, DHCP pool). Plan non-overlapping private ranges per site, e.g. 10.&lt;store&gt;.&lt;vlan&gt;.0/24.</td></tr>
+    <tr><td>3</td><td>Administration › Excel Import</td><td>Bulk-load <b>Network – VLANs</b> first, then <b>Network – IP addresses</b> (templates have drop-down lists for location, role, VLAN, asset tag).</td></tr>
+    <tr><td>4</td><td>ELV Systems › Power &amp; UPS › + UPS</td><td>Each UPS with capacity, input (mains / generator / another UPS), battery date and the devices on it with watts – the power diagram and load / battery alerts follow.</td></tr>
+    <tr><td>5</td><td>Health check tab</td><td>Review monthly: duplicate addresses, overlapping subnets, VLAN 1 use, UPS above 80 %, batteries due, core devices without UPS.</td></tr>
+    <tr><td>6</td><td>Diagram › Drawing title block</td><td>Give each diagram its drawing number (default SPAR-ELV-&lt;site&gt;-NW/PW-nn), revision, status, checked by and approved by, then Save.</td></tr>
+    <tr><td>7</td><td>Print / Print site architecture pack</td><td>A3 engineering sheets: frame with grid references (ISO 5457), ISO 7200 title block and a legend of the symbols used – IEC 60617 / IEC 60417 for power, standard Cisco-style icons for network. The site pack adds a cover with drawing register, VLAN register, IP plan, UPS schedule and symbol sheet for one location.</td></tr>
+  </table>
+  <div class="note">No device passwords are stored in the register. Keep them in the company password manager.</div>
+</section>
+<!-- ============================== PART S ============================== -->
+<section class="chapter">
+  <h1>Part S – Live site, test site and account recovery</h1>
+  <h2>S1. Live site (protected)</h2>
+  <p>The normal installation is the <b>live site</b>. Since October 2026 it never allows <span class="ui">Reset to sample data</span>, <span class="ui">Clear data</span> (“Start fresh”) or <span class="ui">Import data</span>. The buttons are hidden and the server itself refuses any change that removes more than 25 records at once. Nobody can delete or deactivate their own account. <span class="ui">Restore</span> of a backup stays available: the server checks that you are an active user in that backup, takes a copy of the current data first, and only then allows the replacement.</p>
+  <h2>S2. Test site (anything goes)</h2>
+  <table>
+    <tr><th style="width:26%">Item</th><th>Test site</th></tr>
+    <tr><td>Install / update</td><td>SPAR Server Manager › <span class="ui">Test site</span> tab › <span class="ui">Install / update test site</span>. Tick <span class="ui">Copy the live data into the test site</span> to start from a copy of the live data (the live database is only read). Script: <span class="mono">Install-TestSite.ps1 [-CopyLiveData] [-HttpPort 8080]</span>.</td></tr>
+    <tr><td>Address</td><td><span class="mono">http://&lt;server&gt;:8080</span> – red <b>TEST SITE</b> banner; browser tab starts with [TEST].</td></tr>
+    <tr><td>Separate from live</td><td>Service <span class="mono">SparLifecycleTest</span>, folder <span class="mono">C:\SPAR\LifecycleTest</span>, database <span class="mono">SPAR_Lifecycle_Test</span>, backups <span class="mono">C:\SPAR\BackupsTest</span>, own firewall rule and own sign-in cookie.</td></tr>
+    <tr><td>Allowed</td><td>Everything: reset to sample data, clear data, import, restore, training.</td></tr>
+    <tr><td>Messages</td><td>No e-mail / SMS / WhatsApp is sent to people (messages are marked “skipped”). A channel test typed in by the administrator is still sent.</td></tr>
+    <tr><td>Passwords</td><td>After copying live data, people sign in with their live passwords; sessions are not copied.</td></tr>
+  </table>
+  <h2>S3. Administrator account deleted or lost</h2>
+  <p>If the administrator account was deleted (for example by a reset to sample data on an older version), bring it back with its old password. In PowerShell opened with <span class="ui">Run as administrator</span>, in the package folder:</p>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS&gt;</span> .\Recover-Admin.ps1 -UserName admin</div>
+  <p>The script takes a SQL Server copy-only backup first, stops the service, restores the user with its roles and store scope in one transaction (recorded in the audit log as ACCOUNT_RECOVERED), and starts the service again. An account that exists and is active is never changed.</p>
+  <h2>S4. Start fresh (new empty database)</h2>
+  <p>To start the live site again from nothing, without deleting anything, run in PowerShell (Administrator) in the package folder:</p>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS&gt;</span> .\Start-Fresh.ps1</div>
+  <p>It backs up the current database, creates a new empty database (<span class="mono">SPAR_Lifecycle_&lt;date&gt;</span>), points the service to it and prints the setup key. Open the site, enter the key, choose <span class="ui">Clean start</span> and set the administrator's name, user name and password. The old database stays unchanged; to go back: <span class="mono">.\Start-Fresh.ps1 -UseDatabase SPAR_Lifecycle</span>. On a live site, first-time setup offers only Clean start or Import – sample data is for the test site.</p>
+</section>
+<!-- ============================== PART T ============================== -->
+<section class="chapter">
+  <h1>Part T – Helpdesk Analytics and Report Maker</h1>
+  <p><span class="path">Insight › Helpdesk Analytics</span> has one filter bar (period, store, category, priority, support group, technician, status). It shows KPIs: tickets, open, resolved, SLA met, first response, resolution time and reopened. Below are the trend, breakdowns and ageing; click any bar to list its tickets.</p>
+  <p><span class="path">Insight › Report Maker</span> builds, saves (private or shared), exports and prints reports on tickets, IT assets, employees, invoices, user accounts and the audit trail. Results are always limited to what the person may see.</p>
+  <p>The retail catalogue (POS, Back office, Master data with 22 subcategories, and the support groups <i>POS and back-office support</i> and <i>Master data team</i>) is added when a data administrator signs in after the update. Put the right people into the two support groups.</p>
+  <div class="note"><b>SPAR SaveMor (independent retailers)</b> are served by the separate <b>SaveMor Partner Portal</b>, with its own service, address and users. It has its own installation guide. The corporate system has no SaveMor screens.</div>
+</section><!-- ============================== TROUBLESHOOTING ============================== -->
+<section class="chapter">
+  <h1>Troubleshooting</h1>
+  <table>
+    <tr><th style="width:38%">Symptom</th><th>Cause and fix</th></tr>
+    <tr><td>Installer: <i>Run this script in PowerShell opened with "Run as administrator"</i></td><td>Close PowerShell and open it with <span class="ui">Run as administrator</span> (Part C2).</td></tr>
+    <tr><td>Installer: <i>sqlcmd was not found</i></td><td>Install SQL Server Management Studio (Part A1 step 4), close and reopen PowerShell.</td></tr>
+    <tr><td>Installer: <i>Could not create the database or login</i></td><td>The Windows user is not a SQL Server administrator. Run as the user who installed SQL Server, or ask the DBA to add you to the <b>sysadmin</b> role.</td></tr>
+    <tr><td>Installer: <i>The service did not answer</i></td><td>Open Event Viewer (source SparLifecycle). Common causes: port already in use (install with <span class="mono">-HttpPort 8080 -HttpsPort 8443</span>), wrong certificate password (re-run with <span class="mono">-ResetConfig</span>), SQL Server stopped (start <b>SQL Server (SQLEXPRESS)</b> in services.msc).</td></tr>
+    <tr><td>SQL Server shows “Running” but nothing can connect (login timeout)</td><td>Restart <b>SQL Server (SQLEXPRESS)</b> in services.msc at a quiet time, then restart <b>SparLifecycle</b>. Check free disk space and memory on the server.</td></tr>
+    <tr><td>Browser shows a certificate warning</td><td>The certificate name does not match the address used, or PCs do not trust the issuer. Use exactly the DNS name on the certificate.</td></tr>
+    <tr><td>Works on the server but not from other PCs</td><td>Firewall rule <b>SPAR Lifecycle web</b> missing or the network is set to “Public”; or DNS/route issue. Test with <span class="mono">Test-NetConnection elm.spar.lk -Port 443</span>.</td></tr>
+    <tr><td>Page says <i>Cannot reach the server</i></td><td>The service is stopped or restarting. Start it in services.msc, wait 30 seconds, click <span class="ui">Try again</span>.</td></tr>
+    <tr><td><i>Too many attempts. Try again after …</i></td><td>Five wrong passwords. Wait 15 minutes or an administrator clicks <span class="ui">Unlock</span> (Part H2).</td></tr>
+    <tr><td><i>Someone else changed the same records at the same moment…</i></td><td>Normal protection when two people save the same record at the same second. The latest data is shown; repeat the change if still needed.</td></tr>
+    <tr><td>Top bar shows <i>Not saved – retrying</i> in red</td><td>The connection to the server dropped. Keep the page open – it saves automatically when the connection returns. Do not close the browser until it shows <i>All changes saved</i>.</td></tr>
+    <tr><td><i>Please change your temporary password before making changes</i></td><td>The user signed in with a temporary password. Choose a new password in the box shown (or initials › <span class="ui">Change my password</span>).</td></tr>
+    <tr><td>Photo upload refused: <i>not a recognised image or PDF</i> / <i>larger than the 10 MB limit</i></td><td>Only PNG, JPEG, GIF, WebP and PDF are accepted. Reduce the photo size or raise <span class="mono">Files:MaxUploadMB</span> (Appendix 1).</td></tr>
+    <tr><td>No new <span class="mono">.bak</span> files</td><td>Event Viewer shows “SQL Server backup failed”. Give the SQL Server service account write access to the backup folder (the installer does this for a local SQL Server).</td></tr>
+  </table>
+</section>
+
+<!-- ============================== APPENDICES ============================== -->
+<section class="chapter">
+  <h1>Appendix 1 – Settings reference</h1>
+  <p>File: <span class="mono">C:\SPAR\Lifecycle\appsettings.Production.json</span>. Edit with Notepad (run as Administrator), save, then restart the service: <span class="mono">Restart-Service SparLifecycle</span>. Settings not in the file use the defaults below; add them inside the matching section.</p>
+  <table>
+    <tr><th style="width:38%">Setting</th><th style="width:12%">Default</th><th>Meaning</th></tr>
+    <tr><td><span class="mono">ConnectionStrings:Spar</span></td><td>–</td><td>SQL Server and database (written by the installer)</td></tr>
+    <tr><td><span class="mono">Kestrel:Endpoints</span></td><td>–</td><td>Web addresses/ports and the certificate (written by the installer)</td></tr>
+    <tr><td><span class="mono">Api:RequireHttps</span></td><td>false</td><td>true sends all HTTP visitors to HTTPS (set automatically when a certificate is given)</td></tr>
+    <tr><td><span class="mono">Auth:IdleTimeoutMinutes</span></td><td>480</td><td>Sign out after this long without activity</td></tr>
+    <tr><td><span class="mono">Auth:MaxSessionHours</span></td><td>12</td><td>Sign in again at least this often</td></tr>
+    <tr><td><span class="mono">Auth:MaxFailedAttempts</span></td><td>5</td><td>Wrong passwords before the account locks</td></tr>
+    <tr><td><span class="mono">Auth:LockoutMinutes</span></td><td>15</td><td>How long a locked account stays locked</td></tr>
+    <tr><td><span class="mono">Files:MaxUploadMB</span></td><td>10</td><td>Largest photo or PDF that can be attached</td></tr>
+    <tr><td><span class="mono">Backups:SqlBackupFolder</span></td><td>C:\SPAR\Backups</td><td>Folder for nightly .bak files (empty = no SQL backups)</td></tr>
+    <tr><td><span class="mono">Backups:SqlBackupKeepDays</span></td><td>30</td><td>.bak files older than this are deleted</td></tr>
+    <tr><td><span class="mono">Backups:AutomaticEveryHours</span></td><td>24</td><td>How often automatic backups are taken</td></tr>
+    <tr><td><span class="mono">Backups:KeepAutomatic</span></td><td>14</td><td>Automatic in-app snapshots kept</td></tr>
+  </table>
+
+  <h1 style="margin-top:22pt">Appendix 2 – Removing the system</h1>
+  <div class="danger"><b>This deletes the application.</b> Take and copy a final backup first. The database is only removed in the last, separate step.</div>
+  <div class="term"><span class="cap">PowerShell (Administrator) – server</span><span class="p">PS&gt;</span> Stop-Service SparLifecycle
+<span class="p">PS&gt;</span> sc.exe delete SparLifecycle
+<span class="p">PS&gt;</span> Remove-NetFirewallRule -DisplayName 'SPAR Lifecycle web'
+<span class="p">PS&gt;</span> Remove-Item C:\SPAR\Lifecycle -Recurse -Force
+<span class="d"># only if the data is no longer needed:</span>
+<span class="p">PS&gt;</span> sqlcmd -S .\SQLEXPRESS -E -Q "DROP DATABASE SPAR_Lifecycle; DROP LOGIN [NT SERVICE\SparLifecycle];"</div>
+</section>
+
+<section class="chapter">
+  <h1>Appendix 3 – Security checklist and known limitation</h1>
+  <h2>Checklist</h2>
+  <ul class="check">
+    <li>HTTPS is used for all access outside the server room; the certificate renewal date is in the IT calendar.</li>
+    <li>The system is <b>not</b> published to the internet. Remote stores connect over the company network or VPN. (The separate SaveMor Partner Portal is the only internet-facing service.)</li>
+    <li>The firewall rule allows Domain and Private networks only (installer default).</li>
+    <li>Windows Update and SQL Server updates are installed monthly.</li>
+    <li>Backups are copied off the server daily and a restore is tested every quarter.</li>
+    <li>User roles and scopes are reviewed every quarter in <span class="path">Administration › User Accounts</span>; leavers are deactivated.</li>
+    <li>At least two administrator accounts exist; nobody shares an account.</li>
+    <li>Old prototype HTML files and JSON exports (which contain NIC numbers) are deleted once data is imported.</li>
+    <li>The settings file and <span class="mono">certs</span> folder are readable only by Administrators and the service (installer default).</li>
+  </ul>
+  <h2>What the server protects</h2>
+  <table>
+    <tr><th style="width:35%">Protection</th><th>Detail</th></tr>
+    <tr><td>Sign-in</td><td>Checked on the server; passwords stored only as salted PBKDF2-SHA256 hashes in a separate table, never sent to browsers. Lockout after 5 failures; sign-in attempts rate-limited.</td></tr>
+    <tr><td>Sessions</td><td>Secure, HttpOnly cookies; idle and maximum time limits; protection against cross-site requests.</td></tr>
+    <tr><td>Changes</td><td>Every save is checked against the user's permissions: only account managers can change roles and users, only configuration administrators can change configuration and settings. The audit trail cannot be changed or deleted.</td></tr>
+    <tr><td>History</td><td>Every version of every record is kept with who, when and from which IP address.</td></tr>
+    <tr><td>Files</td><td>Uploads are checked by their real content (images and PDF only) and stored in the database, not on open folders.</td></tr>
+  </table>
+  <h2>Known limitation</h2>
+  <div class="tip"><b>Resolved:</b> the server now filters what each user receives by store / region / department and masks NIC, passport and contact details for users without the sensitive-data permission (Part L5).</div>
+  <div class="footer-note">SPAR Sri Lanka – Employee Lifecycle, Asset and Helpdesk Management · Installation and go-live guide v1.0 · Internal use only.</div>
+</section>
+</body>
+</html>

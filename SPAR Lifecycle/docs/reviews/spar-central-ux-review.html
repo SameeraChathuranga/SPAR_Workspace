@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAR Central UX review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work – a review for SPAR IT and management: conclusion first, then evidence, then the plan
+   IDEA the platform's own record page: status header, findings as a "lifecycle" strip, right-hand rail of facts
+   PICTURE the nine focus areas drawn as a readiness strip – how much already exists vs. what is left
+   COLOUR SPAR's dark green ground for the first screen, SPAR red for gaps, a lime-white for "already there"; plain below
+   TYPE Inter Tight display + Inter text
+   LAYOUT finding + readiness strip across the first screen; sections below with text beside mock-ups; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#14201c,#e6eee9);--mut:light-dark(#4d5d57,#9db0a8);--line:light-dark(#d9e2de,#24352f);--panel:light-dark(#f3f7f5,#13211d);--g:#00843d;--g2:light-dark(#00843d,#3fbf7a);--red:#e2231a;--lime:#d9f2c4;--amber:light-dark(#9a5b00,#f0b44c);--hero:#063b28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--g2)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:#eef7f1}
+.hero p{color:#cfe3d8}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-weight:600}
+.brand b{background:var(--red);color:#fff;padding:4px 10px;border-radius:4px;font-family:"Inter Tight";letter-spacing:.02em}
+.lead{font-size:18px;max-width:64ch;margin-top:14px}
+.strip{margin-top:28px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 120px;gap:14px;align-items:center}
+.row .l{font-weight:600;color:#fff}
+.bar{height:22px;border-radius:4px;background:#0f513a;display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .e{background:var(--lime)}.bar .h{background:#7fcf9f}.bar .n{background:var(--red)}
+.row .v{font-size:14px;color:#cfe3d8;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:#cfe3d8}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--mut);font-weight:500}.nav a:hover{color:var(--g2)}
+@media(min-width:900px){.nav{position:sticky}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+ul{margin:6px 0 12px;padding-left:20px}li{margin:4px 0}
+.ok li::marker{color:var(--g2)}.bad li::marker{color:var(--red)}
+.ev{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--panel)}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.t-e{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g2)}
+.t-h{background:color-mix(in srgb,#f0b44c 22%,transparent);color:var(--amber)}
+.t-n{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.area{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px}
+.area dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.area dt{font-weight:600;color:var(--mut)}.area dd{margin:0}
+@media(max-width:800px){.area{grid-template-columns:1fr}}
+/* mock-ups drawn in HTML, in the platform's own dark look */
+.mock{background:#0f1a17;color:#dfe9e4;border:1px solid #24352f;border-radius:10px;padding:12px;font-size:13px;line-height:1.35}
+.mock .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+.mock .t{font-family:"Inter Tight";font-size:17px;font-weight:700;color:#fff}
+.mock .chips{display:flex;gap:6px;flex-wrap:wrap}
+.mock .chip{border:1px solid #2c4a3f;border-radius:12px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.mock .chip.r{border-color:#7a2a26;color:#ffb3ae}.mock .chip.g{border-color:#1f6b45;color:#9fe0bb}
+.mock .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:8px}
+.mock .k div{background:#13241e;border:1px solid #24352f;border-radius:6px;padding:8px}
+.mock .k b{display:block;font-size:20px;font-family:"Inter Tight";color:#fff}
+.mock .k .w b{color:#f0b44c}.mock .k .x b{color:#ff7d75}
+.mock .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}
+.mock .p{background:#13241e;border:1px solid #24352f;border-radius:6px;padding:8px}
+.mock .p h4{margin:0 0 6px;font-size:12px;color:#9db0a8;font-weight:600}
+.mock .li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid #1d2e28}
+.mock .li:first-of-type{border-top:0}
+.mock .btn{background:#00843d;color:#fff;border-radius:5px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.mock .btn.o{background:none;border:1px solid #2c4a3f;color:#dfe9e4}
+.mock .side{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px}
+.mock .sb{background:#0b1411;border-right:1px solid #24352f;padding:4px 8px 4px 0;font-size:12px}
+.mock .sb .s{color:#7f948b;font-size:11px;margin:8px 0 2px}.mock .sb div{padding:2px 0}
+.mock .sb .on{color:#9fe0bb;font-weight:600}
+.mock .tl{display:flex;gap:4px;margin:6px 0 8px}.mock .tl span{flex:1;height:6px;border-radius:3px;background:#1f6b45}.mock .tl span.n{background:#24352f}
+@media(max-width:600px){.mock .cols,.mock .side{grid-template-columns:1fr}.mock .sb{display:none}.row{grid-template-columns:1fr;gap:4px}.row .v{white-space:normal}}
+.prio{counter-reset:p;display:grid;gap:12px}
+.ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--panel)}
+.ph .w{font-family:"Inter Tight";font-weight:700;font-size:18px;color:var(--g2)}
+.ph .w small{display:block;font-family:Inter;font-weight:500;font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ph{grid-template-columns:1fr}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut);flex:none;width:7.5em}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div class="brand"><b>SPAR</b> Central · Enterprise Lifecycle, Asset &amp; Service Management Platform</div>
+    <h1>Most of the modern experience is already built. The gaps are links, the home page and record layouts.</h1>
+    <p class="lead">I reviewed SPAR Lifecycle 3.8.1 on the test site: 131 screens in 20 menu groups, the module workspaces, the helpdesk agent view, asset pages, request tracking, search, reports and the phone app. Five of the nine focus areas are largely in place. The real gaps are that screens have no web address (no new tab, no Back button, no shareable links), a home page that puts admin notices before the user's own work, and long single-column record pages. Everything below enhances what exists; no module, workflow or permission changes.</p>
+    <div class="strip" id="strip"></div>
+    <div class="key"><span style="--c:var(--lime)">Already exists – keep</span><span style="--c:#7fcf9f">Exists – enhance</span><span style="--c:var(--red)">Missing – build</span></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="in">
+  <a href="#strengths">Strengths and weaknesses</a><a href="#quick">Quick wins</a><a href="#navigation">Navigation</a><a href="#dashboard">Dashboard</a><a href="#workspaces">Workspace designs</a><a href="#areas">Focus areas</a><a href="#screens">Screen by screen</a><a href="#visual">Visual and accessibility</a><a href="#plan">Priority order</a>
+</div></nav>
+
+<main>
+<section class="band" id="strengths"><div class="in">
+  <h2>What already works, and what holds it back</h2>
+  <div class="two">
+    <div class="card"><h3>Existing strengths – keep these</h3>
+      <ul class="ok">
+        <li><b>Module workspaces exist.</b> Each menu group opens a workspace page with KPIs, frequently used actions, screen tiles, recent activity, approvals and reports (spar-workspace.js), all permission-aware. “Find a screen” and breadcrumbs are there.</li>
+        <li><b>Helpdesk agent view.</b> Ticket pages show the lifecycle (New → Assigned → In progress → Resolved → Closed with times), an SLA countdown, first-response and resolution SLA, related asset, repairs, warranty, vendor, contract and same-store history, plus suggested knowledge articles.</li>
+        <li><b>Approvals are visible.</b> Requests show a progress bar, the stage waiting and for whom, time against target and full history; one inbox with Approve / Reject, also on the phone.</li>
+        <li><b>Global search (Ctrl+K)</b> already covers employees, assets, tickets, requests, transfers, documents, invoices, IT systems, devices and repositories, filtered by permission.</li>
+        <li><b>One report standard.</b> A single engine draws logo, title, generated date and time, KPIs and tables; PDF has a running header and “Page x of y”; Excel carries the logo; Report Maker builds on it.</li>
+        <li><b>About System</b> already shows version, build, environment, release history, statistics, modules and health.</li>
+        <li><b>Phone app layer</b>: bottom tab bar (Home, queue, Report, Approvals, Menu), tables as cards, installable app.</li>
+        <li><b>Brand and theme are settings.</b> Product name, page title, sign-in text, logo and dark / light theme are changed in Administration without code.</li>
+      </ul></div>
+    <div class="card"><h3>Weaknesses observed</h3>
+      <ul class="bad">
+        <li><b>No web address per screen.</b> Moving between screens changes an internal variable only. Right-click → open in new tab, Ctrl+Click, the browser Back button and links in e-mails or chats do not work (only phone notifications use a special #go= link).</li>
+        <li><b>20 top-level menu groups</b>, 120 screens for an administrator. Administration alone has 23 screens; Asset management, Issued items, Registers, Repair logistics and Lifecycle overlap in the user's mind.</li>
+        <li><b>The home page is assembled by five modules in turn.</b> It opens with a permissions notice, a cashier-shift notice and a foreign-employee document table (compliance was moved out of SPAR Lifecycle in 3.5.0), and the user's own pending work is only the third block.</li>
+        <li><b>Record pages are long single columns.</b> A ticket stacks ten sections. The asset page has nine action buttons in one row, eight tabs that scroll sideways, the “Lifecycle timeline” panel twice, two separate repair tabs (“Repairs and tickets” and “Repairs and costs”) and a tab label that merges with its badge (“Compliance Under repair”).</li>
+        <li><b>Asset cost is scattered</b>: purchase cost on the master, repair cost on one tab, depreciation in another module, invoices in a panel – no total cost of ownership.</li>
+        <li><b>Search shows up to five results per type</b> with no “show all” page outside the IT registry.</li>
+        <li><b>Phone home equals the desktop home</b>, so a store manager scrolls past admin notices; the TEST SITE label covers the bottom tab bar.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="quick" style="padding-top:0"><div class="in">
+  <h2>Quick wins – each about a day, no process change</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Quick win</th><th>Reuses</th><th>Effort</th></tr></thead>
+    <tbody id="qw"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="navigation" style="background:var(--panel)"><div class="in">
+  <h2>Navigation: keep the workspaces, give every screen an address, shorten the menu</h2>
+  <div class="area" style="border:0;padding-top:0">
+    <div>
+      <p><b>Exists:</b> one menu entry per module group that opens a workspace; Find a screen; breadcrumbs; Ctrl+K search. This already is the workspace navigation the brief asks for – the deep expandable tree was replaced in an earlier release.</p>
+      <p><b>Enhance 1 – addresses.</b> Write the current screen into the address as a hash route (e.g. <code>#tickets/INC-00001</code>, <code>#asset/ITM-…?tab=repairs</code>) whenever a screen opens, and open the screen named in the address on load and on Back / Forward. Then turn menu items, tiles, breadcrumbs and record names in tables into real links, so right-click, Ctrl+Click and middle-click open a new tab natively. Sign-in returns to the requested address. Permissions are unchanged: the screen still checks access and the server still filters the data.</p>
+      <p><b>Enhance 2 – six menu sections.</b> Keep every module and workspace; group the 20 entries under six headings and add a personal “Pinned” list and “Recent” at the top:</p>
+      <ul><li><b>Home</b> – My work, Overview, Phone directory</li><li><b>People &amp; access</b> – People, Access, Lifecycle</li><li><b>Service</b> – Helpdesk, Service management, Repair logistics, Customer care</li><li><b>Assets</b> – Asset management, Issued items, Registers, ELV systems</li><li><b>Operations &amp; finance</b> – Store operations, Documents &amp; requests, Finance</li><li><b>Insight &amp; admin</b> – Insight, Master data, Custom registers, Administration, Help</li></ul>
+      <p><b>Keep:</b> module keys, screen names, permission checks, location filter, mobile drawer. <b>Modernise:</b> Administration's 23 tiles grouped into Users &amp; security, Configuration, Data, Integrations, Platform.</p>
+    </div>
+    <div class="mock" aria-label="Mock-up of the sectioned menu">
+      <div class="side">
+        <div class="sb"><div class="s">PINNED</div><div>IT work queue</div><div>CAPEX register</div><div class="s">HOME</div><div class="on">My work</div><div>Overview</div><div class="s">SERVICE</div><div>Helpdesk</div><div>Service mgmt</div><div>Repair logistics</div><div class="s">ASSETS</div><div>Asset management</div><div>Registers</div><div>ELV systems</div><div class="s">INSIGHT &amp; ADMIN</div><div>Administration</div></div>
+        <div><div class="mh"><span class="t">Helpdesk</span><span class="chip">localhost/#helpdesk</span></div>
+          <div class="k"><div><b>11</b>Open</div><div class="w"><b>3</b>Unassigned</div><div class="x"><b>3</b>High priority</div></div>
+          <div class="p"><h4>Right-click any link</h4><div class="li"><span>INC-00001 Receipt printer jam</span><span class="chip">Open in new tab</span></div><div class="li"><span>INC-00014 POS 3 offline</span><span class="chip">Copy link</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="dashboard"><div class="in">
+  <h2>Dashboard: a “My work” home that leads with the person's own queue</h2>
+  <div class="area" style="border:0;padding-top:0">
+    <div>
+      <p><b>Exists:</b> Overview with register alerts, open approvals, headcount, access requests, account limits, inventory, recent activity; Management dashboards (CEO, Operations, Finance, HR, IT); the approvals inbox; workspace KPIs; IT asset dashboard; registry dashboards.</p>
+      <p><b>Enhance:</b> one home built from those parts, in this order, each block shown only when the person has the permission and something to show:</p>
+      <ul>
+        <li><b>My work</b> counters – approvals waiting for me, my tasks, my open tickets, requests I raised in progress.</li>
+        <li><b>Critical alerts</b> – P1 tickets, SLA breaches, failed critical checklist items, UPS on battery, expired licences.</li>
+        <li><b>Pending approvals</b> with Approve / Reject inline (the existing inbox panel) beside <b>pending tasks</b> (clearance items, provisioning, returns).</li>
+        <li><b>Open tickets</b> by status, <b>expiring licences</b> (software, scale licences, calibrations, contracts at 30 / 60 / 90 days) and <b>assets needing attention</b> (in repair over 14 days, warranty ending, overdue returns, calibration due).</li>
+      </ul>
+      <p>Headcount, access-request and inventory charts move to the People, Access and Asset workspaces where they already belong. Admin notices (new permissions, cashier shifts) fold into one slim notice line. <b>Keep:</b> the location filter, the Report button, every figure clickable.</p>
+    </div>
+    <div class="mock" aria-label="Mock-up of the My work home">
+      <div class="mh"><span class="t">Good morning, Chamari</span><span class="chips"><span class="chip">All my locations</span><span class="chip">Report</span></span></div>
+      <div class="k"><div class="w"><b>4</b>Approvals for me</div><div><b>2</b>My tasks</div><div><b>3</b>My tickets</div><div><b>5</b>My requests</div></div>
+      <div class="p" style="margin-bottom:8px"><h4>CRITICAL ALERTS</h4><div class="li"><span>P1 · POS server Kandy down 42 min</span><span class="chip r">SLA 18 min left</span></div><div class="li"><span>3 software licences expired</span><span class="chip r">Renew</span></div></div>
+      <div class="cols">
+        <div class="p"><h4>PENDING APPROVALS</h4><div class="li"><span>CAPEX-0012 · LKR 1.2 m · Store Ops</span><span><span class="btn">Approve</span></span></div><div class="li"><span>REQ-0044 · Recruitment · HR</span><span><span class="btn">Approve</span></span></div><div class="li"><span>Access · M. Perera · POS user</span><span><span class="btn o">Open</span></span></div></div>
+        <div class="p"><h4>EXPIRING (90 DAYS)</h4><div class="li"><span>Scale licence SCL-004</span><span class="chip">21 d</span></div><div class="li"><span>Calibration · Galle</span><span class="chip">33 d</span></div><div class="li"><span>Antivirus contract</span><span class="chip">61 d</span></div></div>
+      </div>
+      <p class="ev" style="margin:8px 0 0;color:#9db0a8">Sample figures for illustration.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="workspaces" style="background:var(--panel)"><div class="in">
+  <h2>Workspace designs: one record layout for tickets, assets, requests, people and systems</h2>
+  <p>The module workspace template already exists and stays. What is missing is a shared <b>record</b> layout. Proposed: a header with ID, title, status chip and three key facts; at most three primary buttons plus “More actions”; a main column with tabs; and a right rail for progress / SLA, related records, people and the activity feed. It is built once in the existing UI layer and applied screen by screen, keeping every existing panel and tab as content.</p>
+  <div class="two">
+    <div class="mock" aria-label="Mock-up of the ticket record layout">
+      <div class="mh"><span class="t">INC-00001 · Receipt printer jam</span><span class="chips"><span class="chip g">In progress</span><span class="chip">P3</span></span></div>
+      <div class="tl"><span></span><span></span><span></span><span class="n"></span><span class="n"></span></div>
+      <div class="mh"><span class="chips"><span class="btn">Resolve</span><span class="btn o">Assign</span><span class="btn o">More ▾</span></span><span class="chip g">Resolution SLA · 1 d 11 h left</span></div>
+      <div class="cols"><div class="p"><h4>DETAILS · UPDATES · ATTACHMENTS · TIMELINE</h4><div class="li"><span>Kasun F. reported · Counter 2</span><span>20:30</span></div><div class="li"><span>Assigned to Tharindu R.</span><span>20:31</span></div><div class="li"><span>Update: paper path cleaned</span><span>00:30</span></div></div>
+        <div class="p"><h4>RELATED</h4><div class="li"><span>Asset EPS-KOL-02</span><span class="chip">Warranty 4 m</span></div><div class="li"><span>Vendor · Asian Tech</span><span class="chip">AMC</span></div><div class="li"><span>Same store, 30 days</span><span>2</span></div><div class="li"><span>Article KB-00001</span><span class="chip">Suggested</span></div></div></div>
+    </div>
+    <div class="mock" aria-label="Mock-up of the asset record layout">
+      <div class="mh"><span class="t">SCL-TEST-001 · Price computing scale</span><span class="chips"><span class="chip g">In use</span><span class="chip">Kollupitiya</span></span></div>
+      <div class="k"><div><b>120k</b>Purchase</div><div class="w"><b>18k</b>Repairs</div><div><b>138k</b>Total cost</div><div class="w"><b>21 d</b>Warranty</div></div>
+      <div class="mh"><span class="chips"><span class="btn">Report a problem</span><span class="btn o">Transfer</span><span class="btn o">More ▾</span></span><span class="chip r">Calibration due 33 d</span></div>
+      <div class="cols"><div class="p"><h4>HISTORY – ONE TIMELINE</h4><div class="li"><span>Calibrated · Measurement Units</span><span>Nov</span></div><div class="li"><span>Repair · load cell · LKR 18,000</span><span>Oct</span></div><div class="li"><span>Licence renewed to 2027</span><span>Oct</span></div><div class="li"><span>Received from supplier</span><span>Oct</span></div></div>
+        <div class="p"><h4>RAIL</h4><div class="li"><span>Custodian</span><span>Store manager</span></div><div class="li"><span>Supplier</span><span>Asian Tech</span></div><div class="li"><span>Open tickets</span><span>0</span></div><div class="li"><span>Documents</span><span>2</span></div></div></div>
+      <p class="ev" style="margin:8px 0 0;color:#9db0a8">Sample figures for illustration.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="areas"><div class="in">
+  <h2>The nine focus areas – exists, reuse, enhance, keep, modernise</h2>
+  <div id="areaList"></div>
+</div></section>
+
+<section class="band" id="screens" style="background:var(--panel)"><div class="in">
+  <h2>Screen by screen</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Screen</th><th>Keep</th><th>Improve</th><th>Status</th></tr></thead>
+    <tbody id="scr"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="visual"><div class="in">
+  <h2>Visual design and accessibility: same brand, calmer structure</h2>
+  <div class="two">
+    <div class="card"><h3>Keep</h3><ul class="ok"><li>SPAR red and green, the logo bar and the dark theme as default, with the person's own light / dark choice.</li><li>The existing theme settings and wording editor – the rename to SPAR Central is done there.</li><li>Minimal motion – the platform has none worth removing.</li></ul></div>
+    <div class="card"><h3>Improve</h3><ul><li><b>Spacing scale</b> of 4 · 8 · 12 · 16 · 24 · 32 px applied to panels, card grids and page headers; fewer boxes inside boxes.</li><li><b>Hierarchy</b>: one page title size, section titles that state their point, figures in tabular numerals, muted labels at a contrast of at least 4.5 : 1 on the dark ground.</li><li><b>Accessibility</b>: visible focus ring on every control, tab lists that answer arrow keys, table rows reachable by keyboard (already partly), labels on icon-only buttons, an axe check on the ten most-used screens.</li><li><b>Phone</b>: My work as the phone home, record rail below the header, the TEST SITE label moved above the tab bar.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="plan" style="background:var(--panel)"><div class="in">
+  <h2>Priority order – the biggest everyday gain first</h2>
+  <div class="prio" id="prio"></div>
+  <p class="ev" style="margin-top:14px">Estimates are working days for one developer, each step tested on the test site and shipped as an update package with release notes, like the releases so far.</p>
+</div></section>
+</main>
+
+<script>
+{
+const strip = [
+  ['Navigation', 70, 15, 15, 'Workspaces exist; no addresses'],
+  ['Dashboard', 45, 40, 15, 'Parts exist; order and focus'],
+  ['Helpdesk', 75, 25, 0, 'Lifecycle and SLA exist'],
+  ['Asset management', 55, 35, 10, 'History and cost scattered'],
+  ['Forms & approvals', 80, 20, 0, 'Progress and approver shown'],
+  ['Global search', 75, 25, 0, 'Covers all; no “show all”'],
+  ['Open in new tab', 5, 0, 95, 'Missing'],
+  ['Reporting', 95, 5, 0, 'Standard in place'],
+  ['About System', 95, 5, 0, 'Exists; rename only']
+];
+document.getElementById('strip').innerHTML = strip.map(([l, e, h, n, v]) => `<div class="row"><span class="l">${l}</span><span class="bar" role="img" aria-label="${l}: ${e}% exists, ${h}% to enhance, ${n}% missing"><i class="e" style="width:${e}%"></i><i class="h" style="width:${h}%"></i><i class="n" style="width:${n}%"></i></span><span class="v">${v}</span></div>`).join('');
+
+const qw = [
+  ['Rename to <b>SPAR Central</b> – page title, app title, sign-in, installed-app name, report header, About and release notes', 'Branding settings, manifest, report config', '0.5 day'],
+  ['Asset page clean-up: one Lifecycle timeline, one Repairs tab (merge the two), fix the merged tab label', 'Existing tabs and panels', '1 day'],
+  ['Action bars: three primary buttons + “More actions” menu on asset and ticket pages', 'Existing buttons and permissions', '1 day'],
+  ['Home order: “Waiting for your action” first; admin notices as one slim line; foreign-employee documents table moved to HR', 'Overview blocks as they are', '1 day'],
+  ['Asset summary strip: status, location, custodian, warranty days left, open tickets, cost to date', 'Asset, warranty, repair and ticket records', '1 day'],
+  ['Search: “Show all results” page with a tab per type', 'globalSearch providers', '1 day'],
+  ['Phone: TEST SITE label above the bottom tab bar', 'Mobile layer CSS', '0.25 day']
+];
+document.getElementById('qw').innerHTML = qw.map(r => `<tr><td data-l="Quick win">${r[0]}</td><td data-l="Reuses">${r[1]}</td><td data-l="Effort" style="white-space:nowrap">${r[2]}</td></tr>`).join('');
+
+const T = { e: '<span class="tag t-e">Exists</span>', h: '<span class="tag t-h">Enhance</span>', n: '<span class="tag t-n">Build</span>' };
+const areas = [
+  ['1. Navigation modernisation', 'h', 'Workspace page per module group, Find a screen, breadcrumbs, Ctrl+K.', 'spar-workspace.js template, MODULES list, permission checks.', 'Hash addresses for every screen and record; real links; six menu sections with Pinned and Recent; Administration tiles grouped.', 'All modules, screen names, routes inside the app, location filter.', 'Menu density and the 23-tile Administration page.'],
+  ['2. Dashboard modernisation', 'h', 'Overview, register alerts, approvals inbox, management dashboards, workspace KPIs, registry dashboards.', 'Existing figure builders and the inbox panel.', 'My work home: my counters, critical alerts, pending approvals and tasks, open tickets, expiring licences, assets needing attention.', 'Location filter, Report button, clickable figures, management dashboards.', 'Block order and density; role-based blocks instead of everyone seeing everything.'],
+  ['3. Helpdesk modernisation', 'e', 'ITSM lifecycle bar with times, SLA countdown, first-response and resolution SLA, related asset, repairs, warranty, vendor, contract, KB suggestions, IT / Maintenance divisions.', 'Agent workspace panels as they are.', 'Record layout: sticky header with SLA, Related and asset / vendor in the right rail, actions in a menu; SLA colour column and saved views in work queues.', 'Ticket lifecycle, statuses, SLA rules, divisions.', 'The ten-section single column.'],
+  ['4. Asset management modernisation', 'h', 'Lifecycle events, custody, transfers, warranty, repairs and costs, scale licences and calibrations, invoices, registry details, depreciation screen.', 'All existing records – nothing new is stored.', 'One History timeline merging lifecycle, custody, transfers, repairs, tickets, warranty claims, licences and calibrations; a Costs tab (purchase + repairs + AMC + book value = total cost); warranty and scale status chips in the header.', 'Asset register, lifecycle stages, scale rules, gate passes.', 'Button wall and sideways-scrolling tabs.'],
+  ['5. Digital forms and approvals', 'e', 'Progress bar, “waiting at” stage and person, time against target, approval history, unified inbox, phone approvals, standard form layout.', 'spar-reqvis.js timeline and inbox.', 'Current approver and days waiting as columns in every request list; “waiting for you” chip; approval route preview before Submit on every request type.', 'Workflows, positions, delegations, CAPEX layout.', 'Nothing beyond the list columns.'],
+  ['6. Global search', 'e', 'Ctrl+K window over employees, assets, tickets, requests, transfers, documents, invoices, IT systems, devices, repositories.', 'Search providers per module.', '“Show all results” page with tabs per type and filters; recent searches; open result in new tab once addresses exist.', 'Permission filtering, shortcut.', 'Result grouping and counts.'],
+  ['7. Open in new tab and deep links', 'n', 'Only phone notifications use a #go= link.', 'go() and the existing route object.', 'Hash routing with Back / Forward, real links on menu, tiles, breadcrumbs and record names, return-to-address after sign-in, “Copy link” on records.', 'Server-side access checks – a link never shows more than the person may see.', 'Every in-app navigation call.'],
+  ['8. Reporting standardisation', 'e', 'One report engine: logo, generated date and time, prepared by, KPIs, PDF with running header and Page x of y, Excel with logo, CSV, Report Maker.', 'SparReport and fromTable.', 'Check the older print outputs (ticket job sheet, QR labels, printed forms) and move any that do not yet use the standard header and footer onto it.', 'The engine and its look.', 'Nothing.'],
+  ['9. About System', 'e', 'Version, build, release number, environment, release history, What’s new, statistics, modules, health, support.', 'spar-about.js and /api/about.', 'Show the new product name and subtitle.', 'Everything else.', 'Nothing.']
+];
+document.getElementById('areaList').innerHTML = areas.map(a => `<div class="area"><div><h3>${a[0]} ${T[a[1]]}</h3></div><dl><dt>Exists</dt><dd>${a[2]}</dd><dt>Reuse</dt><dd>${a[3]}</dd><dt>Enhance</dt><dd>${a[4]}</dd><dt>Keep</dt><dd>${a[5]}</dd><dt>Modernise</dt><dd>${a[6]}</dd></dl></div>`).join('');
+
+const scr = [
+  ['Home / Overview', 'Figures, alerts, location filter, Report button', 'My work layout and block order; notices folded', 'h'],
+  ['Module workspace', 'Template, KPIs, tiles, frequently used', 'Addresses, Pinned / Recent, grouped Administration', 'e'],
+  ['Ticket page', 'Lifecycle bar, SLA, Related, KB', 'Record layout with right rail and action menu', 'h'],
+  ['IT / maintenance work queue', 'Filters, divisions, assignment', 'SLA colour column, saved views, row links', 'h'],
+  ['Asset page', 'Tabs, panels, actions, registry panel', 'Summary strip, one History, Costs tab, merged repair tab', 'h'],
+  ['Regulated scales', 'Licence, calibration and repair records', 'Status chips in header; events in the History', 'h'],
+  ['Request page and inbox', 'Progress, history, Approve / Reject', 'Approver and days waiting columns in lists', 'e'],
+  ['Employee 360', 'Employment, accounts, assets, contacts', 'Record layout; open items in the rail', 'h'],
+  ['IT Systems Registry', 'Application page, dashboards, reports', 'Record layout when applied platform-wide', 'e'],
+  ['Global search', 'Ctrl+K providers', 'Show-all page', 'h'],
+  ['Reports and Report Maker', 'Standard engine', 'Older prints onto the standard', 'e'],
+  ['About System', 'All tabs', 'New name', 'e'],
+  ['Phone app', 'Tab bar, cards, drawer', 'My work home; TEST label position', 'h'],
+  ['Every screen', '—', 'Address in the browser, Back / Forward, new tab', 'n']
+];
+document.getElementById('scr').innerHTML = scr.map(r => `<tr><td data-l="Screen"><b>${r[0]}</b></td><td data-l="Keep">${r[1]}</td><td data-l="Improve">${r[2]}</td><td data-l="Status">${T[r[3]]}</td></tr>`).join('');
+
+const prio = [
+  ['Step 1', '≈ 4 days', 'Quick wins', 'The seven quick wins above, including the SPAR Central rename. Visible to everyone within a week, no risk to processes.'],
+  ['Step 2', '≈ 4 days', 'Addresses and new tab', 'Hash routing for every screen and record, Back / Forward, real links, Copy link, sign-in return. The largest functional gap and the base for links in e-mails and notifications.'],
+  ['Step 3', '≈ 4 days', 'My work home and menu sections', 'My work home from the existing blocks; six menu sections with Pinned and Recent; Administration grouped; same home on the phone.'],
+  ['Step 4', '≈ 6 days', 'Record layout', 'Built once, applied to ticket and asset first (History timeline, Costs tab, rail), then request, employee and application pages.'],
+  ['Step 5', '≈ 3 days', 'Search, lists and accessibility', 'Show-all search page, approver columns in request lists, SLA column and saved views in queues, spacing scale, contrast and focus pass, older prints onto the report standard.']
+];
+document.getElementById('prio').innerHTML = prio.map(p => `<div class="ph"><div class="w">${p[0]}<small>${p[1]}</small></div><div><h3>${p[2]}</h3><p style="margin:0">${p[3]}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>

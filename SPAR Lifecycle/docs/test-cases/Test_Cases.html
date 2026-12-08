@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPAR SaveMor and SPAR corporate system – test case scenarios</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+  body { font: 10.5pt "Segoe UI", Arial, sans-serif; color: #1E2421; margin: 0; }
+  .head { display: flex; gap: 18px; align-items: center; border-bottom: 3px solid #EC303F; padding-bottom: 10px; margin-bottom: 12px; }
+  .head img { height: 58px; }
+  h1 { margin: 0; font-size: 20pt; color: #EC303F; } .sub { color: #5A6560; margin-top: 2px; }
+  h2 { font-size: 14pt; margin: 18px 0 6px; break-after: avoid; }
+  .how { background: #F5F6F6; border: 1px solid #DDE2DF; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; }
+  .how ol { margin: 4px 0; padding-left: 18px; } .how li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #EC303F; color: #fff; text-align: left; padding: 5px 6px; font-size: 9.5pt; }
+  td { border: 1px solid #D3D9D6; padding: 5px 6px; vertical-align: top; font-size: 9.5pt; }
+  tr { break-inside: avoid; } thead { display: table-header-group; }
+  td.id { font-family: Consolas, monospace; white-space: nowrap; } td.res { width: 70px; } td.note { width: 120px; }
+  .foot { margin-top: 14px; color: #5A6560; font-size: 9pt; border-top: 1px solid #ccc; padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="head"><img src="../../src/Spar.Helpdesk/wwwroot/brand/savemor-logo.jpg" alt="SPAR SaveMor"><div><h1>Test case scenarios</h1><div class="sub">SaveMor Partner Portal and SPAR corporate system · test site only · <span id="day"></span></div></div></div>
+<div class="how"><b>How to test</b><ol>
+  <li>Use the <b>test site</b> only – never the live site. Sign in as a SPAR IT administrator and open <b>Admin › Test site</b>.</li>
+  <li>Click <b>Load training data</b>. It creates Training Traders (three stores with tills), one user for each role (trn.owner, trn.manager, trn.staff, trn.agent, trn.vendor) and ten tickets. The training password is shown on that page.</li>
+  <li>Run each scenario as the user in the "Who" column. Mark the result on the Test site page (Pass / Fail / Blocked, with a note) or on this paper; Excel exports the results.</li>
+  <li>A failed scenario: write what happened, the ticket number and a screenshot, and give it to SPAR IT.</li></ol></div>
+<div id="out"></div>
+<div class="foot">Confidential – for SPAR Sri Lanka testing. Training data only; never enter real customer, card or personal data on the test site (Personal Data Protection Act No. 9 of 2022).</div>
+<script src="../../src/Spar.Helpdesk/wwwroot/js/testcases.js"></script>
+<script>
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('day').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const T = window.SPAR_TESTCASES;
+  document.getElementById('out').innerHTML = [['savemor', 'SaveMor Partner Portal'], ['corporate', 'SPAR corporate system']].map(([k, title]) =>
+    `<h2>${esc(title)} – ${T[k].length} scenarios</h2><table><thead><tr><th>ID</th><th>Area</th><th>Who</th><th>Steps</th><th>Expected result</th><th>Result</th><th>Notes</th></tr></thead><tbody>` +
+    T[k].map(c => `<tr><td class="id">${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td class="res">☐ Pass<br>☐ Fail</td><td class="note"></td></tr>`).join('') + '</tbody></table>').join('');
+</script>
+</body>
+</html>

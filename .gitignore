@@ -1,0 +1,22 @@
+# build output
+bin/
+obj/
+.vs/
+*.user
+# runtime data, keys and secrets: never in the repository
+**/App_Data/
+**/appsettings.Production.json
+**/appsettings.*.local.json
+*.bak
+*.pfx
+tools/dev-test-accounts.txt
+**/tools/dev-test-accounts.txt
+# real company data and built packages
+**/imports/
+**/publish/
+**/checkpoints/
+# other projects in this folder are not part of this repository
+/Finora/
+/FlexiPOS/
+/NMS/
+/Pulse/
