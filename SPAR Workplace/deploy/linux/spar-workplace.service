@@ -1,0 +1,28 @@
+# SPAR Workplace – systemd service for Linux servers without Docker (installed by deploy/linux/install.sh).
+# Settings: /etc/spar-workplace/spar-workplace.env (connection string, port, site mode).
+[Unit]
+Description=SPAR Workplace – People, Assets, Services, Operations
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=spar-workplace
+Group=spar-workplace
+WorkingDirectory=/opt/spar-workplace
+ExecStart=/usr/bin/dotnet /opt/spar-workplace/Spar.Workplace.dll
+EnvironmentFile=/etc/spar-workplace/spar-workplace.env
+Environment=DOTNET_ENVIRONMENT=Production TZ=Asia/Colombo
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+TimeoutStopSec=30
+# hardening: the service only writes its own data folders
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/spar-workplace/App_Data /var/backups/spar-workplace
+
+[Install]
+WantedBy=multi-user.target

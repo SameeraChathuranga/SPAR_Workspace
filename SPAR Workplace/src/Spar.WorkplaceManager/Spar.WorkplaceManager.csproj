@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SPAR Workplace Server Manager for the PostgreSQL edition (SPAR-Workplace-Manager.exe).
+       The SQL Server edition that still runs live keeps its own manager in ..\Spar.Manager (SPAR-Manager.exe). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SPAR-Workplace-Manager</AssemblyName>
+    <RootNamespace>Spar.WorkplaceManager</RootNamespace>
+    <ApplicationIcon>spar.ico</ApplicationIcon>
+    <ApplicationManifest Condition="'$(NoElevation)' != 'true'">app.manifest</ApplicationManifest>
+    <Product>SPAR Workplace Server Manager</Product>
+    <Description>Install, update, run and back up SPAR Workplace (PostgreSQL) on Windows Server</Description>
+    <Version>3.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="spar.ico" />
+    <EmbeddedResource Include="spar-logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="9.0.9" />
+  </ItemGroup>
+
+</Project>

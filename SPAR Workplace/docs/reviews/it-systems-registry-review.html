@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Systems Registry – design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: planning office – a ruled, decided design brief for IT, management and auditors
+   IDEA: the platform map an architect pins on the wall: what already stands, what gets an extension, what is built new
+   PICTURE: a component map of the registry, every block coloured by reuse / extend / modify / new
+   COLOUR and TYPE: stone ground, black ink, brick accent for "new", white panels; Schibsted Grotesk
+   LAYOUT: verdict and map first, then table-led sections with the decision in the margin */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151413,#ece8e2);--mut:light-dark(#5b5650,#a8a198);--card:light-dark(#fff,#211e1b);--line:light-dark(#cfc9c1,#3a3530);--brick:#c8371e;--reuse:light-dark(#2f6b4f,#6fbf98);--ext:light-dark(#1f5f8b,#7fb6df);--mod:light-dark(#8a6a12,#e0bd5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;text-wrap:balance}h3{font-size:17px;margin:18px 0 6px}
+.lede{font-size:17px;max-width:68ch;margin:0 0 8px}.mut{color:var(--mut)}.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.keys{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0 0}.key b{display:block;font-size:30px;line-height:1}.key span{font-size:14px;color:var(--mut)}
+.map{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:4px}
+.map h4{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:600}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.lane>b{font-size:14px;padding-top:4px}.blocks{display:flex;flex-wrap:wrap;gap:6px}
+.blk{font-size:13px;padding:5px 9px;border-radius:3px;border:1.5px solid currentColor;line-height:1.25;background:transparent}
+.r{color:var(--reuse)}.e{color:var(--ext)}.m{color:var(--mod)}.n{color:var(--brick);background:color-mix(in srgb,var(--brick) 10%,transparent)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px}.leg i{display:inline-block;width:12px;height:12px;border:1.5px solid currentColor;margin-right:5px;vertical-align:-1px}
+.scroll{display:flex;gap:16px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--card);font-size:14px;white-space:nowrap}.scroll a{color:var(--ink);text-decoration:none;flex:none}.scroll a:hover{color:var(--brick)}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:5}}html{scroll-padding-top:72px}
+section{border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px}@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+.note{border-left:3px solid var(--brick);padding:4px 0 4px 12px;font-size:14px;align-self:start}.note b{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;margin:10px 0 4px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td code,li code{font-size:13px;background:color-mix(in srgb,var(--ink) 7%,transparent);padding:1px 4px;border-radius:3px}
+.tag{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;border:1.5px solid currentColor;white-space:nowrap}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:4px}.card h3{margin-top:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;font-size:14px}.flow span{background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:3px}.flow em{color:var(--mut);font-style:normal}
+.warn{background:color-mix(in srgb,var(--brick) 9%,var(--card));border:1px solid var(--brick);padding:12px 14px;border-radius:4px;margin:10px 0}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.lane{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap top">
+  <div>
+    <p class="mut small" style="margin:0 0 8px">SPAR Workplace · Administration · design review, 6 December 2026</p>
+    <h1>Most of the IT Systems Registry already exists – four pieces are genuinely new</h1>
+    <p class="lede">SPAR Workplace already keeps the devices (asset register, 50 asset types including servers, firewalls, NAS, NVR, door access and scales), their IP addresses and hostnames, VLANs, power, network diagrams, licences, contracts, vendors and their contacts, a knowledge base and a controlled document library. The registry should join these up per location and per application, not copy them.</p>
+    <p class="lede"><b>Genuinely new:</b> a source-code registry, a secure credential vault (encrypted on the server, every view logged), the registry hub with one search across everything, and ownership hand-over when people leave. The vault must not go live on plain HTTP – see the decision list.</p>
+    <div class="keys"><div class="key r"><b>17</b><span>reused as they are</span></div><div class="key e"><b>8</b><span>extended</span></div><div class="key m"><b>4</b><span>modified</span></div><div class="key n" style="background:none"><b>4</b><span>genuinely new</span></div></div>
+  </div>
+  <div class="map" role="img" aria-label="Component map of the IT Systems Registry">
+    <h4>Registry component map</h4>
+    <div class="lane"><b>Hub</b><div class="blocks"><span class="blk n">Registry hub &amp; dashboards</span><span class="blk e">Global search (Ctrl+K)</span><span class="blk m">Administration menu</span><span class="blk r">Report Maker</span></div></div>
+    <div class="lane"><b>Applications</b><div class="blocks"><span class="blk e">Applications list → application profile</span><span class="blk r">Service catalogue</span><span class="blk e">Software licences</span><span class="blk n">Source-code registry</span></div></div>
+    <div class="lane"><b>Infrastructure</b><div class="blocks"><span class="blk e">Asset register (devices)</span><span class="blk r">IP addresses &amp; hostnames</span><span class="blk r">VLANs</span><span class="blk r">UPS &amp; power</span><span class="blk e">Asset relationships</span><span class="blk r">ELV diagram designer</span></div></div>
+    <div class="lane"><b>Credentials</b><div class="blocks"><span class="blk n">Credential vault (server)</span><span class="blk r">Data Protection keys (DPAPI)</span><span class="blk r">Audit trail</span><span class="blk r">Password confirmation</span></div></div>
+    <div class="lane"><b>Knowledge</b><div class="blocks"><span class="blk e">Knowledge base</span><span class="blk e">Document library</span><span class="blk r">Attachments (validated files)</span></div></div>
+    <div class="lane"><b>People &amp; places</b><div class="blocks"><span class="blk r">Locations</span><span class="blk r">Departments</span><span class="blk r">Employees as owners</span><span class="blk r">Supplier Master &amp; contacts</span><span class="blk r">Contracts / AMC</span><span class="blk m">Separation clearance</span><span class="blk n">Ownership hand-over</span></div></div>
+    <div class="lane"><b>Control</b><div class="blocks"><span class="blk r">Permissions &amp; groups</span><span class="blk m">Location scope (ScopeFilter)</span><span class="blk r">Workflows</span><span class="blk r">Notifications &amp; reminders</span><span class="blk m">About System modules</span></div></div>
+    <div class="leg"><span class="r"><i></i>Reuse</span><span class="e"><i></i>Extend</span><span class="m"><i></i>Modify</span><span class="n" style="background:none"><i style="background:color-mix(in srgb,var(--brick) 10%,transparent)"></i>New</span></div>
+  </div>
+</div></div>
+
+<nav class="scroll" aria-label="Sections"><a href="#reuse">1 Reuse</a><a href="#extend">2 Extend</a><a href="#modify">3 Modify</a><a href="#new">4 New</a><a href="#nav">Navigation</a><a href="#data">Data design</a><a href="#screens">Screens</a><a href="#vault">Credential security</a><a href="#perms">Permissions</a><a href="#search">Search</a><a href="#reports">Reports &amp; dashboards</a><a href="#plan">Plan</a><a href="#decide">Decisions</a></nav>
+
+<section id="reuse" class="band"><div class="wrap sec"><div>
+  <h2>1. Reused as they are</h2><p class="mut">Found in the current platform during this review. The registry reads and links these records; it does not copy them.</p>
+  <table class="stack"><thead><tr><th>Registry need</th><th>Existing component</th><th>What it already holds</th></tr></thead><tbody>
+    <tr><td>Locations (head office, stores, DC)</td><td>Master data › Locations, location types, regions</td><td>19 locations incl. Head Office and Distribution Centre Kelaniya; every record already carries <code>locationId</code>. Battaramulla is added here as a location, not in the registry.</td></tr>
+    <tr><td>Departments, employees, owners</td><td>People, Departments, Users</td><td>Owners become links to employees / users, so a resignation is visible at once.</td></tr>
+    <tr><td>Vendors and support contacts</td><td>Supplier Master, supplier contacts</td><td>Name, phone, e-mail, address, on-site support, warranty provider, turnaround.</td></tr>
+    <tr><td>Contracts and support cover</td><td>Contracts / AMC, warranty fields on assets</td><td>Contract dates, AMC visits, warranty end – the basis of “unsupported systems”.</td></tr>
+    <tr><td>IP address, hostname, MAC</td><td>ELV Systems › IP register</td><td><code>ip, hostname, mac, role, vlanRef, assetId, switchPort</code> per location.</td></tr>
+    <tr><td>Networks</td><td>ELV Systems › VLANs</td><td>Subnet, gateway, DHCP range, purpose per location.</td></tr>
+    <tr><td>Power</td><td>ELV Systems › UPS &amp; power</td><td>UPS units, loads per IP, battery dates, management IP.</td></tr>
+    <tr><td>Network / architecture diagrams</td><td>ELV diagram designer</td><td>Drawn per location; linked from devices and applications.</td></tr>
+    <tr><td>Service catalogue</td><td>Service Management › Service catalogue</td><td>Business services, fulfilment groups, expectations.</td></tr>
+    <tr><td>Attachments</td><td>File storage with content checks</td><td>ReadMe, PDFs and diagrams attach to any record; size and type checked on the server.</td></tr>
+    <tr><td>Workflows and approvals</td><td>Administration › Workflows</td><td>Approval of new privileged credentials or registry changes, if wanted.</td></tr>
+    <tr><td>Notifications and reminders</td><td>Notification service (in-app, e-mail, SMS, WhatsApp)</td><td>Expiry reminders for passwords, licences and contracts.</td></tr>
+    <tr><td>Reports and exports</td><td>Report framework, Report Maker, PDF / Excel / CSV</td><td>Registry reports use the same engine.</td></tr>
+    <tr><td>Permissions</td><td>Permissions, permission groups, per-user grants</td><td>New registry permissions slot into the same review notice.</td></tr>
+    <tr><td>Audit and history</td><td>Audit trail, server change history</td><td>Every registry change is recorded with who and when.</td></tr>
+    <tr><td>Secret encryption</td><td>ASP.NET Data Protection, keys protected by Windows DPAPI</td><td>Already used for notification passwords and API keys – kept in their own table, never sent to browsers.</td></tr>
+    <tr><td>Re-confirming identity</td><td>“Confirm with your password” dialog</td><td>Used today for foreign-employee registration; reused before a password is shown.</td></tr>
+  </tbody></table>
+</div><aside class="note"><b>Why so much reuse</b>The asset register already has asset types for every device in the brief – servers, firewalls, switches, access points, door access controllers, CCTV, NVR/DVR, NAS, scales, POS, printers and UPS. A separate “infrastructure table” would split one device into two records.</aside></div></section>
+
+<section id="extend" class="band"><div class="wrap sec"><div>
+  <h2>2. Extended</h2><p class="mut">Existing records gain fields and links; their current screens keep working.</p>
+  <table class="stack"><thead><tr><th>Component</th><th>Extension</th></tr></thead><tbody>
+    <tr><td><b>Applications</b> (Access › configuration list, 11 today: POS, Back Office …)</td><td>Becomes the application profile: category, description, business / technical / support owner (employees), status (Live, Pilot, Retiring, Retired), environments, Production / Test / Admin / API URLs, hosting (links to server assets), databases, vendor and contacts, licences, service-catalogue entry, documents. Access requests keep using the same records.</td></tr>
+    <tr><td><b>Asset register</b></td><td>For infrastructure types: operating system / firmware and version, management URL, support vendor and contact, end-of-support date, criticality already exists. IP and hostname are taken from the IP register (no second copy).</td></tr>
+    <tr><td><b>Asset relationships</b></td><td>New relation types: hosts, runs on, uses database, backs up, managed by, protects. Gives “related systems” on every page.</td></tr>
+    <tr><td><b>Software licences</b></td><td>Link to the application they license; feed “licences expiring”.</td></tr>
+    <tr><td><b>Knowledge base</b></td><td>Already links to applications and asset types; add links to devices and locations, and article kinds: run book, troubleshooting, recovery procedure.</td></tr>
+    <tr><td><b>Document library</b></td><td>New categories: SOP, ReadMe, technical guide, vendor documentation, network diagram, architecture diagram, deployment guide; links to applications, repositories and devices. Versions, review dates and acknowledgement come for free.</td></tr>
+    <tr><td><b>Global search</b></td><td>Adds registry results: applications, repositories, devices (name, IP, hostname, location), documents and credential names – never secrets.</td></tr>
+    <tr><td><b>Report Maker and dashboards</b></td><td>New sources: applications, infrastructure, credentials (metadata only).</td></tr>
+  </tbody></table>
+</div><aside class="note"><b>One record, many views</b>A firewall at a store stays one asset. The registry shows it under the location tree, under the applications it protects and in search – all reading the same record.</aside></div></section>
+
+<section id="modify" class="band"><div class="wrap sec"><div>
+  <h2>3. Modified</h2>
+  <table class="stack"><thead><tr><th>Component</th><th>Change</th></tr></thead><tbody>
+    <tr><td>Administration menu</td><td>New entry <b>IT Systems Registry</b> beside Users, Permission Groups, Workflows, Notification Channels and About System.</td></tr>
+    <tr><td>Location scope (server ScopeFilter)</td><td>Registry records follow the reader’s locations, like assets; credential metadata additionally needs a registry permission.</td></tr>
+    <tr><td>Separation clearance</td><td>When an employee leaves, clearance lists the applications, devices, repositories and credentials they own; each must be handed to a new owner before clearance closes.</td></tr>
+    <tr><td>About System</td><td>Modules and statistics include the registry (systems, credentials due, systems without owners).</td></tr>
+  </tbody></table>
+</div><aside class="note"><b>Knowledge stays at SPAR</b>The clearance change is what makes the registry survive resignations: ownership cannot silently leave with the person.</aside></div></section>
+
+<section id="new" class="band"><div class="wrap sec"><div>
+  <h2>4. Genuinely new</h2>
+  <div class="cards">
+    <div class="card"><h3>Source-code registry</h3>Projects, repository URL and type (GitHub, GitLab, Azure DevOps, other), branch structure, build, deployment and release procedure, dependencies, technology stack, owners, linked application and documents (ReadMe, architecture, deployment guide, SOP). Nothing similar exists today.</div>
+    <div class="card"><h3>Credential vault</h3>Credential cards (login URL, user name, owner, department, location, linked application or device, last change, expiry) with the password encrypted on the server in its own table, revealed or copied only through a logged, permission-checked request with a reason. Change history, ownership, expiry reminders.</div>
+    <div class="card"><h3>Registry hub</h3>Overview dashboard, location tree (location → firewall → switch → door access → scales → CCTV), application map, one search across everything, registry reports.</div>
+    <div class="card"><h3>Ownership hand-over</h3>A small task list per leaver or role change: every owned system, repository and credential gets a new owner; credentials the leaver could see are flagged for a password change.</div>
+  </div>
+</div><aside class="note"><b>Smallest new footprint</b>Two new record collections (repositories, credential cards) and two server tables (encrypted secrets, access log). Everything else is fields and links on what exists.</aside></div></section>
+
+<section id="nav" class="band"><div class="wrap sec"><div>
+  <h2>Navigation</h2>
+  <div class="flow"><span>Administration</span><em>›</em><span><b>IT Systems Registry</b></span></div>
+  <table class="stack"><thead><tr><th>Tab</th><th>Shows</th><th>Built on</th></tr></thead><tbody>
+    <tr><td>Overview</td><td>KPI cards and the eight dashboards below</td><td>New hub</td></tr>
+    <tr><td>Applications</td><td>Application cards by category; profile page with URLs, owners, hosting, repository, licences, docs, contacts, credentials</td><td>Applications (extended)</td></tr>
+    <tr><td>Infrastructure</td><td>Devices by type and location with IP, hostname, vendor, support status</td><td>Asset register + IP register</td></tr>
+    <tr><td>By location</td><td>Tree: region → location → device groups (network, security, store systems, power)</td><td>Locations + assets + relationships</td></tr>
+    <tr><td>Source code</td><td>Repositories with procedures and documents</td><td>New</td></tr>
+    <tr><td>Credentials</td><td>Credential cards, masked; reveal / copy with reason; expiring; access log</td><td>New vault</td></tr>
+    <tr><td>Knowledge</td><td>SOPs, run books, recovery procedures, diagrams for registry items</td><td>Knowledge base + document library</td></tr>
+    <tr><td>Reports</td><td>Registry reports, PDF / Excel / CSV</td><td>Report framework</td></tr>
+  </tbody></table>
+  <p class="small mut">Entry points elsewhere: a “Registry” block on every asset page and application profile, registry results in global search, and the hand-over list in separation clearance.</p>
+</div><aside class="note"><b>Who sees the menu</b>Anyone with a registry permission. Store managers can see their own store’s devices read-only if granted; credentials stay with IT.</aside></div></section>
+
+<section id="data" class="band"><div class="wrap"><div class="sec"><div>
+  <h2>Data design</h2><p class="mut">Records live in the existing record store (synced, scoped, audited) – except secrets, which never leave the server.</p>
+  <table class="stack"><thead><tr><th>Collection / table</th><th>Status</th><th>Key fields</th></tr></thead><tbody>
+    <tr><td><code>applications</code></td><td><span class="tag e">extend</span></td><td>+ <code>category, status, environments[], urls{prod,test,admin,api}, businessOwnerId, technicalOwnerId, supportOwnerId, supplierId, contactIds[], hostAssetIds[], databases[], licenceIds[], serviceId, repoIds[], docIds[], locationIds[], lastReviewed</code></td></tr>
+    <tr><td><code>items</code> (assets)</td><td><span class="tag e">extend</span></td><td>+ <code>osVersion, firmware, mgmtUrl, supportSupplierId, supportContactId, endOfSupport, registry:true</code>; IP / hostname via <code>ipAddresses.assetId</code></td></tr>
+    <tr><td><code>assetRelationships</code></td><td><span class="tag e">extend</span></td><td>new relation types; <code>targetKind</code> = asset | application | repository</td></tr>
+    <tr><td><code>knowledgeArticles</code>, <code>libraryDocs</code></td><td><span class="tag e">extend</span></td><td>+ <code>links[{kind,id}]</code>, new categories / kinds</td></tr>
+    <tr><td><code>codeRepositories</code></td><td><span class="tag n">new</span></td><td><code>id, name, applicationId, repoUrl, repoType, defaultBranch, branchModel, build, deploy, release, dependencies, stack[], ownerIds[], docIds[], status, lastReviewed</code></td></tr>
+    <tr><td><code>itCredentials</code> (metadata only)</td><td><span class="tag n">new</span></td><td><code>id, name, loginUrl, username, kind (admin, service, vendor portal, device, API key), ownerId, departmentId, locationId, applicationId, assetId, supplierId, revealRoleIds[], revealUserIds[], lastChanged, expiryDays, expiresOn, status</code> – no password field</td></tr>
+    <tr><td><code>dbo.VaultSecrets</code> (SQL)</td><td><span class="tag n">new</span></td><td><code>CredentialId PK, Cipher varbinary, KeyPurpose, Version, SetAt, SetBy</code> – Data Protection ciphertext; old versions kept for history, never returned in bulk</td></tr>
+    <tr><td><code>dbo.VaultAccess</code> (SQL)</td><td><span class="tag n">new</span></td><td><code>Id, CredentialId, UserId, At, Ip, UserAgent, Action (VIEW, COPY, CHANGE, CREATE, DENIED), Reason</code> – insert-only, no update or delete endpoint</td></tr>
+  </tbody></table>
+</div><aside class="note"><b>Why secrets sit outside the record store</b>Records are copied to each user’s browser for offline work and included in JSON backups. A password must never travel that way: it is fetched one at a time, only on request, and logged.</aside></div></div></section>
+
+<section id="screens" class="band"><div class="wrap sec"><div>
+  <h2>Screens</h2>
+  <div class="cards">
+    <div class="card"><h3>Overview</h3>KPI cards: applications, devices, locations covered, credentials due in 30 days, systems without owner, without documentation, unsupported. Dashboards below; every figure opens its list.</div>
+    <div class="card"><h3>Application profile</h3>Header with status and environment badges; URLs as buttons; owners with “left SPAR” warning; hosting chain (server → database); repository; licences with expiry; documents and KB; vendor contacts; credentials (masked, if permitted); related tickets from the helpdesk.</div>
+    <div class="card"><h3>Device page</h3>The asset page gains a Registry block: IP, hostname, VLAN, management URL, firmware, support vendor and contract, end of support, related systems, diagrams, credentials.</div>
+    <div class="card"><h3>Location view</h3>Battaramulla Store → Firewall → Switch → Door access controller → Scale system → CCTV, each with status, IP and vendor; print as a site sheet for an engineer visit.</div>
+    <div class="card"><h3>Repository page</h3>Procedures as numbered steps, dependencies and stack as tags, documents, linked application and servers.</div>
+    <div class="card"><h3>Credential card</h3>Masked password, “View” and “Copy” buttons; a dialog asks for the reason and your own password; shown for 30 seconds then hidden; copy clears from the clipboard where the browser allows; change history and access log tabs.</div>
+  </div>
+</div><aside class="note"><b>Print and export</b>Every screen uses the existing PDF / Excel export – except passwords, which no export ever contains.</aside></div></section>
+
+<section id="vault" class="band"><div class="wrap sec"><div>
+  <h2>Credential security</h2>
+  <div class="warn"><b>Blocking requirement:</b> the system is opened over plain HTTP on the LAN today. A revealed password would cross the network unencrypted. The vault must only be switched on after the site runs on HTTPS (a certificate on the server). Until then it can hold metadata only.</div>
+  <ol>
+    <li><b>Encryption at rest:</b> each password encrypted with ASP.NET Data Protection (AES-256, keys protected by Windows DPAPI), a dedicated purpose string for the vault; ciphertext only in <code>dbo.VaultSecrets</code>.</li>
+    <li><b>Never synced, never exported:</b> no password in records, browser storage, JSON backups, reports or audit details.</li>
+    <li><b>Reveal or copy</b> through one server endpoint that checks: signed in, registry permission, allowed for this credential (owner, listed roles / users or vault administrator), location scope, a reason of at least 10 characters, and the user’s own password re-entered within the last 5 minutes. Rate-limited.</li>
+    <li><b>Every access logged</b> in <code>dbo.VaultAccess</code> with user, date, time, IP address, browser and reason – also failed and refused attempts – and mirrored to the audit trail without the secret.</li>
+    <li><b>Owner informed:</b> the credential owner gets a notification when someone else views it; a weekly digest to the vault administrator.</li>
+    <li><b>Change and history:</b> a new password keeps the old ciphertext as history (not viewable by default); last-change and expiry dates drive reminders through the notification service.</li>
+    <li><b>Leavers:</b> hand-over flags every credential the leaver owned or viewed in the last 90 days for a change.</li>
+    <li><b>Key backup:</b> DPAPI keys are tied to the server; the key folder must be exported with a certificate and kept with the backups, or a restore on another server cannot decrypt the vault. SPAR-Manager gets a key export step.</li>
+  </ol>
+</div><aside class="note"><b>What this protects against</b>A copied database or backup file shows ciphertext only; a browser left open shows masked values; every human view leaves a trace an auditor can read.</aside></div></section>
+
+<section id="perms" class="band"><div class="wrap sec"><div>
+  <h2>Permissions</h2>
+  <table class="stack"><thead><tr><th>Permission</th><th>Allows</th><th>Suggested for</th></tr></thead><tbody>
+    <tr><td><code>REGISTRY_VIEW</code></td><td>See applications, devices, repositories, knowledge for own locations</td><td>IT staff, Head of Operations, auditors</td></tr>
+    <tr><td><code>REGISTRY_MANAGE</code></td><td>Create and change registry records and links</td><td>IT Admin, Systems Administrator</td></tr>
+    <tr><td><code>REPO_MANAGE</code></td><td>Maintain the source-code registry</td><td>Head of IT, developers</td></tr>
+    <tr><td><code>VAULT_VIEW_LIST</code></td><td>See credential cards (no passwords)</td><td>IT staff, auditors</td></tr>
+    <tr><td><code>VAULT_REVEAL</code></td><td>View / copy passwords of credentials they are allowed on</td><td>Named IT staff only</td></tr>
+    <tr><td><code>VAULT_MANAGE</code></td><td>Create credentials, set passwords, set who may reveal</td><td>Head of IT</td></tr>
+    <tr><td><code>VAULT_AUDIT</code></td><td>Read the access log and reports</td><td>Internal audit, Head of IT</td></tr>
+  </tbody></table>
+  <p class="small mut">All granted through the existing permission groups; the new-permission notice tells administrators when they arrive. Data administrators do not get reveal rights automatically.</p>
+</div><aside class="note"><b>Least privilege</b>Seeing that a credential exists and who owns it is widely useful; seeing the password is rare, named and logged.</aside></div></section>
+
+<section id="search" class="band"><div class="wrap sec"><div>
+  <h2>Search behaviour</h2>
+  <p>One box (the existing Ctrl+K search). Words are matched against name, location, type, IP, hostname, vendor, URL, repository and tags; results are grouped and filtered by the reader’s permissions and locations.</p>
+  <table class="stack"><thead><tr><th>Typed</th><th>Shown</th></tr></thead><tbody>
+    <tr><td>“FortiGate Battaramulla”</td><td>The firewall at Battaramulla: IP and hostname, VLANs, vendor and support contract, support contacts, diagrams and run books, related systems (switch, door access, CCTV), credential cards for it (passwords only through View).</td></tr>
+    <tr><td>“myPOS”</td><td>Application profile: Production / Test / Admin / API URLs, repository, technical and support owners, servers and database, licences, documents and KB, vendor contacts, open tickets.</td></tr>
+    <tr><td>“10.20.5.1”</td><td>The device holding that IP, its location and VLAN.</td></tr>
+    <tr><td>“Synology recovery”</td><td>Recovery procedures and run books linked to the NAS devices.</td></tr>
+  </tbody></table>
+</div><aside class="note"><b>No secrets in search</b>Search never returns a password, and credential names show only to readers with VAULT_VIEW_LIST.</aside></div></section>
+
+<section id="reports" class="band"><div class="wrap sec"><div>
+  <h2>Reports and dashboards</h2>
+  <h3>Dashboards (Overview tab)</h3>
+  <ul><li>Systems by location</li><li>Systems by type</li><li>Credentials expiring (30 / 60 / 90 days, overdue)</li><li>Licences expiring</li><li>Systems without documentation</li><li>Systems without owners – including owners who have left</li><li>Unsupported systems (end of support passed, no contract, vendor missing)</li><li>Vendor coverage (systems per vendor, contacts and contract status)</li></ul>
+  <h3>Reports</h3>
+  <ul><li>Application register · Infrastructure register by location (site sheet) · Source-code register</li><li>Credential register (metadata) · Credential access log · Credentials due for change</li><li>Ownership report (by person, flags leavers) · Documentation coverage · Support and contract coverage</li></ul>
+</div><aside class="note"><b>Same engine</b>All on the existing report framework with PDF, Excel and CSV and the Report Maker sources.</aside></div></section>
+
+<section id="plan" class="band"><div class="wrap sec"><div>
+  <h2>Implementation plan</h2>
+  <table class="stack"><thead><tr><th>Phase</th><th>Delivers</th><th>Size</th></tr></thead><tbody>
+    <tr><td><b>1. Registry foundation</b></td><td>Administration menu entry and hub; application profile (extended Applications); infrastructure fields on assets and IP-register links; new relationship types; location tree; registry search; permissions</td><td>≈ 4 days</td></tr>
+    <tr><td><b>2. Source code and knowledge</b></td><td>Source-code registry; document-library categories and links; KB links to devices and locations; documentation coverage</td><td>≈ 3 days</td></tr>
+    <tr><td><b>3. Credential vault</b></td><td>Credential cards; encrypted secrets table; reveal / copy / change endpoints with reason, re-authentication, rate limit; access log; owner notifications; expiry reminders; key export in SPAR-Manager. Switched on only on HTTPS.</td><td>≈ 5 days</td></tr>
+    <tr><td><b>4. Dashboards, reports and hand-over</b></td><td>Eight dashboards; registry reports; Report Maker sources; leaver hand-over in separation clearance; About System figures; Help Centre guides; test cases in the test pack</td><td>≈ 3 days</td></tr>
+  </tbody></table>
+  <p class="small mut">Each phase is tested on the test site and shipped as an update package, with a release-notes entry and version number.</p>
+</div><aside class="note"><b>Order matters</b>Phase 1 gives the records the vault links to; the vault waits for HTTPS.</aside></div></section>
+
+<section id="decide" class="band"><div class="wrap sec"><div>
+  <h2>Decisions needed from SPAR</h2>
+  <ol>
+    <li><b>HTTPS:</b> install a certificate for the live and test sites before the vault is switched on (required).</li>
+    <li><b>Who may reveal passwords:</b> named people per credential, or the IT Admin role in general? Should vendor-portal and firewall admin credentials need a second approver?</li>
+    <li><b>Reason and re-authentication:</b> confirm both are mandatory for every view and copy.</li>
+    <li><b>Key backup:</b> agree where the exported key file and its certificate are kept (separately from database backups).</li>
+    <li><b>Starting content:</b> the list of systems to register first (SPAR Workplace, myPOS, BizCare, OpManager, Synology, Microsoft 365, Aruba Central, Planet Cloud, FortiGate Manager …) with their owners and URLs – supplied by IT, not invented.</li>
+    <li><b>Store visibility:</b> may store managers see their own store’s device list (read-only)?</li>
+  </ol>
+</div><aside class="note"><b>Next step</b>Confirm the decisions; phase 1 can start without them except store visibility.</aside></div></section>
+
+<footer class="band"><div class="wrap">Review of the SPAR Workplace platform as installed on the test site, version 3.5.1. Counts in the component map are the items listed in sections 1–4.</div></footer>
+</body>
+</html>

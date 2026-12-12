@@ -1,0 +1,49 @@
+# SPAR Workplace with PostgreSQL 17 – the reference deployment (Linux server or any Docker host).
+#   cp .env.example .env      # then set the passwords in .env
+#   docker compose up -d --build
+# The website listens on http://<server>:8080 (put a reverse proxy with HTTPS in front, e.g. Caddy, nginx or Traefik).
+# First start: open the site and enter the setup key shown by:  docker compose logs workplace | grep -i "setup key"
+name: spar-workplace
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: SPARWorkplaceDB
+      POSTGRES_USER: spar_workplace
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+      TZ: Asia/Colombo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spar_workplace -d SPARWorkplaceDB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # not published to the host: only the application talks to the database
+
+  workplace:
+    build: ../src/Spar.Workplace
+    image: spar-workplace:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Workplace: "Host=db;Port=5432;Database=SPARWorkplaceDB;Username=spar_workplace;Password=${DB_PASSWORD};Maximum Pool Size=50"
+      Site__Mode: ${SITE_MODE:-Live}
+      Backups__DumpFolder: /backups
+      Backups__DumpKeepDays: ${DUMP_KEEP_DAYS:-30}
+      Api__TrustedProxies__0: ${TRUSTED_PROXY:-127.0.0.1}
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    volumes:
+      - appdata:/app/App_Data      # encryption key ring, setup key, Web Push keys – back this up with the database
+      - backups:/backups           # daily pg_dump files
+
+volumes:
+  pgdata:
+  appdata:
+  backups:

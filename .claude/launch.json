@@ -2,29 +2,51 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "spar",
-      "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "SPAR Lifecycle/src/Spar.Lifecycle", "--urls", "http://localhost:5080", "--ConnectionStrings:Spar=Server=.\\SQLEXPRESS;Database=SPAR_Lifecycle_Dev;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=True", "--Switch:Secret=dev-switch-secret-0123456789abcdef0123456789", "--Switch:HelpdeskUrl=http://localhost:5090"],
-      "port": 5080
-    },
-    {
-      "name": "spar-5082",
-      "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "SPAR Lifecycle/src/Spar.Lifecycle", "--urls", "http://localhost:5082", "--ConnectionStrings:Spar=Server=.\\SQLEXPRESS;Database=SPAR_Lifecycle_Dev;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=True", "--Switch:Secret=dev-switch-secret-0123456789abcdef0123456789", "--Switch:HelpdeskUrl=http://localhost:5090"],
-      "port": 5082,
-      "autoPort": false
-    },
-    {
       "name": "helpdesk",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "SaveMor Helpdesk/src/Spar.Helpdesk", "--urls", "http://localhost:5090", "--ConnectionStrings:Helpdesk=Server=.\\SQLEXPRESS;Database=SPAR_Lifecycle_Dev;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=True", "--Site:Mode=Test", "--Switch:Secret=dev-switch-secret-0123456789abcdef0123456789", "--Switch:CorporateUrl=http://localhost:5080"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "SaveMor Helpdesk/src/Spar.Helpdesk",
+        "--urls",
+        "http://localhost:5090",
+        "--ConnectionStrings:Helpdesk=Server=.\\SQLEXPRESS;Database=SPAR_Lifecycle_Dev;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=True",
+        "--Site:Mode=Test",
+        "--Switch:Secret=dev-switch-secret-0123456789abcdef0123456789",
+        "--Switch:CorporateUrl=http://localhost:5080"
+      ],
       "port": 5090
     },
     {
       "name": "cmx-viewer",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "../Cemex/src/Cmx.Viewer", "--no-build", "--urls", "http://localhost:5101"],
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "../Cemex/src/Cmx.Viewer",
+        "--no-build",
+        "--urls",
+        "http://localhost:5101"
+      ],
       "port": 5101
+    },
+    {
+      "name": "workplace",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": [
+        "run",
+        "--project",
+        "SPAR Workplace/src/Spar.Workplace",
+        "--launch-profile",
+        "http",
+        "--urls",
+        "http://localhost:5084",
+        "--Site:Mode=Test",
+        "--Switch:Secret=dev-switch-secret-0123456789abcdef0123456789",
+        "--Switch:HelpdeskUrl=http://localhost:5090"
+      ],
+      "port": 5084,
+      "autoPort": false
     }
   ]
 }

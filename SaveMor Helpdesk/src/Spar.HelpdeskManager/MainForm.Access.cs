@@ -14,7 +14,7 @@ namespace SaveMor.HelpdeskManager;
 
 /// <summary>
 /// Network access: how phones and PCs reach all four sites (corporate and IR helpdesk, live and test), from the office network and
-/// from outside. Same file in both managers (only the namespace differs): SPAR Lifecycle\src\Spar.Manager\MainForm.Access.cs.
+/// from outside. Same file in both managers (only the namespace differs): SPAR Workplace\src\Spar.WorkplaceManager\MainForm.Access.cs (the corporate manager; SPAR Workplace\src\Spar.Manager is the old SQL Server one).
 /// Outside access goes through Cloudflare Tunnel: no router port is opened and it gives the https address phones need to install the app.
 /// </summary>
 public sealed partial class MainForm

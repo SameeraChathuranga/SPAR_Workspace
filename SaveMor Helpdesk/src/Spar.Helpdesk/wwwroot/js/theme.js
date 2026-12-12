@@ -17,8 +17,9 @@
   };
   // extra looks a page can switch on with <script ... data-extra="store">: the "Store night" style and the animated
   // store-scene background (styled by the corporate css/spar-theme.css; the scene itself is drawn by js/spar-theme.js)
-  const EXTRA = { store: { style: ['store', 'Store night', 'Deep green, rounded cards and soft motion – the store-support look'], wallpaper: ['scene', 'Animated store scene', 'A quiet animated shop scene behind the pages (still for "reduce motion")'] } };
-  function addExtras(list) { String(list || '').split(/[\s,]+/).filter(x => EXTRA[x]).forEach(x => { for (const k in EXTRA[x]) if (!OPT[k].some(o => o[0] === EXTRA[x][k][0])) OPT[k].unshift(EXTRA[x][k]); }); }
+  // An entry may also be a list of options. "SPAR Workplace" is the clean business look (css/spar-workplace.css).
+  const EXTRA = { store: { style: [['workplace', 'SPAR Workplace', 'Clean business look – white cards with soft shadows, SPAR green accents and calm motion'], ['store', 'Store night', 'Deep green, rounded cards and soft motion – the store-support look']], wallpaper: ['scene', 'Animated store scene', 'A quiet animated shop scene behind the pages (still for "reduce motion")'] } };
+  function addExtras(list) { String(list || '').split(/[\s,]+/).filter(x => EXTRA[x]).forEach(x => { for (const k in EXTRA[x]) { const e = EXTRA[x][k]; (Array.isArray(e[0]) ? e.slice().reverse() : [e]).forEach(o => { if (!OPT[k].some(y => y[0] === o[0])) OPT[k].unshift(o); }); } }); }
   const norm = t => { const o = Object.assign({}, DEF); if (t) for (const k in DEF) if (OPT[k].some(x => x[0] === t[k])) o[k] = t[k]; return o; };
   function apply(t, cacheKey) {
     const o = norm(t), h = document.documentElement;

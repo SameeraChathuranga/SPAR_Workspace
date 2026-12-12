@@ -11,7 +11,7 @@ Finish what is partly done, in this order:
 ## Files to continue
 - Workflow: `src/Spar.Helpdesk/Data/Tickets.Workflow.cs`, `wwwroot/js/workflow.js`
 - Reports: `src/Spar.Helpdesk/Data/Reports.cs`, `wwwroot/js/report-std.js`, `wwwroot/js/reports.js`
-- Report engine: `wwwroot/js/report-core.js` (copy to `SPAR Lifecycle/.../js/spar-report-core.js`)
+- Report engine: `wwwroot/js/report-core.js` (copy to `SPAR Workplace/src/Spar.Workplace/wwwroot/js/spar-report-core.js`)
 - App: `wwwroot/js/pwa.js`, `wwwroot/js/outbox.js`, `wwwroot/sw.js`
 
 ## Commands

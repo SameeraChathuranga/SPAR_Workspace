@@ -1,0 +1,6 @@
+bin/
+obj/
+**/App_Data/
+tools/dev-test-accounts.txt
+
+publish-workplace/

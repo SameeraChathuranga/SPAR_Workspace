@@ -4,7 +4,7 @@
 .DESCRIPTION
   Produces <Output>\helpdesk (self-contained: the server needs no .NET installation), Install-Helpdesk.ps1,
   Move-HelpdeskDatabase.ps1, the guides and SaveMor-Helpdesk-Manager.exe. Copy the whole <Output> folder to the server
-  and double-click SaveMor-Helpdesk-Manager.exe there. The corporate system has its own package (SPAR Lifecycle\tools\Publish.ps1).
+  and double-click SaveMor-Helpdesk-Manager.exe there. The corporate system has its own package (SPAR Workplace\tools\Publish.ps1).
 .EXAMPLE
   .\tools\Publish.ps1
 #>
