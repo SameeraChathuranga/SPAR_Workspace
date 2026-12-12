@@ -41,7 +41,7 @@
   const baseApply = T.apply; T.apply = function () { const o = baseApply.apply(this, arguments); try { syncScene(); } catch (e) { /* decoration only */ } return o; };
   syncScene();
   // SPAR Workplace's own recommended look (until an administrator saves another one)
-  const CORP_DEF = { style: 'workplace', glass: 'light', wallpaper: 'plain', mode: 'auto', radius: 'round', text: 'normal', topbar: 'compact' };
+  const CORP_DEF = { style: 'obsidian', glass: 'light', wallpaper: 'plain', mode: 'dark', radius: 'round', text: 'normal', topbar: 'compact' };
   // a device that has never signed in shows the recommended look on the sign-in page too
   try { if (!T.cached(KEY)) T.apply(CORP_DEF, KEY); } catch (e) { /* keep the default */ }
 
@@ -79,7 +79,7 @@
   function applyTheme(t) {
     const o = T.apply(t, KEY); lastApplied = JSON.stringify(o);
     const own = typeof lsGet === 'function' && typeof THEME_KEY !== 'undefined' ? lsGet(THEME_KEY) : null;
-    if (!own) { if (o.mode === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', o.mode); }
+    if (!own || o.style === 'obsidian') { if (o.mode === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', o.mode); }
     return o;
   }
   const saved = () => (typeof DB !== 'undefined' && DB && DB.settings && DB.settings.uiTheme) || CORP_DEF;
@@ -91,7 +91,9 @@
       d = baseMigrate(d);
       try { d.settings.seeds = d.settings.seeds || {}; if (!d.settings.seeds.storeLook1) { d.settings.uiTheme = Object.assign({}, d.settings.uiTheme || {}, { style: 'store', wallpaper: 'scene', mode: 'dark' }); d.settings.seeds.storeLook1 = today(); }
         // 3.15: one-time move to the SPAR Workplace look (light or dark follows each device); Appearance and theme can switch back
-        if (!d.settings.seeds.workplaceLook1) { d.settings.uiTheme = Object.assign({}, d.settings.uiTheme || {}, { style: 'workplace', wallpaper: 'plain', mode: 'auto', glass: 'light' }); d.settings.seeds.workplaceLook1 = today(); } } catch (e) { console.error(e); }
+        if (!d.settings.seeds.workplaceLook1) { d.settings.uiTheme = Object.assign({}, d.settings.uiTheme || {}, { style: 'workplace', wallpaper: 'plain', mode: 'auto', glass: 'light' }); d.settings.seeds.workplaceLook1 = today(); }
+        // 3.16: one-time move to the Electric Obsidian look; Appearance and theme can switch back to SPAR Workplace
+        if (!d.settings.seeds.obsidianLook1) { d.settings.uiTheme = Object.assign({}, d.settings.uiTheme || {}, { style: 'obsidian', wallpaper: 'plain', mode: 'dark', glass: 'light' }); d.settings.seeds.obsidianLook1 = today(); } } catch (e) { console.error(e); }
       return d;
     };
   }

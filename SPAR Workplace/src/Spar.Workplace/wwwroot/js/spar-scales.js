@@ -153,7 +153,7 @@
   }
 
   /* ================================================================ actions: licences */
-  defAction('lic.save', p => p.renewOfId ? ['POST', '/api/v1/licences/' + p.renewOfId + '/renew'] : ['POST', '/api/v1/assets/' + p.assetId + '/licences'], p => {
+  defAction('reglic.save', p => p.renewOfId ? ['POST', '/api/v1/licences/' + p.renewOfId + '/renew'] : ['POST', '/api/v1/assets/' + p.assetId + '/licences'], p => {
     AZ.require('REG_LICENCE_MANAGE');
     const a = regAsset(p.assetId); if (isFinal(a)) throw new Error('This asset is retired.');
     const lt = Q.get('complianceLicenceTypes', p.licenceTypeId); if (!lt) throw new Error('Select the licence type.');
@@ -174,7 +174,7 @@
     log(old ? 'REG_LICENCE_RENEWED' : 'REG_LICENCE_RECORDED', a, `${lt.name} ${licNo}, expires ${p.expiryDate}`);
     return rec;
   }, false);
-  defAction('lic.cancel', p => ['POST', '/api/v1/licences/' + p.id + '/cancel'], p => {
+  defAction('reglic.cancel', p => ['POST', '/api/v1/licences/' + p.id + '/cancel'], p => {
     AZ.require('REG_LICENCE_MANAGE'); const l = list('assetLicences').find(x => x.id === p.id); if (!l || l.status !== 'ACTIVE') throw new Error('This licence is not active.');
     if (!String(p.reason || '').trim()) throw new Error('Enter the reason.');
     l.status = 'CANCELLED'; l.cancelReason = p.reason; stamp(l); const a = Q.get('items', l.assetId); if (a) log('REG_LICENCE_CANCELLED', a, l.licNo + ' – ' + p.reason); return l;
@@ -307,9 +307,9 @@
     formModal({ title: (old ? 'Renew licence – ' : 'Record licence – ') + a.tag, intro: old ? `<p class="small muted" style="margin-top:0">Replaces ${esc(old.licNo)} (expires ${fd(old.expiryDate)}). The old licence is kept as superseded.</p>` : '',
       fields: [S_('licenceTypeId', 'Licence / certificate type', Q.active('complianceLicenceTypes').map(t => ({ v: t.id, l: t.name })), { req: 1, val: lt.id }), T('licNo', 'Licence / certificate number', { req: 1 }), T('authority', 'Issuing authority', { val: (old && old.authority) || lt.authority || '' }),
         S_('supplierId', 'Vendor who arranged it', [{ v: '', l: '—' }].concat(supOpts()), { val: (old && old.supplierId) || a.supplierId || '' }), D_('issueDate', 'Issue date', { req: 1, val: issue }), D_('expiryDate', 'Expiry date', { req: 1, val: addDays(addDays(issue, Math.round((num(lt.validityMonths) || 12) * 30.44)), -1) }), N('fee', 'Fee (LKR)'), TA_('notes', 'Notes')],
-      evidence: [{ id: 'licf', label: 'Certificate (PDF or photo)', required: true }], action: 'lic.save', build: (v, files) => Object.assign(v, { assetId, renewOfId: renewOfId || '', files }), msg: old ? 'Licence renewed.' : 'Licence recorded.', size: 'wide' });
+      evidence: [{ id: 'licf', label: 'Certificate (PDF or photo)', required: true }], action: 'reglic.save', build: (v, files) => Object.assign(v, { assetId, renewOfId: renewOfId || '', files }), msg: old ? 'Licence renewed.' : 'Licence recorded.', size: 'wide' });
   };
-  window.regLicCancel = id => confirmDlg('Cancel this licence? It stays in the history.', reason => run('lic.cancel', { id, reason }, 'Licence cancelled.'), { danger: 1, reason: 'Reason', yes: 'Cancel licence' });
+  window.regLicCancel = id => confirmDlg('Cancel this licence? It stays in the history.', reason => run('reglic.cancel', { id, reason }, 'Licence cancelled.'), { danger: 1, reason: 'Reason', yes: 'Cancel licence' });
   window.regCal = function (assetId) {
     const a = Q.get('items', assetId), types = Q.active('inspectionTypes').filter(t => hasPermission('CALIBRATION_MANAGE') || t.external === false);
     if (!types.length) return toast('You cannot record calibrations.', 'err');

@@ -17,6 +17,10 @@
 
   // colours per place: lines, points, pulse core, pulse glow
   function palette() {
+    // Electric Obsidian: electric cyan traces and pulses with a violet glow
+    if (root.dataset.skin === 'obsidian') return mode === 'login'
+      ? { line: 'rgba(0,217,255,', lineA: .22, node: 'rgba(91,231,255,.75)', pulse: '#CFF8FF', glow: 'rgba(0,217,255,' }
+      : { line: 'rgba(0,217,255,', lineA: .07, node: 'rgba(0,217,255,.22)', pulse: 'rgba(160,240,255,.55)', glow: 'rgba(139,92,246,' };
     if (mode === 'login') return { line: 'rgba(120,235,175,', lineA: .30, node: 'rgba(150,245,195,.85)', pulse: '#C9FFE2', glow: 'rgba(90,240,160,' };
     if (dark()) return { line: 'rgba(90,210,150,', lineA: .10, node: 'rgba(110,220,165,.28)', pulse: 'rgba(160,255,205,.55)', glow: 'rgba(90,220,150,' };
     return { line: 'rgba(0,132,71,', lineA: .09, node: 'rgba(0,132,71,.20)', pulse: 'rgba(0,150,80,.55)', glow: 'rgba(0,160,85,' };

@@ -2,8 +2,26 @@
   "system": "SPAR Workplace",
   "subtitle": "People • Assets • Services • Operations",
   "description": "Employee lifecycle, system access, IT assets, helpdesk, store operations, business requests and approvals for every SPAR Sri Lanka store and head office.",
-  "current": "3.15.0",
+  "current": "3.16.0",
   "releases": [
+    {
+      "version": "3.16.0",
+      "release": "R2027.01-C",
+      "date": "2026-12-12",
+      "title": "PostgreSQL edition, Electric Obsidian look and fixes",
+      "highlights": [
+        "The server runs on PostgreSQL 17 (service SparWorkplace, folder C:\\SPAR\\Workplace) and is managed with SPAR Workplace Server Manager; daily database dumps replace the SQL Server .bak files.",
+        "New look \"Electric Obsidian\": obsidian surfaces, electric cyan for actions and the open screen, fine circuit lines, one style for menus, pop-ups, dialogs, messages, tables and loading. Administration › Appearance and theme can switch back to SPAR Workplace.",
+        "Report menus (PDF / Print, Excel, CSV) open as a floating menu, close with Escape or a click outside, work with the arrow keys, stay on screen on phones and show \"working\" while an Excel or CSV file is built.",
+        "A thin line at the top of the window shows when the system is talking to the server; \"Loading…\" areas show placeholder lines."
+      ],
+      "fixes": [
+        "Adding or editing a software licence failed with \"Asset not found\" (the equipment licence screen had taken over the same action).",
+        "The Report menu showed as a plain list until the first report had been made.",
+        "Sample data (test and training sites) stopped half way: demo tickets, licences and 24x7 Retail users were missing.",
+        "Pages now send a Content-Security-Policy header."
+      ]
+    },
     {
       "version": "3.15.0",
       "release": "R2027.01-B",

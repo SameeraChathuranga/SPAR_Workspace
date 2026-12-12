@@ -178,7 +178,8 @@
   const ICON = { pdf: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>', xlsx: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>', csv: '<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>' };
   const icon = k => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
   /** The three export buttons, for the page's action bar. */
-  const actions = key => `<span class="sr-actions" data-no-i18n><button type="button" class="btn" data-sr="pdf" data-key="${esc(key)}">${icon('pdf')} ${esc(T('PDF / Print'))}</button><button type="button" class="btn" data-sr="xlsx" data-key="${esc(key)}">${icon('xlsx')} ${esc(T('Excel'))}</button><button type="button" class="btn" data-sr="csv" data-key="${esc(key)}">${icon('csv')} ${esc(T('CSV'))}</button></span>`;
+  const actions = key => { injectCss(); return actionsHtml(key); };
+  const actionsHtml = key => `<span class="sr-actions" data-no-i18n><button type="button" class="btn" data-sr="pdf" data-key="${esc(key)}">${icon('pdf')} ${esc(T('PDF / Print'))}</button><button type="button" class="btn" data-sr="xlsx" data-key="${esc(key)}">${icon('xlsx')} ${esc(T('Excel'))}</button><button type="button" class="btn" data-sr="csv" data-key="${esc(key)}">${icon('csv')} ${esc(T('CSV'))}</button></span>`;
 
   /* ---------------------------------------------------------------- A4 pages */
   function chooseOrientation(doc) {
@@ -379,18 +380,32 @@
     return format === 'pdf' ? print(doc.key) : format === 'csv' ? csv(doc.key) : xlsx(doc.key);
   }
   /** One "Report" button for a working screen: opens PDF, Excel and CSV. The system answers with pageReport(format). */
-  const pageMenu = () => `<details class="sr-menu" data-no-i18n><summary class="btn">${icon('pdf')} ${esc(T('Report'))}</summary><div>${[['pdf', 'PDF / Print'], ['xlsx', 'Excel'], ['csv', 'CSV']].map(f => `<button type="button" data-sr="page-${f[0]}">${icon(f[0])} ${esc(T(f[1]))}</button>`).join('')}</div></details>`;
+  // the menu's own styles must be on the page before it is shown (they were only added after the first report)
+  const pageMenu = () => { injectCss(); return pageMenuHtml(); };
+  const pageMenuHtml = () => `<details class="sr-menu" data-no-i18n><summary class="btn">${icon('pdf')} ${esc(T('Report'))}</summary><div>${[['pdf', 'PDF / Print'], ['xlsx', 'Excel'], ['csv', 'CSV']].map(f => `<button type="button" data-sr="page-${f[0]}">${icon(f[0])} ${esc(T(f[1]))}</button>`).join('')}</div></details>`;
 
   /* ---------------------------------------------------------------- controls */
+  // marks the buttons as working (aria-busy) while a file is built; the export itself starts after the next paint
+  function busy(els, fn, done) {
+    els = els.filter(Boolean); if (els.some(e => e.getAttribute('aria-busy') === 'true')) return;
+    els.forEach(e => { e.classList.add('is-busy'); e.setAttribute('aria-busy', 'true'); });
+    const end = () => { els.forEach(e => { e.classList.remove('is-busy'); e.removeAttribute('aria-busy'); }); if (done) done(); };
+    requestAnimationFrame(() => setTimeout(() => { Promise.resolve().then(fn).catch(e => console.error(e)).then(end); }, 0));
+  }
   const refresh = (key, i) => { const b = document.querySelector(`[data-sr-body="${CSS.escape(key + ':' + i)}"]`); if (b) b.innerHTML = tableBody(key, i); };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-sr]'); if (!b) return;
     e.preventDefault();
     const key = b.dataset.key, i = +b.dataset.i, act = b.dataset.sr, id = key + ':' + i, ui = UI.get(id) || {};
-    if (act.startsWith('page-')) { const m = b.closest('details'); if (m) m.open = false; if (CFG.pageReport) CFG.pageReport(act.slice(5)); return; }
+    if (act.startsWith('page-')) {
+      const m = b.closest('details'), f = act.slice(5);
+      // PDF / Print opens a window, so it must run straight away inside the click; Excel and CSV show "working" until the file is ready
+      if (f === 'pdf' || !CFG.pageReport) { if (m) m.open = false; if (CFG.pageReport) CFG.pageReport(f); return; }
+      return void busy([b, m && m.querySelector('summary')], () => CFG.pageReport(f), () => { if (m) m.open = false; });
+    }
     if (act === 'pdf') return void print(key);
-    if (act === 'csv') return csv(key);
-    if (act === 'xlsx') return void xlsx(key);
+    if (act === 'csv') return void busy([b], () => csv(key));
+    if (act === 'xlsx') return void busy([b], () => xlsx(key));
     if (act === 'sort') { const n = +b.dataset.n; ui.dir = ui.sort === n && ui.dir === 'asc' ? 'desc' : 'asc'; ui.sort = n; ui.page = 0; UI.set(id, ui); refresh(key, i); return; }
     if (act === 'page') { ui.page = +b.dataset.p; UI.set(id, ui); refresh(key, i); }
   });

@@ -7,7 +7,7 @@
     <AssemblyName>Spar.Workplace</AssemblyName>
     <RootNamespace>Spar.Workplace</RootNamespace>
     <!-- Platform version shown in Administration › About System; keep in step with wwwroot/release-notes.json -->
-    <Version>3.15.0</Version>
+    <Version>3.16.0</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>9ccac05a-6104-4731-9bde-112b0222c0a7</UserSecretsId>

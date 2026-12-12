@@ -995,6 +995,8 @@
   let inSelfTest = false;
   const baseRunSelfTests = runSelfTests;
   runSelfTests = async function () { inSelfTest = true; try { return await baseRunSelfTests.apply(this, arguments); } finally { inSelfTest = false; } };
+  // the sample-data tickets (training / test sites) are created without a call-back number; let them through too
+  if (typeof seedHelpdeskDemo === 'function') { const baseSeed = seedHelpdeskDemo; seedHelpdeskDemo = function () { inSelfTest = true; try { return baseSeed.apply(this, arguments); } finally { inSelfTest = false; } }; }
   if (ACTIONS['hd.createTicket']) {
     const baseCreate = ACTIONS['hd.createTicket'].local;
     ACTIONS['hd.createTicket'].local = function (p) {

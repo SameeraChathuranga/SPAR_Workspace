@@ -1,0 +1,419 @@
+/* ======================================================================================
+   SPAR Workplace – "Electric Obsidian" skin (3.16)
+   Applied when Appearance and theme › Style = Electric Obsidian: <html data-ui="workplace" data-skin="obsidian">.
+   It re-uses the SPAR Workplace layout and features and changes the look only:
+     • one set of design tokens (--eo-*) mapped onto the tokens every screen already uses (--green, --panel, …)
+     • obsidian surfaces, electric cyan for primary actions and the current item, violet sparingly
+     • thin circuit traces (inline SVG, decorative, behind content) – nothing here changes markup, routes or permissions
+     • motion 100–250 ms, all switched off with "reduce motion"
+   Every rule starts with :root[data-skin="obsidian"][data-ui][data-theme] so these rules win over the SPAR Workplace light/dark rules without touching them.
+   ====================================================================================== */
+:root[data-skin="obsidian"][data-ui][data-theme] {
+  --eo-bg:#080E1C; --eo-bg2:#0B1426; --eo-side:#101A2E; --eo-card:#111D32; --eo-card2:#15233C; --eo-raise:#182843;
+  --eo-cyan:#00D9FF; --eo-cyan-2:#5BE7FF; --eo-violet:#8B5CF6; --eo-violet-2:#A78BFA; --eo-circuit:#174C65;
+  --eo-ok:#00E5A0; --eo-ok-2:#3DF0B8; --eo-warn:#FFB547; --eo-err:#FF5C7A; --eo-err-2:#FF8098;
+  --eo-ink:#E8F1FF; --eo-ink2:#9BAFCB; --eo-faint:#7689A8;
+  --eo-line:rgba(155,175,203,.13); --eo-line-s:rgba(155,175,203,.24); --eo-line-c:rgba(0,217,255,.28);
+  --eo-input:#0B1528;
+  --eo-glow:0 0 0 1px rgba(0,217,255,.22),0 0 18px rgba(0,217,255,.16);
+  --eo-sh1:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.4);
+  --eo-sh2:0 1px 0 rgba(255,255,255,.035) inset,0 8px 24px rgba(0,0,0,.38);
+  --eo-sh3:0 18px 48px rgba(0,0,0,.58),0 0 0 1px rgba(0,217,255,.08);
+  --eo-ease:cubic-bezier(.2,0,0,1); --eo-fast:120ms; --eo-med:170ms; --eo-slow:220ms;
+  --eo-ring:0 0 0 3px rgba(0,217,255,.30);
+  /* the circuit: traces in #174C65 with small nodes; tile 240 px, used behind the menu, the shell and the sign-in page */
+  --eo-circuit-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23174C65' stroke-width='1'%3E%3Cpath d='M0 40h52l18 18h60l14-14h96M30 0v22l16 16M120 58v44l-16 16H58l-20 20v102M240 132h-58l-22 22v48l-18 18h-40M182 132V96l20-20V0M0 190h22l18-18M200 240v-20l20-20h20'/%3E%3Cg fill='%23174C65' stroke='none'%3E%3Ccircle cx='52' cy='40' r='2.5'/%3E%3Ccircle cx='130' cy='58' r='2.5'/%3E%3Ccircle cx='120' cy='102' r='2.5'/%3E%3Ccircle cx='38' cy='138' r='2.5'/%3E%3Ccircle cx='182' cy='132' r='2.5'/%3E%3Ccircle cx='160' cy='202' r='2.5'/%3E%3Ccircle cx='202' cy='76' r='2.5'/%3E%3C/g%3E%3Cg fill='%2300D9FF' stroke='none' opacity='.55'%3E%3Ccircle cx='144' cy='44' r='1.6'/%3E%3Ccircle cx='58' cy='118' r='1.6'/%3E%3Ccircle cx='220' cy='200' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* the tokens all screens use */
+  --green:var(--eo-cyan); --green-d:var(--eo-cyan-2); --green-l:rgba(0,217,255,.10); --green-m:rgba(0,217,255,.32);
+  --red:var(--eo-err); --red-d:var(--eo-err-2); --red-l:rgba(255,92,122,.12);
+  --amber:var(--eo-warn); --amber-l:rgba(255,181,71,.12);
+  --blue:var(--eo-violet-2); --blue-l:rgba(139,92,246,.14);
+  --ink:var(--eo-ink); --muted:var(--eo-ink2); --faint:var(--eo-faint); --line:var(--eo-line); --line-s:var(--eo-line-s);
+  --bg:var(--eo-bg); --panel:var(--eo-card); --nav:var(--eo-side); --nav-h:#1A2944; --row:#0E1829;
+  --side:var(--eo-side); --side-ink:var(--eo-ink); --side-dim:var(--eo-ink2); --side-h:rgba(0,217,255,.07); --side-cur:rgba(0,217,255,.12);
+  --wp-sh1:var(--eo-sh1); --wp-sh2:var(--eo-sh2); --wp-sh3:var(--eo-sh3); --wp-ring:var(--eo-ring); --shadow:var(--eo-sh2);
+  --wp-r1:8px; --wp-r2:14px; --wp-r3:18px;
+  color-scheme:dark; background:var(--eo-bg); accent-color:var(--eo-cyan);
+  scrollbar-color:rgba(155,175,203,.28) transparent;
+}
+:root[data-skin="obsidian"][data-ui][data-theme] body { background:var(--eo-bg) !important; color:var(--eo-ink); -webkit-font-smoothing:antialiased; }
+:root[data-skin="obsidian"][data-ui][data-theme] ::selection { background:rgba(0,217,255,.30); color:#fff; }
+:root[data-skin="obsidian"][data-ui][data-theme] a { color:var(--eo-cyan-2); }
+:root[data-skin="obsidian"][data-ui][data-theme] :focus-visible { outline:2px solid var(--eo-cyan); outline-offset:2px; }
+:root[data-skin="obsidian"][data-ui][data-theme] ::-webkit-scrollbar { width:10px; height:10px; }
+:root[data-skin="obsidian"][data-ui][data-theme] ::-webkit-scrollbar-thumb { background:rgba(155,175,203,.22); border-radius:10px; border:2px solid transparent; background-clip:padding-box; }
+:root[data-skin="obsidian"][data-ui][data-theme] ::-webkit-scrollbar-thumb:hover { background-color:rgba(0,217,255,.35); }
+:root[data-skin="obsidian"][data-ui][data-theme] ::-webkit-scrollbar-track { background:transparent; }
+/* the personal light/dark switch does nothing here (this look is always dark) */
+:root[data-skin="obsidian"][data-ui][data-theme] #themeBtn { display:none !important; }
+
+/* ------------------------------------------------------------------ shell */
+:root[data-skin="obsidian"][data-ui][data-theme] #app { background:radial-gradient(1100px 520px at 92% -10%,rgba(0,217,255,.10),transparent 60%),radial-gradient(900px 600px at -10% 110%,rgba(139,92,246,.10),transparent 60%),var(--eo-bg) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar { background:transparent !important; color:var(--eo-ink); border-bottom:1px solid var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .app-t, :root[data-skin="obsidian"][data-ui][data-theme] .topbar .app-t::after { color:var(--eo-ink); border-left-color:var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .app-t::after { background:linear-gradient(90deg,var(--eo-ink) 0%,var(--eo-cyan-2) 120%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .brandlink { background:#fff !important; box-shadow:0 0 0 1px rgba(0,217,255,.25),0 8px 22px rgba(0,0,0,.45) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .icon-btn { color:var(--eo-ink2) !important; background:rgba(17,29,50,.75) !important; border:1px solid var(--eo-line-s) !important; transition:color var(--eo-fast) var(--eo-ease),border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .icon-btn:hover { color:var(--eo-cyan) !important; border-color:var(--eo-line-c) !important; box-shadow:var(--eo-glow); }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .search input { background-color:var(--eo-input) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; box-shadow:none !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .search input::placeholder { color:var(--eo-faint); }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .search input:focus { border-color:var(--eo-cyan) !important; box-shadow:var(--eo-ring) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .search svg { color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .locsel select { background:rgba(17,29,50,.75) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .locsel select option, :root[data-skin="obsidian"][data-ui][data-theme] select option { background:var(--eo-card); color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .who, :root[data-skin="obsidian"][data-ui][data-theme] .topbar .who * { color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .main { background:linear-gradient(180deg,rgba(11,20,38,.96),rgba(8,14,28,.98)) !important; }
+@media (min-width:861px) {
+  :root[data-skin="obsidian"][data-ui][data-theme] .main { box-shadow:inset 1px 1px 0 rgba(0,217,255,.16) !important; }
+}
+/* the menu: dark navy with the circuit drawn faintly behind it, a cyan bar and glow on the open screen */
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar { background:linear-gradient(180deg,rgba(16,26,46,.0),rgba(16,26,46,.0)) !important; color:var(--eo-ink) !important; position:relative; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background-image:var(--eo-circuit-img); background-size:240px 240px; opacity:.38;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%); mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-search { background-color:var(--eo-input) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-search::placeholder { color:var(--eo-faint) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-search:focus { border-color:var(--eo-cyan) !important; box-shadow:var(--eo-ring); outline:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-gh, :root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-g, :root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-gl { color:var(--eo-faint) !important; letter-spacing:.08em; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i { color:var(--eo-ink2) !important; background:transparent !important; transition:background var(--eo-fast) var(--eo-ease),color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i svg { color:currentColor; opacity:.9; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i:hover { background:rgba(0,217,255,.06) !important; color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i[aria-current="page"] { background:linear-gradient(90deg,rgba(0,217,255,.16),rgba(0,217,255,.04)) !important; color:var(--eo-cyan-2) !important; font-weight:600; box-shadow:inset 0 0 0 1px rgba(0,217,255,.18) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i[aria-current="page"]::before { content:""; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:3px; background:var(--eo-cyan); box-shadow:0 0 10px var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i[aria-current="page"] svg { color:var(--eo-cyan); filter:drop-shadow(0 0 4px rgba(0,217,255,.5)); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i .nav-n, :root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i .cnt, :root[data-skin="obsidian"][data-ui][data-theme] .sidebar .nav-i .badge { background:rgba(139,92,246,.22) !important; color:#D9CCFF !important; border:0; }
+/* phones: the menu slides over the page */
+@media (max-width:860px) {
+  :root[data-skin="obsidian"][data-ui][data-theme] .sidebar { background:var(--eo-side) !important; border-right:1px solid var(--eo-line); box-shadow:20px 0 50px rgba(0,0,0,.5); }
+  :root[data-skin="obsidian"][data-ui][data-theme] #bnav { background:rgba(16,26,46,.96) !important; border-top:1px solid var(--eo-line) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  :root[data-skin="obsidian"][data-ui][data-theme] #bnav button, :root[data-skin="obsidian"][data-ui][data-theme] #bnav a { color:var(--eo-ink2) !important; }
+  :root[data-skin="obsidian"][data-ui][data-theme] #bnav [aria-current="page"], :root[data-skin="obsidian"][data-ui][data-theme] #bnav .on { color:var(--eo-cyan) !important; }
+}
+
+/* ------------------------------------------------------------------ page head, panels and cards */
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h h1, :root[data-skin="obsidian"][data-ui][data-theme] .ws-t h1 { color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h p, :root[data-skin="obsidian"][data-ui][data-theme] .page-h .muted, :root[data-skin="obsidian"][data-ui][data-theme] .muted { color:var(--eo-ink2); }
+:root[data-skin="obsidian"][data-ui][data-theme] .small.muted, :root[data-skin="obsidian"][data-ui][data-theme] .faint { color:var(--eo-faint); }
+:root[data-skin="obsidian"][data-ui][data-theme] .panel, :root[data-skin="obsidian"][data-ui][data-theme] .sm-card, :root[data-skin="obsidian"][data-ui][data-theme] .ux-fact, :root[data-skin="obsidian"][data-ui][data-theme] .get-app {
+  background:linear-gradient(180deg,var(--eo-card2) 0%,var(--eo-card) 46%) !important; border:1px solid var(--eo-line) !important; box-shadow:var(--eo-sh2) !important; color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] .panel h3, :root[data-skin="obsidian"][data-ui][data-theme] .panel-h { color:var(--eo-ink); border-color:var(--eo-line) !important; }
+/* KPI and action cards: a fine cyan-to-violet edge on top, a soft lift and glow on hover */
+:root[data-skin="obsidian"][data-ui][data-theme] .card, :root[data-skin="obsidian"][data-ui][data-theme] .ws-tile { position:relative; background:linear-gradient(180deg,var(--eo-card2) 0%,var(--eo-card) 60%) !important; border:1px solid var(--eo-line) !important; box-shadow:var(--eo-sh2) !important; color:var(--eo-ink); overflow:hidden; }
+:root[data-skin="obsidian"][data-ui][data-theme] .card::after, :root[data-skin="obsidian"][data-ui][data-theme] .ws-tile::after { content:""; position:absolute; left:14px; right:14px; top:0; height:1px; background:linear-gradient(90deg,transparent,rgba(0,217,255,.55),rgba(139,92,246,.45),transparent); opacity:.7; pointer-events:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .card .n, :root[data-skin="obsidian"][data-ui][data-theme] .card .num, :root[data-skin="obsidian"][data-ui][data-theme] .kpi .n { color:var(--eo-ink); font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+:root[data-skin="obsidian"][data-ui][data-theme] .card .l, :root[data-skin="obsidian"][data-ui][data-theme] .card .lbl { color:var(--eo-ink2); }
+:root[data-skin="obsidian"][data-ui][data-theme] .card[onclick]:hover, :root[data-skin="obsidian"][data-ui][data-theme] .ws-tile:hover, :root[data-skin="obsidian"][data-ui][data-theme] .ux-fact[role=button]:hover, :root[data-skin="obsidian"][data-ui][data-theme] [onclick].sm-card:hover {
+  transform:translateY(-2px); border-color:rgba(0,217,255,.38) !important; box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(0,217,255,.12),0 0 24px rgba(0,217,255,.10) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .card[onclick]:active, :root[data-skin="obsidian"][data-ui][data-theme] .ws-tile:active { transform:translateY(0); transition-duration:var(--eo-fast); }
+:root[data-skin="obsidian"][data-ui][data-theme] .empty, :root[data-skin="obsidian"][data-ui][data-theme] .sr-empty, :root[data-skin="obsidian"][data-ui][data-theme] .sr-none { color:var(--eo-ink2); }
+:root[data-skin="obsidian"][data-ui][data-theme] hr { border-color:var(--eo-line); }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile { box-shadow:0 0 0 1px rgba(255,255,255,.06) inset; }
+
+/* ------------------------------------------------------------------ buttons */
+:root[data-skin="obsidian"][data-ui][data-theme] .btn { background:var(--eo-card2); border:1px solid var(--eo-line-s); color:var(--eo-ink); transition:background var(--eo-fast) var(--eo-ease),border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease),transform 100ms var(--eo-ease),color var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn:hover { background:var(--eo-raise); border-color:rgba(0,217,255,.40); color:#fff; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn:active { transform:scale(.98); }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn svg { color:currentColor; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.pri { background:linear-gradient(135deg,#2BE3FF 0%,#00D9FF 45%,#00B5E8 100%) !important; border-color:transparent !important; color:#04121F !important; font-weight:650;
+  box-shadow:0 0 0 1px rgba(0,217,255,.35),0 6px 18px rgba(0,217,255,.22) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.pri:hover { filter:brightness(1.08); box-shadow:0 0 0 1px rgba(0,217,255,.55),0 8px 26px rgba(0,217,255,.32) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.dan { background:linear-gradient(135deg,#FF7590,#FF5C7A) !important; border-color:transparent !important; color:#1D0610 !important; font-weight:650; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.dan:hover { filter:brightness(1.06); box-shadow:0 6px 18px rgba(255,92,122,.28); }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.link { background:none !important; border:0 !important; color:var(--eo-cyan-2) !important; box-shadow:none !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.link:hover { color:#fff !important; text-decoration:underline; text-underline-offset:3px; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn:disabled, :root[data-skin="obsidian"][data-ui][data-theme] .btn[disabled], :root[data-skin="obsidian"][data-ui][data-theme] .btn[aria-disabled="true"] { opacity:.45; cursor:not-allowed; filter:none !important; box-shadow:none !important; transform:none !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn:focus-visible { outline:2px solid var(--eo-cyan); outline-offset:2px; }
+/* a button that is working: the label stays, a small spinner is drawn before it */
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.is-busy, :root[data-skin="obsidian"][data-ui][data-theme] .btn[aria-busy="true"], :root[data-skin="obsidian"][data-ui][data-theme] summary.btn[aria-busy="true"] { position:relative; pointer-events:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .btn.is-busy::before, :root[data-skin="obsidian"][data-ui][data-theme] .btn[aria-busy="true"]::before { content:""; width:13px; height:13px; margin-right:6px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; display:inline-block; vertical-align:-2px; animation:eoSpin .7s linear infinite; }
+:root[data-skin="obsidian"][data-ui][data-theme] .icon-btn { transition:color var(--eo-fast) var(--eo-ease),background var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease); }
+
+/* ------------------------------------------------------------------ form fields */
+:root[data-skin="obsidian"][data-ui][data-theme] .inp, :root[data-skin="obsidian"][data-ui][data-theme] select.inp, :root[data-skin="obsidian"][data-ui][data-theme] textarea.inp, :root[data-skin="obsidian"][data-ui][data-theme] .ss-btn, :root[data-skin="obsidian"][data-ui][data-theme] input[type="search"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="date"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="time"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="datetime-local"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="month"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="number"] {
+  background-color:var(--eo-input) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; border-bottom-color:rgba(155,175,203,.30) !important;
+  transition:border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease),background var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .inp::placeholder, :root[data-skin="obsidian"][data-ui][data-theme] textarea::placeholder, :root[data-skin="obsidian"][data-ui][data-theme] input::placeholder { color:var(--eo-faint); opacity:1; }
+:root[data-skin="obsidian"][data-ui][data-theme] .inp:hover, :root[data-skin="obsidian"][data-ui][data-theme] .ss-btn:hover { border-color:rgba(0,217,255,.34) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .inp:focus, :root[data-skin="obsidian"][data-ui][data-theme] .ss-btn:focus-visible, :root[data-skin="obsidian"][data-ui][data-theme] .ss-btn[aria-expanded="true"] { border-color:var(--eo-cyan) !important; box-shadow:var(--eo-ring) !important; outline:none; background-color:#0C1830 !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .inp.err, :root[data-skin="obsidian"][data-ui][data-theme] .inp[aria-invalid="true"] { border-color:var(--eo-err) !important; box-shadow:0 0 0 3px rgba(255,92,122,.18) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .inp:disabled, :root[data-skin="obsidian"][data-ui][data-theme] .inp[readonly] { opacity:.65; cursor:not-allowed; }
+:root[data-skin="obsidian"][data-ui][data-theme] select.inp { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239BAFCB' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat:no-repeat !important; background-position:right 10px center !important; padding-right:30px !important; -webkit-appearance:none; appearance:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="date"]::-webkit-calendar-picker-indicator, :root[data-skin="obsidian"][data-ui][data-theme] input[type="time"]::-webkit-calendar-picker-indicator, :root[data-skin="obsidian"][data-ui][data-theme] input[type="datetime-local"]::-webkit-calendar-picker-indicator, :root[data-skin="obsidian"][data-ui][data-theme] input[type="month"]::-webkit-calendar-picker-indicator {
+  filter:invert(78%) sepia(40%) saturate(2000%) hue-rotate(155deg); opacity:.85; cursor:pointer; }
+:root[data-skin="obsidian"][data-ui][data-theme] label.f, :root[data-skin="obsidian"][data-ui][data-theme] .fset legend, :root[data-skin="obsidian"][data-ui][data-theme] legend { color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] .hint, :root[data-skin="obsidian"][data-ui][data-theme] .help, :root[data-skin="obsidian"][data-ui][data-theme] .fhint { color:var(--eo-faint); }
+:root[data-skin="obsidian"][data-ui][data-theme] .fset, :root[data-skin="obsidian"][data-ui][data-theme] fieldset { border-color:var(--eo-line) !important; }
+/* checkboxes and radios: custom, keyboard friendly (native element, only the drawing changes) */
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"], :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"] { -webkit-appearance:none; appearance:none; width:18px; height:18px; flex:none; margin:0; display:inline-grid; place-content:center; vertical-align:-4px;
+  background:var(--eo-input); border:1.5px solid rgba(155,175,203,.45); cursor:pointer; transition:background var(--eo-fast) var(--eo-ease),border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"] { border-radius:5px; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"] { border-radius:50%; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]::before { content:""; width:10px; height:10px; transform:scale(0); transition:transform var(--eo-fast) var(--eo-ease);
+  clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%); background:#04121F; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]::before { content:""; width:8px; height:8px; border-radius:50%; transform:scale(0); transition:transform var(--eo-fast) var(--eo-ease); background:#04121F; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:checked, :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]:checked { background:var(--eo-cyan); border-color:var(--eo-cyan); box-shadow:0 0 10px rgba(0,217,255,.35); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:checked::before, :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]:checked::before { transform:scale(1); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:indeterminate { background:var(--eo-cyan); border-color:var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:indeterminate::before { transform:scale(1); clip-path:none; height:2px; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:hover, :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]:hover { border-color:var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:focus-visible, :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]:focus-visible { outline:none; box-shadow:var(--eo-ring); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="checkbox"]:disabled, :root[data-skin="obsidian"][data-ui][data-theme] input[type="radio"]:disabled { opacity:.4; cursor:not-allowed; }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="range"] { accent-color:var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="file"] { color:var(--eo-ink2); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="file"]::file-selector-button { margin-right:10px; padding:6px 12px; border-radius:8px; border:1px solid var(--eo-line-c); background:rgba(0,217,255,.08); color:var(--eo-cyan-2); font:inherit; font-weight:600; cursor:pointer; transition:background var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] input[type="file"]::file-selector-button:hover { background:rgba(0,217,255,.16); }
+:root[data-skin="obsidian"][data-ui][data-theme] .chk input { accent-color:var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] .seg, :root[data-skin="obsidian"][data-ui][data-theme] .segs, :root[data-skin="obsidian"][data-ui][data-theme] .user-opt { border-color:var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .user-opt[aria-pressed="true"], :root[data-skin="obsidian"][data-ui][data-theme] .seg button[aria-pressed="true"], :root[data-skin="obsidian"][data-ui][data-theme] .seg .on { background:rgba(0,217,255,.14) !important; color:var(--eo-cyan-2) !important; border-color:var(--eo-line-c) !important; }
+
+/* ------------------------------------------------------------------ popovers: one look for every floating menu
+   (Report menu, "More actions", searchable selects, notifications, global search results, theme cards) */
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > div, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu, :root[data-skin="obsidian"][data-ui][data-theme] .ss-pop, :root[data-skin="obsidian"][data-ui][data-theme] .drop, :root[data-skin="obsidian"][data-ui][data-theme] .search-res, :root[data-skin="obsidian"][data-ui][data-theme] .pop-msg {
+  background:linear-gradient(180deg,rgba(21,35,60,.985),rgba(15,26,46,.985)) !important; color:var(--eo-ink) !important;
+  border:1px solid var(--eo-line-c) !important; border-radius:14px !important;
+  box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 1px rgba(0,217,255,.05),0 0 26px rgba(0,217,255,.08) !important;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-pop, :root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > div, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu:not([hidden]), :root[data-skin="obsidian"][data-ui][data-theme] .drop:not(.hidden), :root[data-skin="obsidian"][data-ui][data-theme] .search-res:not(.hidden) { animation:eoPop var(--eo-med) var(--eo-ease) both; transform-origin:top right; }
+/* Report menu (PDF / Print, Excel, CSV) */
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu { position:relative; display:inline-block; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; white-space:nowrap; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > summary::-webkit-details-marker { display:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > div { position:absolute; right:0; top:calc(100% + 6px); display:flex; flex-direction:column; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu summary.btn { gap:8px; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu summary.btn::after { content:""; width:7px; height:7px; margin-left:2px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform var(--eo-med) var(--eo-ease); opacity:.75; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu[open] > summary.btn { border-color:var(--eo-cyan) !important; color:#fff; box-shadow:var(--eo-ring); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu[open] > summary.btn::after { transform:translateY(1px) rotate(-135deg); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > div { min-width:212px !important; padding:6px !important; gap:2px; z-index:60 !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu > div::before { content:"Export report"; display:block; padding:6px 10px 6px; font-size:11px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--eo-faint); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu.eo-up > div { top:auto !important; bottom:calc(100% + 6px); transform-origin:bottom right; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu.eo-left > div { right:auto !important; left:0; transform-origin:top left; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu [role="menuitem"], :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu button {
+  display:flex !important; align-items:center; gap:10px !important; width:100%; padding:9px 12px !important; border-radius:9px !important; border:0 !important; background:transparent !important;
+  color:var(--eo-ink) !important; font-size:13.5px !important; font-weight:500; text-align:left; cursor:pointer; transition:background var(--eo-fast) var(--eo-ease),color var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button svg, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu button svg { color:var(--eo-cyan); flex:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button[data-sr="page-xlsx"] svg { color:var(--eo-ok); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button[data-sr="page-csv"] svg { color:var(--eo-violet-2); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button:hover, :root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button:focus-visible, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu [role="menuitem"]:hover, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu [role="menuitem"]:focus-visible, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu button:hover {
+  background:rgba(0,217,255,.10) !important; color:#fff !important; outline:none; box-shadow:inset 2px 0 0 var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button:active, :root[data-skin="obsidian"][data-ui][data-theme] .ux-menu button:active { background:rgba(0,217,255,.18) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button[disabled], :root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button[aria-disabled="true"] { opacity:.4; cursor:not-allowed; box-shadow:none; background:transparent !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-menu button.is-busy::after { content:""; margin-left:auto; width:12px; height:12px; border-radius:50%; border:2px solid var(--eo-cyan); border-right-color:transparent; animation:eoSpin .7s linear infinite; }
+:root[data-skin="obsidian"][data-ui][data-theme] .sr-actions .btn svg { color:var(--eo-cyan); }
+/* searchable select */
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-pop { padding:6px !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-pop .ss-q { background:var(--eo-input) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-list li { color:var(--eo-ink); border-radius:8px !important; transition:background 90ms var(--eo-ease),color 90ms var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-list li:hover, :root[data-skin="obsidian"][data-ui][data-theme] .ss-list li.act { background:rgba(0,217,255,.10) !important; outline:0 !important; color:#fff; box-shadow:inset 2px 0 0 var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-list li[aria-selected="true"] { color:var(--eo-cyan-2) !important; background:rgba(0,217,255,.07); }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-list li[aria-selected="true"]::before { color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-list li.ss-more { color:var(--eo-faint) !important; box-shadow:none; background:transparent !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-btn svg { color:var(--eo-ink2) !important; transition:transform var(--eo-med) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-btn[aria-expanded="true"] svg { transform:rotate(180deg); color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ss-btn.ss-ph .ss-txt { color:var(--eo-faint) !important; }
+/* notifications and global search */
+:root[data-skin="obsidian"][data-ui][data-theme] .drop .ni { border-color:var(--eo-line) !important; transition:background var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .drop .ni:hover { background:rgba(0,217,255,.05); }
+:root[data-skin="obsidian"][data-ui][data-theme] .drop .ni.unread { background:linear-gradient(90deg,rgba(0,217,255,.10),transparent) !important; box-shadow:inset 3px 0 0 var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] .search-res button { color:var(--eo-ink) !important; border-color:var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .search-res button:hover, :root[data-skin="obsidian"][data-ui][data-theme] .search-res button:focus-visible { background:rgba(0,217,255,.09) !important; outline:none; }
+
+/* ------------------------------------------------------------------ dialogs */
+:root[data-skin="obsidian"][data-ui][data-theme] .overlay { background:rgba(3,7,16,.68) !important; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); animation:eoFade var(--eo-med) var(--eo-ease) both; }
+:root[data-skin="obsidian"][data-ui][data-theme] .modal { position:relative; background:linear-gradient(180deg,#14223B 0%,#101B30 38%) !important; color:var(--eo-ink); border:1px solid rgba(0,217,255,.20) !important;
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(0,217,255,.05),0 0 40px rgba(0,217,255,.07) !important; animation:eoModal var(--eo-slow) var(--eo-ease) both !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .modal::before { content:""; position:absolute; left:18px; right:18px; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--eo-cyan),var(--eo-violet),transparent); opacity:.8; pointer-events:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] .modal-h, :root[data-skin="obsidian"][data-ui][data-theme] .modal-f { border-color:var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .modal-h h2 { color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] .modal-f { background:rgba(8,14,28,.35); border-radius:0 0 var(--wp-r3) var(--wp-r3); }
+
+/* ------------------------------------------------------------------ messages */
+:root[data-skin="obsidian"][data-ui][data-theme] #toasts .toast, :root[data-skin="obsidian"][data-ui][data-theme] .toast { background:linear-gradient(180deg,#172642,#121F37) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; border-left:3px solid var(--eo-ok) !important;
+  border-radius:12px !important; box-shadow:0 14px 36px rgba(0,0,0,.55) !important; animation:eoToast var(--eo-slow) var(--eo-ease) both; }
+:root[data-skin="obsidian"][data-ui][data-theme] .toast.err { border-left-color:var(--eo-err) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .toast.warn { border-left-color:var(--eo-warn) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .toast.info { border-left-color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .alert { color:var(--eo-ink) !important; border-radius:12px !important; border-width:1px !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .alert.err { background:rgba(255,92,122,.08) !important; border-color:rgba(255,92,122,.28) !important; border-left:3px solid var(--eo-err) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .alert.warn { background:rgba(255,181,71,.08) !important; border-color:rgba(255,181,71,.26) !important; border-left:3px solid var(--eo-warn) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .alert.ok { background:rgba(0,229,160,.07) !important; border-color:rgba(0,229,160,.26) !important; border-left:3px solid var(--eo-ok) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .alert.info { background:rgba(0,217,255,.07) !important; border-color:rgba(0,217,255,.24) !important; border-left:3px solid var(--eo-cyan) !important; }
+/* status badges: success is mint, primary cyan stays for actions */
+:root[data-skin="obsidian"][data-ui][data-theme] .badge { background:rgba(155,175,203,.12) !important; color:var(--eo-ink2) !important; border:1px solid rgba(155,175,203,.16) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .badge.b-green { background:rgba(0,229,160,.12) !important; color:var(--eo-ok-2) !important; border-color:rgba(0,229,160,.30) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .badge.b-red { background:rgba(255,92,122,.13) !important; color:var(--eo-err-2) !important; border-color:rgba(255,92,122,.32) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .badge.b-amber { background:rgba(255,181,71,.13) !important; color:var(--eo-warn) !important; border-color:rgba(255,181,71,.30) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .badge.b-blue { background:rgba(139,92,246,.16) !important; color:#C4B5FD !important; border-color:rgba(139,92,246,.34) !important; }
+
+/* ------------------------------------------------------------------ tabs, tables, pages */
+:root[data-skin="obsidian"][data-ui][data-theme] .tabs { border-color:var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .tab { color:var(--eo-ink2) !important; transition:color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-med) var(--eo-ease),background var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .tab:hover { color:var(--eo-ink) !important; background:rgba(0,217,255,.04); }
+:root[data-skin="obsidian"][data-ui][data-theme] .tab[aria-selected="true"] { color:var(--eo-cyan-2) !important; border-color:transparent !important; box-shadow:inset 0 -2px 0 var(--eo-cyan),0 6px 12px -8px rgba(0,217,255,.6) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t { color:var(--eo-ink); }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t th { background:#0D182B !important; color:var(--eo-ink2) !important; font-size:11.5px !important; letter-spacing:.06em; text-transform:uppercase !important; border-color:var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t th[aria-sort], :root[data-skin="obsidian"][data-ui][data-theme] table.t th.sortable, :root[data-skin="obsidian"][data-ui][data-theme] table.t th[data-sr="sort"] { cursor:pointer; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t th[aria-sort="ascending"], :root[data-skin="obsidian"][data-ui][data-theme] table.t th[aria-sort="descending"] { color:var(--eo-cyan-2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t td { border-color:var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t tbody tr:hover { background:rgba(0,217,255,.045) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] table.t tbody tr[aria-selected="true"], :root[data-skin="obsidian"][data-ui][data-theme] table.t tbody tr.sel { background:rgba(0,217,255,.09) !important; box-shadow:inset 3px 0 0 var(--eo-cyan); }
+:root[data-skin="obsidian"][data-ui][data-theme] td.num, :root[data-skin="obsidian"][data-ui][data-theme] th.num, :root[data-skin="obsidian"][data-ui][data-theme] .num { font-variant-numeric:tabular-nums; }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-pager, :root[data-skin="obsidian"][data-ui][data-theme] .sr-pager { color:var(--eo-ink2); }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-pager button, :root[data-skin="obsidian"][data-ui][data-theme] .sr-pager button, :root[data-skin="obsidian"][data-ui][data-theme] .sr-pg { background:var(--eo-card2) !important; color:var(--eo-ink) !important; border:1px solid var(--eo-line-s) !important; border-radius:8px !important; min-width:32px; transition:border-color var(--eo-fast) var(--eo-ease),background var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-pager button:hover:not(:disabled), :root[data-skin="obsidian"][data-ui][data-theme] .sr-pager button:hover:not(:disabled) { border-color:var(--eo-line-c) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-pager button[aria-current="page"], :root[data-skin="obsidian"][data-ui][data-theme] .pl-pager button.on, :root[data-skin="obsidian"][data-ui][data-theme] .sr-pager button[aria-current="page"], :root[data-skin="obsidian"][data-ui][data-theme] .sr-pager button.on { background:rgba(0,217,255,.14) !important; color:var(--eo-cyan-2) !important; border-color:var(--eo-line-c) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-chip { background:var(--eo-card2) !important; border-color:var(--eo-line-s) !important; color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-chip.on, :root[data-skin="obsidian"][data-ui][data-theme] .pl-chip[aria-current] { color:var(--eo-cyan-2) !important; border-color:var(--eo-line-c) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-chip.done .pl-dot { background:var(--eo-ok) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] details > summary { cursor:pointer; }
+:root[data-skin="obsidian"][data-ui][data-theme] details:not(.sr-menu) > summary { transition:color var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] details:not(.sr-menu)[open] > summary { color:var(--eo-cyan-2); }
+:root[data-skin="obsidian"][data-ui][data-theme] .rail .seg { border-top-color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .rail .seg::before { border-color:var(--eo-cyan) !important; background:var(--eo-bg) !important; box-shadow:0 0 10px rgba(0,217,255,.5); }
+:root[data-skin="obsidian"][data-ui][data-theme] .rail .seg.past { border-top-color:var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .rail .seg.past::before { border-color:var(--eo-faint) !important; box-shadow:none; }
+/* report previews on screen: dark paper with the same accents (printing still uses its own light page) */
+@media screen { :root[data-skin="obsidian"][data-ui][data-theme] #content .sr-doc { background:linear-gradient(180deg,#13203A,#0F1A2F) !important; border-color:var(--eo-line) !important; box-shadow:var(--eo-sh2) !important; } }
+/* appearance chooser cards */
+:root[data-skin="obsidian"][data-ui][data-theme] .th-opt { border-color:var(--eo-line-s) !important; background:var(--eo-card2) !important; transition:border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .th-opt:has(input:checked) { border-color:var(--eo-cyan) !important; box-shadow:var(--eo-glow) !important; }
+/* the chooser swatch is shown in every look (unprefixed) */
+.th-sw-style-obsidian { background:linear-gradient(135deg,#080E1C 0%,#111D32 55%,#00D9FF 56%,#00D9FF 60%,#8B5CF6 61%,#101A2E 66%) !important; }
+
+/* ------------------------------------------------------------------ loading */
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-skel, :root[data-skin="obsidian"][data-ui][data-theme] .eo-skel { display:block; height:14px; border-radius:7px; margin:9px 0;
+  background:linear-gradient(90deg,rgba(155,175,203,.08) 0%,rgba(155,175,203,.08) 35%,rgba(0,217,255,.14) 50%,rgba(155,175,203,.08) 65%,rgba(155,175,203,.08) 100%) !important;
+  background-size:300% 100% !important; animation:eoShimmer 1.4s linear infinite !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .eo-skel.h { height:22px; width:42%; } :root[data-skin="obsidian"][data-ui][data-theme] .eo-skel.w6 { width:62%; } :root[data-skin="obsidian"][data-ui][data-theme] .eo-skel.w8 { width:82%; } :root[data-skin="obsidian"][data-ui][data-theme] .eo-skel.box { height:84px; border-radius:12px; }
+:root[data-skin="obsidian"][data-ui][data-theme] .eo-loading { padding:18px 18px 8px; }
+:root[data-skin="obsidian"][data-ui][data-theme] .eo-loading .eo-skel:first-child { margin-top:0; }
+:root[data-skin="obsidian"][data-ui][data-theme] .eo-spin { width:16px; height:16px; border-radius:50%; border:2px solid rgba(0,217,255,.9); border-right-color:transparent; display:inline-block; animation:eoSpin .7s linear infinite; vertical-align:-3px; }
+/* a thin progress line at the top while a request is on its way (set by js/spar-obsidian.js; real requests only) */
+/* every look: a row of buttons that scrolls sideways on phones must not cut off an open Report menu */
+.actions:has(> details.sr-menu[open]), .sr-actions:has(> details.sr-menu[open]) { overflow:visible !important; }
+#eoBar { position:fixed; left:0; right:0; top:0; height:2px; z-index:2000; pointer-events:none; opacity:0; overflow:hidden; transition:opacity .2s ease; }
+#eoBar::before { content:""; position:absolute; top:0; bottom:0; left:-35%; width:35%; background:linear-gradient(90deg,transparent,#8B5CF6,#00D9FF,transparent); box-shadow:0 0 10px rgba(0,217,255,.7); animation:eoSlide 1.1s cubic-bezier(.4,0,.2,1) infinite; }
+#eoBar.on { opacity:1; }
+@keyframes eoSlide { from { left:-35%; } to { left:100%; } }
+.eo-sr { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.eo-skel { display:block; height:14px; border-radius:7px; margin:9px 0; background:var(--nav-h,#e8ece9); }
+
+/* ------------------------------------------------------------------ sign-in */
+:root[data-skin="obsidian"][data-ui][data-theme] body:has(#login:not(.hidden)) {
+  background:var(--eo-circuit-img) 0 0/260px 260px,
+    radial-gradient(900px 620px at 82% 12%,rgba(0,217,255,.16),transparent 62%),
+    radial-gradient(760px 560px at 6% 96%,rgba(139,92,246,.18),transparent 62%),
+    linear-gradient(160deg,#0B1530 0%,#080E1C 55%,#060B17 100%) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand { color:var(--eo-ink) !important; }
+/* the curved brand panel: obsidian with the circuit, a cyan glow and a fine electric edge */
+:root[data-skin="obsidian"][data-ui][data-theme] #login::after { background:var(--eo-circuit-img) 0 0/220px 220px,radial-gradient(520px 420px at 72% 22%,rgba(0,217,255,.22),transparent 62%),radial-gradient(520px 460px at 8% 100%,rgba(139,92,246,.26),transparent 62%),linear-gradient(150deg,#0F1D3A 0%,#0C1730 50%,#091226 100%) !important;
+  box-shadow:1px 0 0 rgba(0,217,255,.55),14px 0 40px rgba(0,217,255,.10),36px 0 0 rgba(0,217,255,.035) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand::before { opacity:.10 !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-form > h2 { color:#F4F8FF !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login #liUser, :root[data-skin="obsidian"][data-ui][data-theme] #login #liPass { background-color:var(--eo-input) !important; border-color:var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .wp-lg-logo img { filter:drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-eye { border:1px solid rgba(0,217,255,.35) !important; background:rgba(0,217,255,.06) !important; color:var(--eo-cyan-2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-eye::before { background:var(--eo-cyan) !important; box-shadow:0 0 10px var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand h1 { color:#F4F8FF !important; text-shadow:0 0 40px rgba(0,217,255,.18) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand h1::after { color:var(--eo-cyan) !important; text-shadow:0 0 18px rgba(0,217,255,.8); }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-sub { background:linear-gradient(90deg,#00D9FF 0%,#A78BFA 55%,#E8F1FF 100%) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand div > p:not(.lg-sub) { color:rgba(232,241,255,.78) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-feats li { background:rgba(17,29,50,.62) !important; border:1px solid rgba(0,217,255,.20) !important; color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-feats li svg, :root[data-skin="obsidian"][data-ui][data-theme] #login .lg-foot svg { color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-brand > p.small, :root[data-skin="obsidian"][data-ui][data-theme] #login .lg-foot { color:rgba(155,175,203,.85) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .logo-plate { box-shadow:0 0 0 1px rgba(0,217,255,.25),0 14px 36px rgba(0,0,0,.5) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-form { position:relative; background:linear-gradient(180deg,rgba(21,35,60,.94),rgba(14,24,43,.94)) !important; color:var(--eo-ink) !important;
+  border:1px solid rgba(0,217,255,.24) !important; box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(0,217,255,.06),0 0 60px rgba(0,217,255,.10) !important;
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-form::before { content:""; position:absolute; left:28px; right:28px; top:0; height:1px; background:linear-gradient(90deg,transparent,var(--eo-cyan),var(--eo-violet),transparent); pointer-events:none; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-form > h2, :root[data-skin="obsidian"][data-ui][data-theme] #login .login-form label.f { color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .login-form p.muted, :root[data-skin="obsidian"][data-ui][data-theme] #login .login-form .muted { color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login .lg-greet { color:var(--eo-cyan-2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login #liBtn { background:linear-gradient(135deg,#2BE3FF 0%,#00D9FF 45%,#00B5E8 100%) !important; color:#04121F !important; border:0 !important; box-shadow:0 0 0 1px rgba(0,217,255,.4),0 10px 28px rgba(0,217,255,.28) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login #liBtn:hover { filter:brightness(1.07); }
+:root[data-skin="obsidian"][data-ui][data-theme] #login #liForgot { color:var(--eo-cyan-2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #login #fpBox { background:rgba(8,14,28,.55) !important; border:1px solid var(--eo-line) !important; }
+
+/* ------------------------------------------------------------------ Home (SPAR Workplace portal blocks) */
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-act, :root[data-skin="obsidian"][data-ui][data-theme] .wp-feed, :root[data-skin="obsidian"][data-ui][data-theme] .wp-tasks, :root[data-skin="obsidian"][data-ui][data-theme] .wp-tip, :root[data-skin="obsidian"][data-ui][data-theme] .wp-help-c, :root[data-skin="obsidian"][data-ui][data-theme] .wp-art, :root[data-skin="obsidian"][data-ui][data-theme] .wp-date { background:linear-gradient(180deg,var(--eo-card2),var(--eo-card)) !important; border-color:var(--eo-line) !important; color:var(--eo-ink) !important; box-shadow:var(--eo-sh2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-act { transition:transform var(--eo-med) var(--eo-ease),border-color var(--eo-med) var(--eo-ease),box-shadow var(--eo-med) var(--eo-ease) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-act:hover { transform:translateY(-2px); border-color:rgba(0,217,255,.38) !important; box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 24px rgba(0,217,255,.10) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-act .wp-ai, :root[data-skin="obsidian"][data-ui][data-theme] .wp-fi { background:rgba(0,217,255,.10) !important; color:var(--eo-cyan) !important; box-shadow:inset 0 0 0 1px rgba(0,217,255,.22); }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-act.t-red .wp-ai { background:rgba(255,92,122,.12) !important; color:var(--eo-err) !important; box-shadow:inset 0 0 0 1px rgba(255,92,122,.25); }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-at b, :root[data-skin="obsidian"][data-ui][data-theme] .wp-tt, :root[data-skin="obsidian"][data-ui][data-theme] .wp-todo-h { color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-at span, :root[data-skin="obsidian"][data-ui][data-theme] .wp-sub, :root[data-skin="obsidian"][data-ui][data-theme] .wp-time, :root[data-skin="obsidian"][data-ui][data-theme] .wp-meta span, :root[data-skin="obsidian"][data-ui][data-theme] .wp-d-l { color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-meta b { background:rgba(0,217,255,.08) !important; color:var(--eo-cyan-2) !important; border-color:rgba(0,217,255,.24) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-d-n { color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-pill2, :root[data-skin="obsidian"][data-ui][data-theme] .wp-ver, :root[data-skin="obsidian"][data-ui][data-theme] .wp-lg-ver { background:rgba(139,92,246,.16) !important; color:#D4C7FF !important; border-color:rgba(139,92,246,.32) !important; }
+
+/* Home banner: an obsidian hero with the circuit and a cyan / violet glow instead of the green panel */
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero { background:var(--eo-circuit-img) right -40px top -30px/260px 260px no-repeat,radial-gradient(520px 300px at 88% 0%,rgba(0,217,255,.22),transparent 62%),radial-gradient(460px 280px at 0% 120%,rgba(139,92,246,.24),transparent 62%),linear-gradient(135deg,#14264A 0%,#0F1D3A 48%,#0B1630 100%) !important;
+  border:1px solid rgba(0,217,255,.22) !important; box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 0 1px rgba(0,217,255,.05) !important; color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero::after { border-color:rgba(0,217,255,.22) !important; box-shadow:0 0 30px rgba(0,217,255,.12); }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero h1 { color:#F4F8FF !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero p, :root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .muted, :root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .small, :root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .wp-meta { color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .wp-meta b, :root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .wp-meta b svg { color:var(--eo-cyan-2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .btn { background:rgba(17,29,50,.7) !important; border:1px solid var(--eo-line-c) !important; color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .page-h.wp-hero .btn:hover { border-color:var(--eo-cyan) !important; box-shadow:var(--eo-glow) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-chip { background:rgba(17,29,50,.66) !important; border:1px solid rgba(0,217,255,.20) !important; color:var(--eo-ink) !important; transition:border-color var(--eo-fast) var(--eo-ease),box-shadow var(--eo-fast) var(--eo-ease),transform var(--eo-fast) var(--eo-ease); }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-chip:hover { border-color:rgba(0,217,255,.5) !important; box-shadow:var(--eo-glow); transform:translateY(-1px); }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-chip svg { background:rgba(0,217,255,.12) !important; color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-chip b { color:#F4F8FF; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-art { opacity:.45; }
+/* top bar search button (opens the command search) */
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar #searchOpen { background:var(--eo-input) !important; color:var(--eo-ink2) !important; border:1px solid var(--eo-line-s) !important; box-shadow:none !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar #searchOpen * { color:var(--eo-ink2) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar #searchOpen:hover { border-color:var(--eo-line-c) !important; box-shadow:var(--eo-glow) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar #searchOpen kbd, :root[data-skin="obsidian"][data-ui][data-theme] .topbar #searchOpen .k { color:var(--eo-faint) !important; border-color:var(--eo-line-s) !important; background:transparent !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .locsel .ss-btn { background-color:rgba(17,29,50,.75) !important; border:1px solid var(--eo-line-s) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .locsel .ss-btn * { color:var(--eo-ink) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar .sync-pill { color:var(--eo-ok) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .topbar button, :root[data-skin="obsidian"][data-ui][data-theme] .topbar button * { color:var(--eo-ink); }
+
+/* icon tiles in cards and lists: tinted glass with a coloured hairline, one hue per meaning */
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile { background:rgba(0,217,255,.10) !important; color:var(--eo-cyan) !important; box-shadow:inset 0 0 0 1px rgba(0,217,255,.24) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.blue, :root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.violet { background:rgba(139,92,246,.14) !important; color:var(--eo-violet-2) !important; box-shadow:inset 0 0 0 1px rgba(139,92,246,.30) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.green { background:rgba(0,229,160,.10) !important; color:var(--eo-ok) !important; box-shadow:inset 0 0 0 1px rgba(0,229,160,.26) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.amber { background:rgba(255,181,71,.11) !important; color:var(--eo-warn) !important; box-shadow:inset 0 0 0 1px rgba(255,181,71,.28) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.red { background:rgba(255,92,122,.11) !important; color:var(--eo-err) !important; box-shadow:inset 0 0 0 1px rgba(255,92,122,.28) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tile.grey { background:rgba(155,175,203,.10) !important; color:var(--eo-ink2) !important; box-shadow:inset 0 0 0 1px rgba(155,175,203,.24) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-todo.wp-tiles .wp-act { background:linear-gradient(180deg,var(--eo-card2),var(--eo-card)) !important; border:1px solid var(--eo-line) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-todo.wp-tiles .wp-act .wp-ai { color:var(--eo-cyan) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tip-b { background:rgba(0,217,255,.10) !important; color:var(--eo-cyan-2) !important; border:1px solid var(--eo-line-c) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .wp-tip-b:hover { background:rgba(0,217,255,.18) !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] .ab-logo { box-shadow:0 0 0 1px rgba(0,217,255,.22),0 8px 22px rgba(0,0,0,.4); }
+
+/* places that put white text or icons on the primary colour: on electric cyan they need dark ink (contrast) */
+:root[data-skin="obsidian"][data-ui][data-theme] #bnav .bn-pri .bn-ic,
+:root[data-skin="obsidian"][data-ui][data-theme] .ab-ver,
+:root[data-skin="obsidian"][data-ui][data-theme] .ck-b.PASS[aria-pressed="true"],
+:root[data-skin="obsidian"][data-ui][data-theme] .ed-tool .on,
+:root[data-skin="obsidian"][data-ui][data-theme] .lang-pick button[aria-pressed="true"],
+:root[data-skin="obsidian"][data-ui][data-theme] .pl-chip.done .pl-dot,
+:root[data-skin="obsidian"][data-ui][data-theme] .pop-ic,
+:root[data-skin="obsidian"][data-ui][data-theme] .rv-n.done .rv-dot,
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .cnt,
+:root[data-skin="obsidian"][data-ui][data-theme] .sidebar .gcnt { color:#04121F !important; }
+:root[data-skin="obsidian"][data-ui][data-theme] #bnav .bn-pri .bn-ic svg, :root[data-skin="obsidian"][data-ui][data-theme] .pop-ic svg { color:#04121F !important; stroke:currentColor; }
+:root[data-skin="obsidian"][data-ui][data-theme] .lang-pick button[aria-pressed="true"] { background:var(--eo-cyan) !important; box-shadow:0 0 12px rgba(0,217,255,.35); }
+
+/* ------------------------------------------------------------------ motion */
+@keyframes eoPop { from { opacity:0; transform:translateY(-4px) scale(.97); } to { opacity:1; transform:none; } }
+@keyframes eoModal { from { opacity:0; transform:translateY(8px) scale(.975); } to { opacity:1; transform:none; } }
+@keyframes eoFade { from { opacity:0; } to { opacity:1; } }
+@keyframes eoToast { from { opacity:0; transform:translateX(16px); } to { opacity:1; transform:none; } }
+@keyframes eoSpin { to { transform:rotate(360deg); } }
+@keyframes eoShimmer { from { background-position:100% 0; } to { background-position:0 0; } }
+@media (prefers-reduced-motion:reduce) {
+  :root[data-skin="obsidian"][data-ui][data-theme] *, :root[data-skin="obsidian"][data-ui][data-theme] *::before, :root[data-skin="obsidian"][data-ui][data-theme] *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  :root[data-skin="obsidian"][data-ui][data-theme] .wp-skel, :root[data-skin="obsidian"][data-ui][data-theme] .eo-skel { animation:none !important; }
+  #eoBar::before { animation:none; left:0; width:100%; }
+}
+
+/* ------------------------------------------------------------------ print: plain dark text on white paper */
+@media print {
+  :root[data-skin="obsidian"][data-ui][data-theme] body, :root[data-skin="obsidian"][data-ui][data-theme] #app, :root[data-skin="obsidian"][data-ui][data-theme] .main { background:#fff !important; color:#000 !important; }
+  :root[data-skin="obsidian"][data-ui][data-theme] .panel, :root[data-skin="obsidian"][data-ui][data-theme] .card, :root[data-skin="obsidian"][data-ui][data-theme] .sm-card, :root[data-skin="obsidian"][data-ui][data-theme] .modal, :root[data-skin="obsidian"][data-ui][data-theme] table.t th { background:#fff !important; color:#000 !important; box-shadow:none !important; border-color:#bbb !important; }
+  :root[data-skin="obsidian"][data-ui][data-theme] .card::after, :root[data-skin="obsidian"][data-ui][data-theme] .modal::before, :root[data-skin="obsidian"][data-ui][data-theme] .sidebar::before, #eoBar { display:none !important; }
+  :root[data-skin="obsidian"][data-ui][data-theme] table.t td, :root[data-skin="obsidian"][data-ui][data-theme] table.t th { color:#000 !important; }
+}

@@ -124,6 +124,11 @@ app.Use(async (ctx, next) =>
     h["X-Frame-Options"] = "DENY";
     h["Referrer-Policy"] = "same-origin";
     h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    // Everything is served from this origin (no CDNs); inline handlers are still used by the screens, hence 'unsafe-inline'.
+    if (!ctx.Request.Path.StartsWithSegments("/api"))
+        h["Content-Security-Policy"] = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
+            "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob: data:; worker-src 'self'; " +
+            "manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
     if (ctx.Request.Path.StartsWithSegments("/api"))
     {
         h["Cache-Control"] = "no-store";
